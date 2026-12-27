@@ -1,0 +1,132 @@
+﻿brand,device,models,code,aliases,meaning,action,page,danger,fix_level,verified,book,water,info
+Samsung,máy giặt,WA14CG5886 WA12CG5886,1C,,Cảm biến mức nước hoạt động bất thường,Liên hệ trung tâm bảo hành.,47,1,goi_tho,1,samsung,0,0
+Samsung,máy giặt,WA14CG5886 WA12CG5886,3C,,Cần kiểm tra hoạt động của động cơ,Liên hệ trung tâm bảo hành.,47,1,goi_tho,1,samsung,0,0
+Samsung,máy giặt,WA14CG5886 WA12CG5886,4C,,Không có nước cấp vào,"Kiểm tra và mở vòi cấp nước.|Kiểm tra xem ống cấp có bị tắc hoặc vòi có bị đóng băng không.|Kiểm tra áp lực nước và vị trí nối đường nước nóng, lạnh.|Kiểm tra lưới lọc cấp nước theo hướng dẫn vệ sinh trong sách. Nếu phải tháo lắp, hãy nhờ kỹ thuật viên.",47,0,tu_sua,1,samsung,0,0
+Samsung,máy giặt,WA14CG5886 WA12CG5886,4C2,,Đường cấp nước lạnh có thể nối nhầm vòi,Kiểm tra xem ống cấp nước lạnh có nối đúng vòi lạnh không.,47,0,thu_roi_goi,1,samsung,0,0
+Samsung,máy giặt,WA14CG5886 WA12CG5886,5C,,Nước không thoát ra ngoài,"Kiểm tra ống xả có bị gập, tắc hoặc đóng băng không.|Kiểm tra vị trí đặt ống và nắn thẳng đoạn ống xả bên ngoài.",47,0,tu_sua,1,samsung,0,0
+Samsung,máy giặt,WA14CG5886 WA12CG5886,8C,,Cần kiểm tra cảm biến MEMS,Liên hệ trung tâm bảo hành.,47,1,goi_tho,1,samsung,0,0
+Samsung,máy giặt,WA14CG5886 WA12CG5886,9C1,,Điện áp vượt mức ở bảng điều khiển điện tử,Liên hệ trung tâm bảo hành.,48,1,goi_tho,1,samsung,0,0
+Samsung,máy giặt,WA14CG5886 WA12CG5886,9C2,,Điện áp thấp,Liên hệ trung tâm bảo hành.,48,1,goi_tho,1,samsung,0,0
+Samsung,máy giặt,WA14CG5886 WA12CG5886,AC6,,Kết nối biến tần có vấn đề,Liên hệ trung tâm bảo hành.,48,1,goi_tho,1,samsung,0,0
+Samsung,máy giặt,WA14CG5886 WA12CG5886,DC,dC,Nắp máy giặt chưa đóng đúng cách,Kiểm tra đồ giặt có kẹt ở nắp không.|Đóng kín nắp máy.,48,0,tu_sua,1,samsung,0,0
+Samsung,máy giặt,WA14CG5886 WA12CG5886,DC1,dC1,Nắp máy giặt chưa đóng đúng cách,Kiểm tra đồ giặt có kẹt ở nắp không.|Đóng kín nắp máy.,48,0,tu_sua,1,samsung,0,0
+Samsung,máy giặt,WA14CG5886 WA12CG5886,HC,,Cần kiểm tra hệ thống cung cấp nhiệt độ cao,Liên hệ trung tâm bảo hành.,48,1,goi_tho,1,samsung,0,0
+Samsung,máy giặt,WA14CG5886 WA12CG5886,LC,,Cần kiểm tra ống xả nước,Kiểm tra đầu vòi xả đã đặt trên sàn chưa.|Kiểm tra xem ống thoát nước có bị tắc không.,48,0,tu_sua,1,samsung,0,0
+Samsung,máy giặt,WA14CG5886 WA12CG5886,OC,0C,Nước tràn,Liên hệ trung tâm bảo hành.,48,1,goi_tho,1,samsung,1,0
+Samsung,máy giặt,WA14CG5886 WA12CG5886,PC,,Không phát hiện được vị trí bộ ly hợp,Liên hệ trung tâm bảo hành.,48,1,goi_tho,1,samsung,0,0
+Samsung,máy giặt,WA14CG5886 WA12CG5886,PC1,,Sai tín hiệu vị trí bộ ly hợp,Liên hệ trung tâm bảo hành.,48,1,goi_tho,1,samsung,0,0
+Samsung,máy giặt,WA14CG5886 WA12CG5886,UB,Ub,Chức năng vắt không hoạt động do tải không đều,"Kiểm tra máy có đứng trên nền phẳng, chắc chắn không.|Khi lồng đã dừng, trải đều và phân bố lại đồ giặt.",49,0,tu_sua,1,samsung,0,0
+LG,máy giặt,T2511VBTB T2512VBTB T2514VBTB T2515VBTB T2516VBTB,DE,dE,Lỗi cửa chưa đóng đúng cách,Đóng cửa hoàn toàn.,31,0,thu_roi_goi,1,lg,0,0
+LG,máy giặt,T2511VBTB T2512VBTB T2514VBTB T2515VBTB T2516VBTB,DL,dL,Lỗi khóa cửa,Kiểm tra xem có vật gì chèn dưới cánh cửa không.|Đóng kín cửa.,31,0,tu_sua,1,lg,0,0
+LG,máy giặt,T2511VBTB T2512VBTB T2514VBTB T2515VBTB T2516VBTB,DR,dr,Tính năng xả khi máy dừng vài phút,Máy sẽ hủy chu trình và xả nước còn lại.,31,0,tu_sua,1,lg,0,1
+LG,máy giặt,T2511VBTB T2512VBTB T2514VBTB T2515VBTB T2516VBTB,IE,1E,Lỗi đầu vào (nước),"Mở hết vòi cấp nước.|Kiểm tra và nắn thẳng phần ống cấp nước bị gập hoặc đè. Không dùng ống bị rò.|Nếu áp lực nước bất thường, nhờ thợ nước kiểm tra.",31,0,tu_sua,1,lg,0,0
+LG,máy giặt,T2511VBTB T2512VBTB T2514VBTB T2515VBTB T2516VBTB,OE,0E,Lỗi đầu xả nước,"Kiểm tra, làm sạch và nắn thẳng phần ống xả bên ngoài bị gập, bẹp hoặc tắc.|Kiểm tra độ cao ống xả, tối đa 1,2 m so với đáy máy.",31,0,tu_sua,1,lg,0,0
+LG,máy giặt,T2511VBTB T2512VBTB T2514VBTB T2515VBTB T2516VBTB,UE,,Mất cân bằng mẻ giặt,"Khi máy đã dừng và cửa mở, gỡ đồ quấn vào nhau và xếp lại cho đều.|Nếu mẻ quá ít, thêm đồ để cân bằng.|Giặt chung các món có trọng lượng tương đương.",32,0,tu_sua,1,lg,0,0
+LG,máy giặt,T2511VBTB T2512VBTB T2514VBTB T2515VBTB T2516VBTB,TE,tE,Lỗi cảm biến nhiệt hoặc điều khiển,Liên hệ trung tâm bảo hành.,32,1,goi_tho,1,lg,0,0
+LG,máy giặt,T2511VBTB T2512VBTB T2514VBTB T2515VBTB T2516VBTB,FE,,Nước tràn do hỏng van cấp nước,Liên hệ trung tâm bảo hành.,32,1,goi_tho,1,lg,1,0
+LG,máy giặt,T2511VBTB T2512VBTB T2514VBTB T2515VBTB T2516VBTB,PE,,Lỗi cảm biến áp suất mực nước,Liên hệ trung tâm bảo hành.,32,1,goi_tho,1,lg,1,0
+LG,máy giặt,T2511VBTB T2512VBTB T2514VBTB T2515VBTB T2516VBTB,LE,,Động cơ bị khóa,Liên hệ trung tâm bảo hành.,32,1,goi_tho,1,lg,0,0
+LG,máy giặt,T2511VBTB T2512VBTB T2514VBTB T2515VBTB T2516VBTB,AE,,Lỗi ly hợp,Liên hệ trung tâm bảo hành.,32,1,goi_tho,1,lg,0,0
+LG,máy giặt,T2511VBTB T2512VBTB T2514VBTB T2515VBTB T2516VBTB,TCL,tcL,Cảnh báo vệ sinh lồng sau hơn 30 lần chạy,Chạy chức năng Vệ sinh lồng.,32,0,tu_sua,1,lg,0,1
+LG,máy giặt,T2511VBTB T2512VBTB T2514VBTB T2515VBTB T2516VBTB,E3,,Lỗi động cơ xả,Liên hệ trung tâm bảo hành.,32,1,goi_tho,1,lg,0,0
+LG,máy giặt,T2511VBTB T2512VBTB T2514VBTB T2515VBTB T2516VBTB,CL,,"Khóa trẻ em đang bật, không phải lỗi hỏng máy",Bật nguồn điện.|Nhấn giữ cùng lúc Chương trình và Chế độ trong 3 giây để mở khóa.,32,0,tu_sua,1,lg,0,1
+Electrolux,máy giặt,EWF7525DGWA EWF8025DGWA EWF8024D3WB EWF9024D3WB EWF8024P5WB EWF8024P5SB EWF9024P5WB EWF9024P5SB EWF1024P5WB EWF1024P5SB EWF9042Q7WB EWF9042R7SB EWF1042Q7WB EWF1042R7SB EWF1142Q7WB EWF1142R7SB EWF9025BQWA EWF9025BQSA,E10,,Máy không được đổ đầy nước,Tắt máy trước khi kiểm tra.|Kiểm tra và mở vòi nước.|Kiểm tra đầu nối ống cấp nước và xem ống có bị đè hoặc xoắn không.,25,0,tu_sua,1,electrolux,0,0
+Electrolux,máy giặt,EWF7525DGWA EWF8025DGWA EWF8024D3WB EWF9024D3WB EWF8024P5WB EWF8024P5SB EWF9024P5WB EWF9024P5SB EWF1024P5WB EWF1024P5SB EWF9042Q7WB EWF9042R7SB EWF1042Q7WB EWF1042R7SB EWF1142Q7WB EWF1142R7SB EWF9025BQWA EWF9025BQSA,E20,,Máy không thể xả nước,Tắt máy trước khi kiểm tra đầu nối ống xả và xem ống có bị đè hoặc xoắn không.,25,0,thu_roi_goi,1,electrolux,0,0
+Electrolux,máy giặt,EWF7525DGWA EWF8025DGWA EWF8024D3WB EWF9024D3WB EWF8024P5WB EWF8024P5SB EWF9024P5WB EWF9024P5SB EWF1024P5WB EWF1024P5SB EWF9042Q7WB EWF9042R7SB EWF1042Q7WB EWF1042R7SB EWF1142Q7WB EWF1142R7SB EWF9025BQWA EWF9025BQSA,E40,,Cửa chưa đóng hoặc đóng không đúng cách,Tắt máy và đóng cửa lại chắc chắn.,25,0,thu_roi_goi,1,electrolux,0,0
+Electrolux,máy giặt,EWF7525DGWA EWF8025DGWA EWF8024D3WB EWF9024D3WB EWF8024P5WB EWF8024P5SB EWF9024P5WB EWF9024P5SB EWF1024P5WB EWF1024P5SB EWF9042Q7WB EWF9042R7SB EWF1042Q7WB EWF1042R7SB EWF1142Q7WB EWF1142R7SB EWF9025BQWA EWF9025BQSA,EH0,EHO,Nguồn điện không ổn định,Liên hệ trung tâm bảo hành.,25,1,goi_tho,1,electrolux,0,0
+Electrolux,máy giặt,EWF7525DGWA EWF8025DGWA EWF8024D3WB EWF9024D3WB EWF8024P5WB EWF8024P5SB EWF9024P5WB EWF9024P5SB EWF1024P5WB EWF1024P5SB EWF9042Q7WB EWF9042R7SB EWF1042Q7WB EWF1042R7SB EWF1142Q7WB EWF1142R7SB EWF9025BQWA EWF9025BQSA,E91,,Mất tín hiệu giữa các thành phần điện tử,Liên hệ trung tâm bảo hành.,25,1,goi_tho,1,electrolux,0,0
+Electrolux,máy giặt,EWF7525DGWA EWF8025DGWA EWF9025BQWA EWF9025BQSA,EF0,EFO,Nước rò rỉ bên trong máy,Liên hệ trung tâm bảo hành.,25,1,goi_tho,1,electrolux,1,0
+Daikin,điều hòa,FTKF25ZVMV FTKF35ZVMV FTKF50ZVMV FTKF60ZVMV FTKF71ZVMV ATKF25ZVMV ATKF35ZVMV,00,,Trạng thái bình thường,Giữ CANCEL khoảng 5 giây để thoát hiển thị mã hoặc chờ 1 phút.,73,0,tu_sua,1,daikin,0,1
+Daikin,điều hòa,FTKF25ZVMV FTKF35ZVMV FTKF50ZVMV FTKF60ZVMV FTKF71ZVMV ATKF25ZVMV ATKF35ZVMV,UA,,Lỗi kết hợp giữa dàn nóng và dàn lạnh,Liên hệ trung tâm bảo hành.,73,1,goi_tho,1,daikin,0,0
+Daikin,điều hòa,FTKF25ZVMV FTKF35ZVMV FTKF50ZVMV FTKF60ZVMV FTKF71ZVMV ATKF25ZVMV ATKF35ZVMV,U0,UO,Thiếu môi chất lạnh,Liên hệ trung tâm bảo hành.,73,1,goi_tho,1,daikin,0,0
+Daikin,điều hòa,FTKF25ZVMV FTKF35ZVMV FTKF50ZVMV FTKF60ZVMV FTKF71ZVMV ATKF25ZVMV ATKF35ZVMV,U2,,Điện áp giảm hoặc điện áp mạch chính quá tải,Liên hệ trung tâm bảo hành.,73,1,goi_tho,1,daikin,0,0
+Daikin,điều hòa,FTKF25ZVMV FTKF35ZVMV FTKF50ZVMV FTKF60ZVMV FTKF71ZVMV ATKF25ZVMV ATKF35ZVMV,U4,,Lỗi truyền tín hiệu giữa dàn nóng và dàn lạnh,Liên hệ trung tâm bảo hành.,73,1,goi_tho,1,daikin,0,0
+Daikin,điều hòa,FTKF25ZVMV FTKF35ZVMV FTKF50ZVMV FTKF60ZVMV FTKF71ZVMV ATKF25ZVMV ATKF35ZVMV,A1,,Bo mạch PCB của dàn lạnh bất thường,Liên hệ trung tâm bảo hành.,73,1,goi_tho,1,daikin,0,0
+Daikin,điều hòa,FTKF25ZVMV FTKF35ZVMV FTKF50ZVMV FTKF60ZVMV FTKF71ZVMV ATKF25ZVMV ATKF35ZVMV,A5,,Kiểm soát áp suất cao hoặc chống đóng băng,Liên hệ trung tâm bảo hành.,73,1,goi_tho,1,daikin,0,0
+Daikin,điều hòa,FTKF25ZVMV FTKF35ZVMV FTKF50ZVMV FTKF60ZVMV FTKF71ZVMV ATKF25ZVMV ATKF35ZVMV,A6,,Lỗi động cơ quạt dàn lạnh,Liên hệ trung tâm bảo hành.,73,1,goi_tho,1,daikin,0,0
+Daikin,điều hòa,FTKF25ZVMV FTKF35ZVMV FTKF50ZVMV FTKF60ZVMV FTKF71ZVMV ATKF25ZVMV ATKF35ZVMV,C4,,Lỗi cảm biến nhiệt độ dàn trao đổi nhiệt trong nhà,Liên hệ trung tâm bảo hành.,73,1,goi_tho,1,daikin,0,0
+Daikin,điều hòa,FTKF25ZVMV FTKF35ZVMV FTKF50ZVMV FTKF60ZVMV FTKF71ZVMV ATKF25ZVMV ATKF35ZVMV,C9,,Lỗi cảm biến nhiệt độ gió hồi,Liên hệ trung tâm bảo hành.,73,1,goi_tho,1,daikin,0,0
+Daikin,điều hòa,FTKF25ZVMV FTKF35ZVMV FTKF50ZVMV FTKF60ZVMV FTKF71ZVMV ATKF25ZVMV ATKF35ZVMV,EA,,Lỗi chuyển mạch làm lạnh và sưởi ấm,Liên hệ trung tâm bảo hành.,73,1,goi_tho,1,daikin,0,0
+Daikin,điều hòa,FTKF25ZVMV FTKF35ZVMV FTKF50ZVMV FTKF60ZVMV FTKF71ZVMV ATKF25ZVMV ATKF35ZVMV,E1,,Lỗi bảng mạch dàn nóng,Liên hệ trung tâm bảo hành.,73,1,goi_tho,1,daikin,0,0
+Daikin,điều hòa,FTKF25ZVMV FTKF35ZVMV FTKF50ZVMV FTKF60ZVMV FTKF71ZVMV ATKF25ZVMV ATKF35ZVMV,E5,,Quá dòng cuộn dây stator,Liên hệ trung tâm bảo hành.,73,1,goi_tho,1,daikin,0,0
+Daikin,điều hòa,FTKF25ZVMV FTKF35ZVMV FTKF50ZVMV FTKF60ZVMV FTKF71ZVMV ATKF25ZVMV ATKF35ZVMV,E6,,Lỗi khởi động máy nén,Liên hệ trung tâm bảo hành.,73,1,goi_tho,1,daikin,0,0
+Daikin,điều hòa,FTKF25ZVMV FTKF35ZVMV FTKF50ZVMV FTKF60ZVMV FTKF71ZVMV ATKF25ZVMV ATKF35ZVMV,E7,,Lỗi động cơ quạt DC dàn nóng,Liên hệ trung tâm bảo hành.,73,1,goi_tho,1,daikin,0,0
+Daikin,điều hòa,FTKF25ZVMV FTKF35ZVMV FTKF50ZVMV FTKF60ZVMV FTKF71ZVMV ATKF25ZVMV ATKF35ZVMV,E8,,Quá dòng đầu vào,Liên hệ trung tâm bảo hành.,73,1,goi_tho,1,daikin,0,0
+Daikin,điều hòa,FTKF25ZVMV FTKF35ZVMV FTKF50ZVMV FTKF60ZVMV FTKF71ZVMV ATKF25ZVMV ATKF35ZVMV,F3,,Kiểm soát nhiệt độ cao đường đẩy máy nén,Liên hệ trung tâm bảo hành.,73,1,goi_tho,1,daikin,0,0
+Daikin,điều hòa,FTKF25ZVMV FTKF35ZVMV FTKF50ZVMV FTKF60ZVMV FTKF71ZVMV ATKF25ZVMV ATKF35ZVMV,F6,,Kiểm soát áp suất cao khi làm lạnh,Liên hệ trung tâm bảo hành.,73,1,goi_tho,1,daikin,0,0
+Daikin,điều hòa,FTKF25ZVMV FTKF35ZVMV FTKF50ZVMV FTKF60ZVMV FTKF71ZVMV ATKF25ZVMV ATKF35ZVMV,F8,,Máy dừng vì nhiệt độ bên trong máy nén bất thường,Liên hệ trung tâm bảo hành.,73,1,goi_tho,1,daikin,0,0
+Daikin,điều hòa,FTKF25ZVMV FTKF35ZVMV FTKF50ZVMV FTKF60ZVMV FTKF71ZVMV ATKF25ZVMV ATKF35ZVMV,H0,,Lỗi cảm biến dàn nóng,Liên hệ trung tâm bảo hành.,73,1,goi_tho,1,daikin,0,0
+Daikin,điều hòa,FTKF25ZVMV FTKF35ZVMV FTKF50ZVMV FTKF60ZVMV FTKF71ZVMV ATKF25ZVMV ATKF35ZVMV,H6,,Máy dừng vì lỗi cảm biến dò vị trí,Liên hệ trung tâm bảo hành.,73,1,goi_tho,1,daikin,0,0
+Daikin,điều hòa,FTKF25ZVMV FTKF35ZVMV FTKF50ZVMV FTKF60ZVMV FTKF71ZVMV ATKF25ZVMV ATKF35ZVMV,H8,,Lỗi cảm biến dòng điện DC,Liên hệ trung tâm bảo hành.,73,1,goi_tho,1,daikin,0,0
+Daikin,điều hòa,FTKF25ZVMV FTKF35ZVMV FTKF50ZVMV FTKF60ZVMV FTKF71ZVMV ATKF25ZVMV ATKF35ZVMV,H9,,Lỗi cảm biến nhiệt độ gió hút,Liên hệ trung tâm bảo hành.,73,1,goi_tho,1,daikin,0,0
+Daikin,điều hòa,FTKF25ZVMV FTKF35ZVMV FTKF50ZVMV FTKF60ZVMV FTKF71ZVMV ATKF25ZVMV ATKF35ZVMV,J3,,Lỗi cảm biến nhiệt độ đường đẩy máy nén,Liên hệ trung tâm bảo hành.,73,1,goi_tho,1,daikin,0,0
+Daikin,điều hòa,FTKF25ZVMV FTKF35ZVMV FTKF50ZVMV FTKF60ZVMV FTKF71ZVMV ATKF25ZVMV ATKF35ZVMV,J6,,Lỗi cảm biến nhiệt độ dàn trao đổi nhiệt ngoài trời,Liên hệ trung tâm bảo hành.,73,1,goi_tho,1,daikin,0,0
+Daikin,điều hòa,FTKF25ZVMV FTKF35ZVMV FTKF50ZVMV FTKF60ZVMV FTKF71ZVMV ATKF25ZVMV ATKF35ZVMV,L3,,Thiết bị điện bị nóng,Liên hệ trung tâm bảo hành.,73,1,goi_tho,1,daikin,0,0
+Daikin,điều hòa,FTKF25ZVMV FTKF35ZVMV FTKF50ZVMV FTKF60ZVMV FTKF71ZVMV ATKF25ZVMV ATKF35ZVMV,L4,,Bộ tản nhiệt mạch biến tần có nhiệt độ cao,Liên hệ trung tâm bảo hành.,73,1,goi_tho,1,daikin,0,0
+Daikin,điều hòa,FTKF25ZVMV FTKF35ZVMV FTKF50ZVMV FTKF60ZVMV FTKF71ZVMV ATKF25ZVMV ATKF35ZVMV,L5,,Quá dòng đầu ra,Liên hệ trung tâm bảo hành.,73,1,goi_tho,1,daikin,0,0
+Daikin,điều hòa,FTKF25ZVMV FTKF35ZVMV FTKF50ZVMV FTKF60ZVMV FTKF71ZVMV ATKF25ZVMV ATKF35ZVMV,P4,,Lỗi cảm biến nhiệt độ bộ tản nhiệt mạch biến tần,Liên hệ trung tâm bảo hành.,73,1,goi_tho,1,daikin,0,0
+Panasonic,điều hòa,CS-PU9WKH-8M CS-PU12WKH-8M CS-PU18WKH-8M,H00,H 00,Không có ghi nhớ về lỗi,Giữ nút CHECK trên điều khiển 5 giây để thoát chế độ kiểm tra.,18,0,tu_sua,1,panasonic,0,1
+Panasonic,điều hòa,CS-PU9WKH-8M CS-PU12WKH-8M CS-PU18WKH-8M,H11,H 11,Tín hiệu giữa khối trong và khối ngoài bất thường,Liên hệ trung tâm bảo hành.,18,1,goi_tho,1,panasonic,0,0
+Panasonic,điều hòa,CS-PU9WKH-8M CS-PU12WKH-8M CS-PU18WKH-8M,H12,H 12,Khối trong hoạt động không đúng công suất,Liên hệ trung tâm bảo hành.,18,1,goi_tho,1,panasonic,0,0
+Panasonic,điều hòa,CS-PU9WKH-8M CS-PU12WKH-8M CS-PU18WKH-8M,H14,H 14,Cảm biến nhiệt độ gió khối trong bất thường,Liên hệ trung tâm bảo hành.,18,1,goi_tho,1,panasonic,0,0
+Panasonic,điều hòa,CS-PU9WKH-8M CS-PU12WKH-8M CS-PU18WKH-8M,H15,H 15,Cảm biến nhiệt độ máy nén khối ngoài bất thường,Liên hệ trung tâm bảo hành.,18,1,goi_tho,1,panasonic,0,0
+Panasonic,điều hòa,CS-PU9WKH-8M CS-PU12WKH-8M CS-PU18WKH-8M,H16,H 16,Biến thế dòng điện CT khối ngoài bất thường,Liên hệ trung tâm bảo hành.,18,1,goi_tho,1,panasonic,0,0
+Panasonic,điều hòa,CS-PU9WKH-8M CS-PU12WKH-8M CS-PU18WKH-8M,H17,H 17,Cảm biến nhiệt độ hút khối ngoài bất thường,Liên hệ trung tâm bảo hành.,18,1,goi_tho,1,panasonic,0,0
+Panasonic,điều hòa,CS-PU9WKH-8M CS-PU12WKH-8M CS-PU18WKH-8M,H19,H 19,Động cơ quạt khối trong nhà bị kẹt,Liên hệ trung tâm bảo hành.,18,1,goi_tho,1,panasonic,0,0
+Panasonic,điều hòa,CS-PU9WKH-8M CS-PU12WKH-8M CS-PU18WKH-8M,H21,H 21,Mức nước ngưng khối trong bất thường,Liên hệ trung tâm bảo hành.,18,1,goi_tho,1,panasonic,0,0
+Panasonic,điều hòa,CS-PU9WKH-8M CS-PU12WKH-8M CS-PU18WKH-8M,H23,H 23,Cảm biến nhiệt độ dàn trao đổi nhiệt số 1 khối trong bất thường,Liên hệ trung tâm bảo hành.,18,1,goi_tho,1,panasonic,0,0
+Panasonic,điều hòa,CS-PU9WKH-8M CS-PU12WKH-8M CS-PU18WKH-8M,H24,H 24,Cảm biến nhiệt độ dàn trao đổi nhiệt số 2 khối trong bất thường,Liên hệ trung tâm bảo hành.,18,1,goi_tho,1,panasonic,0,0
+Panasonic,điều hòa,CS-PU9WKH-8M CS-PU12WKH-8M CS-PU18WKH-8M,H25,H 25,Thiết bị i-on khối trong bất thường,Liên hệ trung tâm bảo hành.,18,1,goi_tho,1,panasonic,0,0
+Panasonic,điều hòa,CS-PU9WKH-8M CS-PU12WKH-8M CS-PU18WKH-8M,H26,H 26,Bộ phát i-on bất thường,Liên hệ trung tâm bảo hành.,18,1,goi_tho,1,panasonic,0,0
+Panasonic,điều hòa,CS-PU9WKH-8M CS-PU12WKH-8M CS-PU18WKH-8M,H27,H 27,Cảm biến nhiệt độ gió khối ngoài bất thường,Liên hệ trung tâm bảo hành.,18,1,goi_tho,1,panasonic,0,0
+Panasonic,điều hòa,CS-PU9WKH-8M CS-PU12WKH-8M CS-PU18WKH-8M,H28,H 28,Cảm biến nhiệt độ dàn trao đổi nhiệt số 1 khối ngoài bất thường,Liên hệ trung tâm bảo hành.,18,1,goi_tho,1,panasonic,0,0
+Panasonic,điều hòa,CS-PU9WKH-8M CS-PU12WKH-8M CS-PU18WKH-8M,H30,H 30,Cảm biến nhiệt độ đường đẩy khối ngoài bất thường,Liên hệ trung tâm bảo hành.,18,1,goi_tho,1,panasonic,0,0
+Panasonic,điều hòa,CS-PU9WKH-8M CS-PU12WKH-8M CS-PU18WKH-8M,H31,H 31,Cảm biến hồ bơi có vấn đề,Liên hệ trung tâm bảo hành.,18,1,goi_tho,1,panasonic,0,0
+Panasonic,điều hòa,CS-PU9WKH-8M CS-PU12WKH-8M CS-PU18WKH-8M,H32,H 32,Cảm biến nhiệt độ dàn trao đổi nhiệt số 2 khối ngoài bất thường,Liên hệ trung tâm bảo hành.,18,1,goi_tho,1,panasonic,0,0
+Panasonic,điều hòa,CS-PU9WKH-8M CS-PU12WKH-8M CS-PU18WKH-8M,H33,H 33,Khối trong và khối ngoài mất kết nối với nhau,Liên hệ trung tâm bảo hành.,18,1,goi_tho,1,panasonic,0,0
+Panasonic,điều hòa,CS-PU9WKH-8M CS-PU12WKH-8M CS-PU18WKH-8M,H34,H 34,Cảm biến nhiệt độ bộ làm mát khối ngoài bất thường,Liên hệ trung tâm bảo hành.,18,1,goi_tho,1,panasonic,0,0
+Panasonic,điều hòa,CS-PU9WKH-8M CS-PU12WKH-8M CS-PU18WKH-8M,H35,H 35,Nước ngưng hoặc bơm nước ngưng bất thường,Liên hệ trung tâm bảo hành.,18,1,goi_tho,1,panasonic,0,0
+Panasonic,điều hòa,CS-PU9WKH-8M CS-PU12WKH-8M CS-PU18WKH-8M,H36,H 36,Cảm biến nhiệt độ ống dẫn gas khối ngoài bất thường,Liên hệ trung tâm bảo hành.,18,1,goi_tho,1,panasonic,0,0
+Panasonic,điều hòa,CS-PU9WKH-8M CS-PU12WKH-8M CS-PU18WKH-8M,H37,H 37,Cảm biến nhiệt độ ống lỏng khối ngoài bất thường,Liên hệ trung tâm bảo hành.,18,1,goi_tho,1,panasonic,0,0
+Panasonic,điều hòa,CS-PU9WKH-8M CS-PU12WKH-8M CS-PU18WKH-8M,H38,H 38,Khối trong và khối ngoài không cùng kiểu máy,Liên hệ trung tâm bảo hành.,18,1,goi_tho,1,panasonic,0,0
+Panasonic,điều hòa,CS-PU9WKH-8M CS-PU12WKH-8M CS-PU18WKH-8M,H39,H 39,Khối trong hoạt động bất thường hoặc ở chế độ chờ,Liên hệ trung tâm bảo hành.,18,1,goi_tho,1,panasonic,0,0
+Panasonic,điều hòa,CS-PU9WKH-8M CS-PU12WKH-8M CS-PU18WKH-8M,H41,H 41,Kết nối dây điện hoặc ống dẫn bất thường,Liên hệ trung tâm bảo hành.,18,1,goi_tho,1,panasonic,0,0
+Panasonic,điều hòa,CS-PU9WKH-8M CS-PU12WKH-8M CS-PU18WKH-8M,H50,H 50,Động cơ quạt thông gió bị kẹt,Liên hệ trung tâm bảo hành.,18,1,goi_tho,1,panasonic,0,0
+Panasonic,điều hòa,CS-PU9WKH-8M CS-PU12WKH-8M CS-PU18WKH-8M,H51,H 51,Động cơ quạt thông gió bị kẹt,Liên hệ trung tâm bảo hành.,18,1,goi_tho,1,panasonic,0,0
+Panasonic,điều hòa,CS-PU9WKH-8M CS-PU12WKH-8M CS-PU18WKH-8M,H52,H 52,Bộ phận giới hạn trái phải bất thường,Liên hệ trung tâm bảo hành.,18,1,goi_tho,1,panasonic,0,0
+Panasonic,điều hòa,CS-PU9WKH-8M CS-PU12WKH-8M CS-PU18WKH-8M,H58,H 58,Cảm biến gas khối trong bất thường,Liên hệ trung tâm bảo hành.,18,1,goi_tho,1,panasonic,0,0
+Panasonic,điều hòa,CS-PU9WKH-8M CS-PU12WKH-8M CS-PU18WKH-8M,H59,H 59,Cảm biến Eco bất thường,Liên hệ trung tâm bảo hành.,18,1,goi_tho,1,panasonic,0,0
+Panasonic,điều hòa,CS-PU9WKH-8M CS-PU12WKH-8M CS-PU18WKH-8M,H64,H 64,Cảm biến áp suất cao khối ngoài bất thường,Liên hệ trung tâm bảo hành.,18,1,goi_tho,1,panasonic,0,0
+Panasonic,điều hòa,CS-PU9WKH-8M CS-PU12WKH-8M CS-PU18WKH-8M,H67,H 67,Nanoe bất thường,Liên hệ trung tâm bảo hành.,18,1,goi_tho,1,panasonic,0,0
+Panasonic,điều hòa,CS-PU9WKH-8M CS-PU12WKH-8M CS-PU18WKH-8M,H70,H 70,Đèn cảm biến bất thường,Liên hệ trung tâm bảo hành.,18,1,goi_tho,1,panasonic,0,0
+Panasonic,điều hòa,CS-PU9WKH-8M CS-PU12WKH-8M CS-PU18WKH-8M,H71,H 71,Bo điều khiển bên trong quạt dàn lạnh DC bất thường,Liên hệ trung tâm bảo hành.,18,1,goi_tho,1,panasonic,0,0
+Panasonic,điều hòa,CS-PU9WKH-8M CS-PU12WKH-8M CS-PU18WKH-8M,H72,H 72,Cảm biến nhiệt độ bình chứa bất thường,Liên hệ trung tâm bảo hành.,18,1,goi_tho,1,panasonic,0,0
+Panasonic,điều hòa,CS-PU9WKH-8M CS-PU12WKH-8M CS-PU18WKH-8M,H85,H 85,Giao tiếp giữa khối trong và mô-đun mạng không dây bất thường,Liên hệ trung tâm bảo hành.,18,1,goi_tho,1,panasonic,0,0
+Panasonic,điều hòa,CS-PU9WKH-8M CS-PU12WKH-8M CS-PU18WKH-8M,H97,H 97,Động cơ quạt khối ngoài bị kẹt,Liên hệ trung tâm bảo hành.,18,1,goi_tho,1,panasonic,0,0
+Panasonic,điều hòa,CS-PU9WKH-8M CS-PU12WKH-8M CS-PU18WKH-8M,H98,H 98,Bảo vệ áp suất cao khối trong,Liên hệ trung tâm bảo hành.,18,1,goi_tho,1,panasonic,0,0
+Panasonic,điều hòa,CS-PU9WKH-8M CS-PU12WKH-8M CS-PU18WKH-8M,H99,H 99,Bảo vệ chống đông đá khối trong đang hoạt động,Liên hệ trung tâm bảo hành.,18,1,goi_tho,1,panasonic,0,0
+Panasonic,điều hòa,CS-PU9WKH-8M CS-PU12WKH-8M CS-PU18WKH-8M,F11,F 11,Công tắc van bốn chiều bất thường,Liên hệ trung tâm bảo hành.,18,1,goi_tho,1,panasonic,0,0
+Panasonic,điều hòa,CS-PU9WKH-8M CS-PU12WKH-8M CS-PU18WKH-8M,F16,F 16,Bảo vệ tổng dòng điện hoạt động,Liên hệ trung tâm bảo hành.,18,1,goi_tho,1,panasonic,0,0
+Panasonic,điều hòa,CS-PU9WKH-8M CS-PU12WKH-8M CS-PU18WKH-8M,F17,F 17,Khối trong ở chế độ chờ đông đá bất thường,Liên hệ trung tâm bảo hành.,18,1,goi_tho,1,panasonic,0,0
+Panasonic,điều hòa,CS-PU9WKH-8M CS-PU12WKH-8M CS-PU18WKH-8M,F18,F 18,Bảng mạch khô bị khóa bất thường,Liên hệ trung tâm bảo hành.,18,1,goi_tho,1,panasonic,0,0
+Panasonic,điều hòa,CS-PU9WKH-8M CS-PU12WKH-8M CS-PU18WKH-8M,F87,F 87,Bảo vệ quá nhiệt hộp điều khiển,Liên hệ trung tâm bảo hành.,18,1,goi_tho,1,panasonic,0,0
+Panasonic,điều hòa,CS-PU9WKH-8M CS-PU12WKH-8M CS-PU18WKH-8M,F90,F 90,Bảo vệ mạch công suất PFC bất thường,Liên hệ trung tâm bảo hành.,18,1,goi_tho,1,panasonic,0,0
+Panasonic,điều hòa,CS-PU9WKH-8M CS-PU12WKH-8M CS-PU18WKH-8M,F91,F 91,Chu kỳ làm lạnh bất thường,Liên hệ trung tâm bảo hành.,18,1,goi_tho,1,panasonic,0,0
+Panasonic,điều hòa,CS-PU9WKH-8M CS-PU12WKH-8M CS-PU18WKH-8M,F93,F 93,Vòng quay máy nén khối ngoài bất thường,Liên hệ trung tâm bảo hành.,18,1,goi_tho,1,panasonic,0,0
+Panasonic,điều hòa,CS-PU9WKH-8M CS-PU12WKH-8M CS-PU18WKH-8M,F94,F 94,Bảo vệ quá áp đầu đẩy máy nén,Liên hệ trung tâm bảo hành.,18,1,goi_tho,1,panasonic,0,0
+Panasonic,điều hòa,CS-PU9WKH-8M CS-PU12WKH-8M CS-PU18WKH-8M,F95,F 95,Bảo vệ áp suất cao làm lạnh khối ngoài,Liên hệ trung tâm bảo hành.,18,1,goi_tho,1,panasonic,0,0
+Panasonic,điều hòa,CS-PU9WKH-8M CS-PU12WKH-8M CS-PU18WKH-8M,F96,F 96,Bảo vệ quá nhiệt điện trở máy nén,Liên hệ trung tâm bảo hành.,18,1,goi_tho,1,panasonic,0,0
+Panasonic,điều hòa,CS-PU9WKH-8M CS-PU12WKH-8M CS-PU18WKH-8M,F97,F 97,Bảo vệ quá nhiệt máy nén,Liên hệ trung tâm bảo hành.,18,1,goi_tho,1,panasonic,0,0
+Panasonic,điều hòa,CS-PU9WKH-8M CS-PU12WKH-8M CS-PU18WKH-8M,F98,F 98,Bảo vệ tổng dòng điện hoạt động,Liên hệ trung tâm bảo hành.,18,1,goi_tho,1,panasonic,0,0
+Panasonic,điều hòa,CS-PU9WKH-8M CS-PU12WKH-8M CS-PU18WKH-8M,F99,F 99,Nhận biết dòng điện một chiều DC khối ngoài,Liên hệ trung tâm bảo hành.,18,1,goi_tho,1,panasonic,0,0
+Electrolux,máy giặt,EWF9042Q7WB EWF9042R7SB EWF1042Q7WB EWF1042R7SB EWF1142Q7WB EWF1142R7SB,EA0,,Không tìm thấy thông tin đăng ký trên máy hoặc dữ liệu nguồn,Tắt rồi mở lại máy.,70,0,thu_roi_goi,1,ewf1042r7sb,0,0
+Electrolux,máy giặt,EWF1141R9SB,E41,,Cửa chưa được đóng,Tắt máy và đóng cửa lại chắc chắn.,87,0,thu_roi_goi,1,ewf1141r9sb,0,0
+Electrolux,máy giặt,EWF1141R9SB,EH1,,Nguồn điện chính không ổn định,Liên hệ trung tâm bảo hành.,87,1,goi_tho,1,ewf1141r9sb,0,0
+Electrolux,máy giặt,EWF1141R9SB,EH2,,Nguồn điện chính không ổn định,Liên hệ trung tâm bảo hành.,87,1,goi_tho,1,ewf1141r9sb,0,0
+Electrolux,máy giặt,EWF1141R9SB,EH3,,Nguồn điện chính không ổn định,Liên hệ trung tâm bảo hành.,87,1,goi_tho,1,ewf1141r9sb,0,0
+Electrolux,máy giặt,EWF1141R9SB,ECE,,Lỗi mạch cảm biến AutoDose,Liên hệ trung tâm bảo hành.,87,1,goi_tho,1,ewf1141r9sb,0,0
+Electrolux,máy giặt,EWF1141R9SB,E11,,Máy không được đổ đầy nước,"Tắt máy trước khi kiểm tra.|Kiểm tra và mở vòi cấp nước.|Kiểm tra đầu nối ống nạp có bị đè, xoắn không.",87,0,tu_sua,1,ewf1141r9sb,0,0
+Electrolux,máy giặt,EWF1141R9SB,E21,,Máy không thể xả hoặc vắt,Tắt máy trước khi kiểm tra đầu nối và xem ống xả có bị đè hoặc xoắn không.,87,0,thu_roi_goi,1,ewf1141r9sb,0,0
+Electrolux,máy giặt,EWF1141R9SB,EF2,,Quá nhiều bọt do lượng hoặc loại chất giặt tẩy,Giảm lượng chất giặt tẩy và dùng đúng loại trong lần giặt sau.,88,0,thu_roi_goi,1,ewf1141r9sb,0,0
+Electrolux,máy giặt,EWF1141R9SB,EF3,,Nước rò rỉ bên trong máy,Liên hệ trung tâm bảo hành.,88,1,goi_tho,1,ewf1141r9sb,1,0
+Electrolux,máy giặt,EWF1141R9SB,EAA,,Điều khiển từ xa không hoạt động do mất thông tin đăng ký,Tắt rồi mở lại máy.,89,0,thu_roi_goi,1,ewf1141r9sb,0,0

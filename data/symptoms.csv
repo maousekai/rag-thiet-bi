@@ -1,0 +1,30 @@
+﻿book,page,info,meaning,action
+samsung,44,0,Máy giặt rung mạnh hoặc gây tiếng ồn,"Kiểm tra máy đứng trên nền phẳng và không chạm đồ vật xung quanh.|Khi máy đã dừng, trải đều quần áo trong lồng."
+samsung,45,0,Nhiệt độ nước cấp không đúng,Kiểm tra mức nhiệt đã chọn.|Kiểm tra hai vòi đã mở và các ống nối đúng vòi.
+samsung,46,0,Quá nhiều bọt khi giặt,"Dùng chất giặt tẩy hiệu suất cao (HE).|Giảm lượng chất giặt tẩy khi nước mềm, ít đồ hoặc đồ ít bẩn."
+samsung,46,0,Nước vừa vào đã thoát ngay,Kiểm tra vị trí lắp ống thoát và xem ống có bị tắc không.
+lg,33,0,Có tiếng lạch cạch trong lồng giặt,"Dừng máy, chờ lồng đứng yên và kiểm tra vật lạ như chìa khóa, tiền xu."
+lg,33,0,Máy rung và phát tiếng ồn,Kiểm tra độ chắc của sàn.|Dừng máy và xếp lại đồ giặt sau khi cửa mở.
+lg,36,0,Quần áo bị nhăn,Tránh nhồi chặt đồ trong lồng.|Kiểm tra kết nối nước nóng và nước lạnh.
+lg,36,0,Lồng giặt có mùi ẩm mốc,Chạy chức năng Vệ sinh lồng thường xuyên.
+daikin,69,1,Máy điều hòa không chạy ngay sau khi vừa tắt bật lại hoặc đổi chế độ,Chờ khoảng 3 phút để máy hoàn thành thời gian bảo vệ.
+daikin,69,1,Quạt dàn nóng ngoài trời vẫn quay sau khi tắt máy,Quạt có thể quay thêm 60 giây để bảo vệ hệ thống.
+daikin,69,0,"Điều khiển từ xa tối màn hình, tín hiệu yếu hoặc kém nhạy",Thay toàn bộ pin bằng pin kiềm AAA.LR03 mới.
+daikin,69,1,Sương mù tỏa ra từ dàn lạnh,Không khí trong phòng gặp luồng gió lạnh có thể tạo hơi sương.
+daikin,71,0,"Hiệu quả làm lạnh kém, phòng không mát","Kiểm tra nhiệt độ, tốc độ và hướng gió đã cài.|Đóng cửa ra vào và cửa sổ.|Quan sát xem có vật cản luồng gió vào, ra không."
+daikin,70,0,Phòng không đạt nhiệt độ cài đặt,"Kiểm tra hướng gió có thổi vào tường không.|Nếu không cần ưu tiên kiểm soát độ ẩm, hủy chế độ HUMIDITY."
+panasonic,16,1,Đèn TIMER luôn sáng,Lịch hẹn giờ sẽ lặp lại hằng ngày sau khi cài đặt.
+panasonic,16,1,Đèn POWER nhấp nháy trước khi máy bật theo hẹn giờ,Máy có thể khởi động sớm tới 15 phút để đạt nhiệt độ đã chọn.
+panasonic,16,1,Sương phun ra từ dàn lạnh trong nhà,Không khí có thể ngưng tụ trong quá trình làm lạnh.
+panasonic,16,1,Có tiếng nước chảy khi điều hòa đang chạy,Âm thanh có thể do dòng môi chất lạnh trong máy.
+panasonic,16,0,"Chế độ COOL làm lạnh kém, phòng không mát",Kiểm tra nhiệt độ cài đặt.|Đóng các cửa sổ và cửa ra vào.
+panasonic,16,1,Máy chậm chạy sau khi khởi động lại,Máy có thể chờ vài phút để bảo vệ máy nén.
+electrolux,26,0,Máy giặt rung hoặc gây tiếng ồn,"Kiểm tra độ cân bằng của máy và độ chắc của sàn.|Tạm dừng, chờ lồng dừng hẳn rồi phân bố lại đồ giặt."
+electrolux,26,0,"Giặt không sạch, còn vết bẩn","Kiểm tra loại, lượng bột giặt và nhiệt độ.|Xử lý vết bẩn trước khi giặt và giảm khối lượng đồ."
+lg,34,0,Máy không hoạt động hoặc không chạy sau khi chọn chương trình,"Nhấn NGUỒN, chọn lại chương trình rồi nhấn KHỞI ĐỘNG/TẠM DỪNG.|Kiểm tra áp lực nước ở vòi khác trong nhà."
+lg,34,0,"Bột giặt hoặc nước giặt còn dư trong ngăn, không phân phối hết",Dùng đúng lượng chất giặt tẩy theo hướng dẫn trên bao bì.
+lg,35,0,"Chu trình giặt kéo dài, lâu hơn bình thường","Với mẻ giặt quá ít, thêm đồ để cân bằng.|Giặt chung các món có khối lượng tương tự.|Khi máy đã dừng và cửa mở, gỡ đồ quấn vào nhau rồi xếp lại."
+lg,35,0,Quần áo bị ố hoặc đổi màu,"Đo lượng chất tẩy và dùng đúng ngăn phân phối.|Giặt riêng đồ màu tối, đồ sáng và đồ trắng.|Tách đồ bẩn nhiều với đồ bẩn ít."
+samsung,43,0,"Máy đã bật nhưng chu trình không bắt đầu chạy, máy không hoạt động",Đóng kín nắp máy.|Kiểm tra các vòi nước đã mở.|Kiểm tra chức năng Khóa Trẻ Em đã tắt.|Nhấn Bắt Đầu/Tạm Dừng theo hướng dẫn của máy.
+samsung,43,1,Tiếng tách trước khi máy lấy nước,"Ở kiểu máy có khóa nắp, đây có thể là lúc máy kiểm tra khóa nắp và thoát nước nhanh."
+samsung,45,0,"Nắp máy bị khóa, không mở được khi đang giặt","Với máy có khóa nắp, hủy Khóa Trẻ Em nếu đang bật.|Nhấn Bắt Đầu/Tạm Dừng để tạm dừng vận hành."

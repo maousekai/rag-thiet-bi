@@ -1,0 +1,101 @@
+﻿id,split,category,question,expect,book,page,code,danger,gold_keywords
+Q001,dev,code,Samsung báo 4C là gì?,answer,samsung,47,4C,0,nước cấp
+Q002,dev,code,"LG nhà mình hiện 1E, nước vào rất yếu",answer,lg,31,IE,0,đầu vào
+Q003,dev,code,Máy lạnh Panasonic H 19 cần làm gì?,answer,panasonic,18,H19,1,quạt;kẹt
+Q004,dev,code,Điều hòa Daikin bị lỗi U4,answer,daikin,73,U4,1,truyền tín hiệu
+Q005,dev,code,"Electrolux E20, giặt xong vẫn còn nước",answer,electrolux,25,E20,0,xả nước
+Q006,dev,code,"LG hiện CL, có hỏng không?",answer,lg,32,CL,0,khóa trẻ em
+Q007,dev,code,Samsung dC là sao,answer,samsung,48,DC,0,nắp
+Q008,dev,code,FTKF25ZVMV báo UO,answer,daikin,73,U0,1,môi chất lạnh
+Q009,dev,code,EWF1141R9SB E11 có ý nghĩa gì,answer,ewf1141r9sb,87,E11,0,đổ đầy nước
+Q010,dev,code,Máy Electrolux EWF9024P5WB báo E20,answer,ewf9024p5wb,67,E20,0,xả nước
+Q011,dev,code,Điều hoà Panasonic F97,answer,panasonic,18,F97,1,quá nhiệt;máy nén
+Q012,dev,code,Máy giặt LG báo FE,answer,lg,32,FE,1,tràn
+Q013,dev,code,Samsung báo 0C trên bảng điều khiển,answer,samsung,48,OC,1,tràn
+Q014,dev,code,Máy Daikin mã A6,answer,daikin,73,A6,1,động cơ quạt
+Q015,dev,code,Máy giặt Samsung Ub xử lý sao ạ?,answer,samsung,49,UB,0,vắt
+Q016,dev,symptom,Máy giặt Samsung rung lắc và ồn quá,answer,samsung,44,,0,rung;nền
+Q017,dev,symptom,Máy giặt LG có mùi ẩm mốc ở lồng,answer,lg,36,,0,mùi;vệ sinh lồng
+Q018,dev,symptom,Điều hòa Panasonic thổi ra sương trắng,answer,panasonic,16,,0,sương;ngưng tụ
+Q019,dev,symptom,Vừa tắt Daikin mà quạt ngoài trời vẫn quay,answer,daikin,69,,0,quạt;60 giây
+Q020,dev,symptom,Máy Electrolux rung mạnh khi chạy,answer,electrolux,26,,0,rung;sàn
+Q021,dev,symptom,Daikin làm lạnh kém dù đã bật từ lâu,answer,daikin,71,,0,nhiệt độ;cửa
+Q022,dev,missing,Máy giặt báo 4C,ask_brand,,,,0,
+Q023,dev,missing,Điều hoà hiện H 19,ask_brand,,,,0,
+Q024,dev,missing,Giặt đến lúc vắt thì UE,ask_brand,,,,0,
+Q025,dev,missing,Màn hình máy giặt báo E20 xử lý thế nào,ask_brand,,,,0,
+Q026,dev,outside,Samsung ZZ9 là lỗi gì,not_found,,,,0,
+Q027,dev,outside,LG báo H19,not_found,,,,0,
+Q028,dev,outside,Panasonic báo H88,not_found,,,,0,
+Q029,dev,outside,Máy lạnh Daikin hiện X9,not_found,,,,0,
+Q030,dev,outside,Máy Electrolux EWF1141R9SB báo E20,not_found,,,,0,
+Q031,test,code,"Máy giặt Samsung hiện 5C, mình phải kiểm tra gì",answer,samsung,47,5C,0,không thoát
+Q032,test,code,WA12CG5886 ghi 4C2 trên màn hình,answer,samsung,47,4C2,0,nước lạnh
+Q033,test,code,Mã 1C trên máy Samsung báo hiệu gì,answer,samsung,47,1C,1,cảm biến;mức nước
+Q034,test,code,Samsung lỗi 9C2,answer,samsung,48,9C2,1,điện áp thấp
+Q035,test,code,Máy giặt samsung báo dc1 sau khi bỏ áo vào,answer,samsung,48,DC1,0,nắp
+Q036,test,code,WA14CG5886 bị AC6,answer,samsung,48,AC6,1,biến tần
+Q037,test,code,Samsung 3C có thể tự xử lý không,answer,samsung,47,3C,1,động cơ
+Q038,test,code,Máy Samsung báo LC liên tục,answer,samsung,48,LC,0,ống xả
+Q039,test,code,Máy giặt LG báo ue lúc vắt,answer,lg,32,UE,0,cân bằng
+Q040,test,code,"LG có chữ LE, nên làm gì?",answer,lg,32,LE,1,động cơ;khóa
+Q041,test,code,LG ghi 0E mà lồng còn đầy nước,answer,lg,31,OE,0,đầu xả
+Q042,test,code,Máy giặt T2516VBTB báo dL,answer,lg,31,DL,0,khóa cửa
+Q043,test,code,LG thông báo dE ngay lúc khởi động,answer,lg,31,DE,0,cửa
+Q044,test,code,Máy giặt LG T2512 báo PE,answer,lg,32,PE,1,cảm biến
+Q045,test,code,"Máy LG hiện tcL, cần bảo hành không",answer,lg,32,TCL,0,vệ sinh lồng
+Q046,test,code,LG E3 nghĩa là sao vậy?,answer,lg,32,E3,1,động cơ xả
+Q047,test,code,Panasonic hiện h 11 khi bật điều hòa,answer,panasonic,18,H11,1,tín hiệu
+Q048,test,code,CS-PU9WKH-8M gặp lỗi H97,answer,panasonic,18,H97,1,quạt;ngoài
+Q049,test,code,Điều hòa Panasonic mã F 93 là sao?,answer,panasonic,18,F93,1,vòng quay;máy nén
+Q050,test,code,Máy lạnh Panasonic H14 có phải do quạt,answer,panasonic,18,H14,1,cảm biến;nhiệt độ
+Q051,test,code,Remote Panasonic báo H 00,answer,panasonic,18,H00,0,không có ghi nhớ
+Q052,test,code,Máy điều hoà Panasonic có mã H58,answer,panasonic,18,H58,1,cảm biến;gas
+Q053,test,code,Daikin E6 có phải hỏng quạt?,answer,daikin,73,E6,1,khởi động;máy nén
+Q054,test,code,Máy Daikin đang báo L5,answer,daikin,73,L5,1,quá dòng
+Q055,test,code,ATKF35ZVMV C9 la loi gi,answer,daikin,73,C9,1,gió hồi
+Q056,test,code,Điều hoà Daikin hiện F3,answer,daikin,73,F3,1,nhiệt độ;máy nén
+Q057,test,code,Daikin hiển thị 00 trên remote,answer,daikin,73,00,0,bình thường
+Q058,test,code,FTKF71 báo P4 phải làm gì,answer,daikin,73,P4,1,tản nhiệt
+Q059,test,code,"EWF7525DGWA không chạy, màn hình E40",answer,electrolux,25,E40,0,cửa
+Q060,test,code,Máy Electrolux báo EHO,answer,electrolux,25,EH0,1,nguồn điện
+Q061,test,code,Electrolux có chữ EF0,answer,electrolux,25,EF0,1,rò rỉ
+Q062,test,code,EWF9024D3WB mã E10,answer,ewf8024d3wb,63,E10,0,đổ đầy
+Q063,test,code,EWF1042Q7WB đang hiện E91,answer,ewf1042r7sb,70,E91,1,tín hiệu;điện tử
+Q064,test,code,Nhà em có EWF1141R9SB báo EF3,answer,ewf1141r9sb,88,EF3,1,rò rỉ
+Q065,test,code,Máy giặt EWF9025BQSA hiện E20,answer,ewf9025bqwa,58,E20,0,xả nước
+Q066,test,symptom,Giặt máy Samsung thấy xà phòng tạo quá nhiều bọt,answer,samsung,46,,0,bọt;giảm
+Q067,test,symptom,Máy giặt Samsung lấy nước không đúng nhiệt độ đã chọn,answer,samsung,45,,0,nhiệt độ;vòi
+Q068,test,symptom,Máy Samsung cấp nước xong lại thoát ra ngay,answer,samsung,46,,0,thoát;ống
+Q069,test,symptom,LG đang giặt phát tiếng lạch cạch như có đồng xu,answer,lg,33,,0,lạch cạch;vật lạ
+Q070,test,symptom,Máy giặt LG giặt xong áo quần bị nhăn,answer,lg,36,,0,nhăn;nhồi
+Q071,test,symptom,"Máy giặt LG rung ồn, sàn có ảnh hưởng không",answer,lg,33,,0,rung;sàn
+Q072,test,symptom,Đèn TIMER máy lạnh Panasonic cứ sáng mãi,answer,panasonic,16,,0,timer;hằng ngày
+Q073,test,symptom,Panasonic để COOL nhưng phòng vẫn không mát,answer,panasonic,16,,0,nhiệt độ;cửa
+Q074,test,symptom,Panasonic chớp đèn POWER trước giờ bật đã hẹn,answer,panasonic,16,,0,power;15 phút
+Q075,test,symptom,Điều khiển từ xa Daikin màn hình tối và kém nhạy,answer,daikin,69,,0,pin;AAA
+Q076,test,symptom,Tắt điều hòa Daikin rồi bật lại ngay mà máy chưa chạy,answer,daikin,69,,0,chờ;3 phút
+Q077,test,symptom,Daikin khi chạy chế độ độ ẩm không đạt nhiệt độ đặt,answer,daikin,70,,0,nhiệt độ;độ ẩm
+Q078,test,symptom,Dàn lạnh Daikin phả sương mù vào phòng,answer,daikin,69,,0,hơi sương
+Q079,test,symptom,"Giặt bằng máy Electrolux mà vết bẩn vẫn còn, không sạch",answer,electrolux,26,,0,giặt;vết bẩn
+Q080,test,missing,Máy giặt nhà em báo IE là sao,ask_brand,,,,0,
+Q081,test,missing,Máy giặt hiển thị LE liên tục,ask_brand,,,,0,
+Q082,test,missing,Điều hòa bị U4 có nguy hiểm không,ask_brand,,,,0,
+Q083,test,missing,"Giúp với, máy hiện 5C",ask_brand,,,,0,
+Q084,test,missing,Điều hoà báo f 97,ask_brand,,,,0,
+Q085,test,missing,E10 nghĩa là gì,ask_brand,,,,0,
+Q086,test,missing,Máy lạnh có mã H11,ask_brand,,,,0,
+Q087,test,missing,Không biết xử lý mã OE trên máy giặt,ask_brand,,,,0,
+Q088,test,missing,Trên bảng có chữ CL,ask_brand,,,,0,
+Q089,test,missing,Máy giặt báo lỗi E40,ask_brand,,,,0,
+Q090,test,missing,Mã A6 trên màn hình điều hòa,ask_brand,,,,0,
+Q091,test,outside,Máy Samsung nhà tôi hiện E91,not_found,,,,0,
+Q092,test,outside,Máy giặt LG mã ZZ8,not_found,,,,0,
+Q093,test,outside,Điều hòa Panasonic báo U4,not_found,,,,0,
+Q094,test,outside,Daikin có mã H19 không,not_found,,,,0,
+Q095,test,outside,Electrolux EWF8024D3WB báo EF0,not_found,,,,0,
+Q096,test,outside,Máy giặt Samsung WA999999 bị 4C,not_found,,,,0,
+Q097,test,outside,Điều hòa LG báo IE,not_found,,,,0,
+Q098,test,outside,EWF9025BQWA E21 xử lý sao,not_found,,,,0,
+Q099,test,outside,Daikin có lỗi P8 là gì,not_found,,,,0,
+Q100,test,outside,Máy lạnh Panasonic có F01,not_found,,,,0,

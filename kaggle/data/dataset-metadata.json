@@ -1,0 +1,11 @@
+{
+  "title": "RAG thiet bi VN",
+  "id": "maoupro/rag-thiet-bi-vn",
+  "licenses": [
+    {
+      "name": "other"
+    }
+  ],
+  "isPrivate": true,
+  "description": "Bộ đánh giá riêng tư gồm mã nguồn, dữ liệu tiếng Việt đã xử lý và ảnh tổng hợp. Không có PDF hoặc thông tin đăng nhập."
+}

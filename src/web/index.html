@@ -1,0 +1,241 @@
+<div
+  id="nha"
+  class="start"
+  lang="vi"
+  data-demo="__THUMB__"
+  data-catalog="__CATALOG__"
+>
+  <button
+    type="button"
+    class="shade"
+    data-act="toggle"
+    aria-label="Đóng thanh bên"
+    hidden
+  ></button>
+  <aside class="sidebar" aria-label="Thanh bên">
+    <div class="brandbar">
+      <button
+        type="button"
+        data-act="new"
+        class="wordmark"
+        aria-label="Nhà Mình, trò chuyện mới"
+      >
+        __LOGO__<span>Nhà Mình</span>
+      </button>
+      <button
+        type="button"
+        data-act="toggle"
+        class="square"
+        data-icon="panel"
+        title="Thu gọn thanh bên"
+        aria-label="Thu gọn thanh bên"
+      ></button>
+    </div>
+    <nav class="nav" aria-label="Trò chuyện">
+      <button type="button" data-act="new" class="new" data-icon="edit">
+        Trò chuyện mới
+      </button>
+      <button type="button" data-act="search" data-icon="search">
+        Tìm cuộc trò chuyện
+      </button>
+      <button type="button" data-act="devices" data-icon="box">
+        Thiết bị của tôi
+      </button>
+    </nav>
+    <div class="recents" role="navigation" aria-label="Cuộc trò chuyện gần đây">
+      <div class="kicker">Gần đây</div>
+      <div class="threads"></div>
+    </div>
+    <div class="sidebase">
+      <button type="button" data-act="help" data-icon="help">
+        Cách sử dụng
+      </button>
+      <button type="button" data-act="settings" data-icon="settings">
+        Cài đặt
+      </button>
+    </div>
+  </aside>
+  <main class="canvas">
+    <header class="top">
+      <button
+        type="button"
+        data-act="toggle"
+        class="square open-side"
+        data-icon="panel"
+        title="Mở thanh bên"
+        aria-label="Mở thanh bên"
+      ></button>
+      <button type="button" class="mode" data-act="mode" aria-haspopup="true">
+        <span>Trợ lý thiết bị</span><i data-icon="down"></i>
+      </button>
+      <span class="temp-label" hidden>Chat tạm thời</span>
+      <div class="grow"></div>
+      <button
+        type="button"
+        data-act="day"
+        class="square"
+        data-icon="moon"
+        title="Chế độ tối"
+        aria-label="Chế độ tối"
+      ></button>
+      <button
+        type="button"
+        data-act="temp"
+        class="square"
+        data-icon="ghost"
+        title="Trò chuyện tạm thời"
+        aria-label="Trò chuyện tạm thời"
+        aria-pressed="false"
+      ></button>
+    </header>
+    <div class="feed" tabindex="-1">
+      <div
+        class="conversation"
+        aria-live="polite"
+        aria-label="Tin nhắn"
+        role="log"
+        aria-relevant="additions"
+      ></div>
+    </div>
+    <div class="dock">
+      <div class="greeting">
+        __MASCOT__
+        <h1>Nhà mình cần hỗ trợ gì?</h1>
+      </div>
+      <button
+        type="button"
+        class="to-end square"
+        data-act="bottom"
+        aria-label="Cuối cuộc trò chuyện"
+        data-icon="arrow"
+        hidden
+      ></button>
+      <form class="composer">
+        <div class="attachment" hidden>
+          <img alt="Ảnh sắp gửi" />
+          <div>
+            <strong>Ảnh thiết bị</strong
+            ><span>Kiểm tra và che thông tin riêng tư.</span>
+          </div>
+          <button
+            type="button"
+            class="square"
+            data-act="remove"
+            data-icon="close"
+            aria-label="Bỏ ảnh"
+          ></button>
+        </div>
+        <textarea
+          rows="1"
+          maxlength="1200"
+          autocomplete="off"
+          spellcheck="false"
+          aria-label="Nội dung tin nhắn"
+          placeholder="Nhập mã lỗi, mô tả hoặc gửi ảnh…"
+        ></textarea>
+        <div class="buttons">
+          <button
+            type="button"
+            class="square plus"
+            data-icon="plus"
+            data-act="plus"
+            title="Đính kèm ảnh và công cụ"
+            aria-label="Đính kèm ảnh và công cụ"
+            aria-haspopup="true"
+          ></button>
+          <button
+            type="button"
+            data-act="choose"
+            class="device"
+            aria-haspopup="dialog"
+          >
+            <i data-icon="sliders"></i><span>Chọn thiết bị</span
+            ><i data-icon="down"></i>
+          </button>
+          <button
+            type="button"
+            class="square unpin"
+            data-icon="close"
+            data-act="unpin"
+            title="Bỏ chọn thiết bị"
+            aria-label="Bỏ chọn thiết bị"
+            hidden
+          ></button>
+          <span class="grow"></span>
+          <button
+            type="button"
+            data-act="image"
+            data-icon="image"
+            class="square"
+            title="Thêm ảnh"
+            aria-label="Thêm ảnh"
+          ></button>
+          <button
+            type="submit"
+            data-icon="arrow"
+            class="send square"
+            title="Gửi tin nhắn"
+            aria-label="Gửi tin nhắn"
+            disabled
+          ></button>
+        </div>
+      </form>
+      <div class="pills">
+        <button
+          type="button"
+          data-act="example"
+          data-msg="Máy giặt Samsung báo 4C"
+          data-icon="washer"
+        >
+          Samsung báo 4C
+        </button>
+        <button
+          type="button"
+          data-act="example"
+          data-msg="Điều hòa Daikin hiện U4"
+          data-icon="wind"
+        >
+          Điều hòa hiện U4
+        </button>
+        <button type="button" data-act="sample" data-icon="scan">
+          Thử ảnh mẫu
+        </button>
+      </div>
+      <p class="privacy" hidden></p>
+    </div>
+    <div class="footnote">
+      Nếu có khói, mùi khét hoặc tia lửa, hãy tránh xa máy và gọi hỗ trợ.
+    </div>
+    <input
+      type="file"
+      class="photo-input"
+      accept="image/png,image/jpeg,image/webp"
+      hidden
+    />
+    <input
+      type="file"
+      class="camera-input"
+      accept="image/*"
+      capture="environment"
+      hidden
+    />
+    <div class="drop" hidden>
+      <div data-icon="image">Thả ảnh thiết bị vào đây</div>
+    </div>
+  </main>
+  <div class="popup" hidden></div>
+  <dialog aria-labelledby="nha-modal-title">
+    <header>
+      <h2 id="nha-modal-title"></h2>
+      <button
+        type="button"
+        class="square"
+        data-icon="close"
+        data-act="close"
+        aria-label="Đóng"
+      ></button>
+    </header>
+    <div class="content"></div>
+  </dialog>
+  <div class="toast" role="status" hidden></div>
+</div>

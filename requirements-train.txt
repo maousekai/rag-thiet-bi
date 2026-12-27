@@ -1,0 +1,3 @@
+# Chỉ cần khi Hit@3 nhóm triệu chứng trên dev dưới 0,90 và có GPU.
+-r requirements.txt
+datasets==4.4.2
