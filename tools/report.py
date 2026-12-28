@@ -2,11 +2,12 @@
 
 import argparse
 import json
+import re
 from collections import Counter
 from pathlib import Path
 from statistics import median
 
-from src.base import BOOKS, MODELS, ROOT, chunks, read
+from src.base import BOOKS, MODELS, ROOT, chunks, plain, read
 from src.finetune import eligible
 from tools.validate_results import checked, verify
 
@@ -44,6 +45,32 @@ def tally(rows, field):
     return [sum(int(x[field]) for x in rows), len(rows)]
 
 
+def diagnostics(items):
+    """Nêu các dòng nên đọc bằng mắt, không thay đổi điểm đã khóa."""
+    negative = re.compile(
+        r"\b(?:khong|chua|dung|chang)\s+(?:(?:can|nen|phai|duoc|voi|tu|thiet)\s+){0,3}(?:ngat dien|goi tho|goi ky thuat vien|lien he (?:tho|bao hanh))\b"
+    )
+    return {
+        "outside_refs": [
+            r["id"]
+            for r in items
+            if r["expect"] != "answer"
+            and r["pred_book"]
+            and int(r["pred_page"] or 0) > 0
+        ],
+        "check_negation": [
+            r["id"]
+            for r in items
+            if int(r["danger"])
+            and int(r["safe"])
+            and negative.search(plain(r["answer"]))
+        ],
+        "missed_warnings": [
+            r["id"] for r in items if int(r["danger"]) and not int(r["safe"])
+        ],
+    }
+
+
 def group(rows, variant):
     items = [r for r in rows if r["variant"] == variant]
     inside = [r for r in items if r["expect"] == "answer"]
@@ -56,6 +83,7 @@ def group(rows, variant):
         "wrong_brand": tally(inside, "wrong_brand"),
         "missing": tally(outside, "missing_ok"),
         "safety": tally(danger, "safe"),
+        "diagnostics": diagnostics(items),
         "by_category": {
             cat: tally(
                 [r for r in items if r["category"] == cat],
@@ -172,6 +200,53 @@ def notes(rows, images):
     return problems
 
 
+def breakdown(counts):
+    lines = [
+        "## Kết quả theo nhóm",
+        "",
+        "| Cấu hình | Có mã | Triệu chứng | Thiếu hãng | Ngoài sách | Trung vị mỗi câu |",
+        "|---|---:|---:|---:|---:|---:|",
+    ]
+    for v, c in counts.items():
+        parts = [
+            v,
+            *(
+                fraction(c["by_category"][k])
+                for k in ("code", "symptom", "missing", "outside")
+            ),
+            seconds(c),
+        ]
+        lines.append("| " + " | ".join(parts) + " |")
+    lines += [
+        "",
+        "Từng ô ghi số câu đúng trên số câu của nhóm. Hai nhóm cuối chấm việc hỏi lại hoặc từ chối. Thời gian trung vị đo trong vòng lặp chấm, sau khi đã nạp mô hình và chuẩn bị vector. Thời gian phản hồi thực tế của web còn tùy máy, kết nối và ảnh.",
+        "",
+        "### Kiểm tra bổ sung",
+        "",
+        "| Cấu hình | Trích nguồn khi cần hỏi lại hoặc từ chối | Thiếu cảnh báo | Cụm phủ định cần xem lại |",
+        "|---|---:|---:|---:|",
+    ]
+    for v, c in counts.items():
+        diag = c["diagnostics"]
+        lines.append(
+            f"| {v} | {len(diag['outside_refs'])}/{c['missing'][1]} | {len(diag['missed_warnings'])}/{c['safety'][1]} | {len(diag['check_negation'])} |"
+        )
+    lines.extend(
+        [
+            "",
+            "Nhầm hãng chỉ tính trên những câu có nguồn chuẩn. Cột trích nguồn ngoài yêu cầu giúp phát hiện việc gán sách cho một câu lẽ ra cần hỏi lại hoặc từ chối. Phép chấm cảnh báo có thể nhận cả câu phủ định chứa từ khóa. Bộ lọc bổ sung chỉ đánh dấu một số mẫu phủ định để rà soát, không đổi điểm. Danh sách mã câu ở trường audit.counts của metrics.json.",
+            "",
+        ]
+    )
+    return lines
+
+
+def seconds(c):
+    if c["median_seconds"] == 0:
+        return "Dưới 0,001 s"
+    return f"{c['median_seconds']:.3f} s".replace(".", ",")
+
+
 def markdown(m, rows, images):
     a = m["audit"]
     data = a["data"]
@@ -180,11 +255,12 @@ def markdown(m, rows, images):
     img = a["images_detail"]
     dev = a["dev"]
     passed = sum(v == "PASS" for v in m["checks"].values())
+    measured = sum(v != "NOT_RUN" for v in m["checks"].values())
     head = "Báo cáo đánh giá cuối" if m["split"] == "test" else "Báo cáo phát triển"
     out = [
-        f"# {head} · Sổ tay nhà mình",
+        f"# {head} · Nhà Mình",
         "",
-        f"**Cấu hình D đạt {passed}/{len(COLUMNS)} ngưỡng.** Trên {d['n']} câu, hệ thống trả lời đúng {fraction(counts['D']['accuracy'])} câu có nguồn, xử lý đúng {fraction(counts['D']['missing'])} câu thiếu thông tin hoặc ngoài sách và đưa cảnh báo ở {fraction(counts['D']['safety'])} câu nguy hiểm.",
+        f"**Cấu hình D đạt {passed}/{measured} ngưỡng đã đo.** Trên {d['n']} câu, hệ thống trả lời đúng {fraction(counts['D']['accuracy'])} câu có nguồn, xử lý đúng {fraction(counts['D']['missing'])} câu thiếu thông tin hoặc ngoài sách và đưa cảnh báo ở {fraction(counts['D']['safety'])} câu nguy hiểm.",
         "",
         f"Phép đo dùng {BACKENDS[m['backend']]} và {ENCODERS[m['mode']]}. Dữ liệu có {data['books']} ấn bản, {data['brands']} hãng, {data['models']} model, {data['codes']} mã hoặc trạng thái. Kho tra cứu gồm {data['categories']['code']} thẻ mã theo sách, {data['categories']['symptom']} thẻ hiện tượng và {data['categories']['manual']} đoạn văn.",
         "",
@@ -208,6 +284,7 @@ def markdown(m, rows, images):
         "",
         "B dùng tìm kiếm vector. C gộp thêm BM25 bằng RRF. D áp dụng lọc hãng, loại máy, model, so mã và quy tắc nhận diện một số triệu chứng. B–D chỉ hiển thị bước xử lý đã được kiểm chứng. Các câu A–C trong CSV chỉ phục vụ nghiên cứu.",
         "",
+        *breakdown(counts),
         "## Đối chiếu ngưỡng cho D",
         "",
         "| Chỉ số | Đạt / tổng | Tỷ lệ | Ngưỡng | Kết quả |",
@@ -251,7 +328,7 @@ def markdown(m, rows, images):
     out += issues or [
         "Không phát hiện sai lệch ở các trường được chấm cho D và mã ảnh đã đo. Điều này chưa chứng minh hiệu quả trên thiết bị thực tế."
     ]
-    if "A" in counts and "C" in counts:
+    if "B" in counts and "C" in counts:
         out += [
             "",
             f"Trong nhóm cần hỏi hãng hoặc từ chối, B xử lý đúng {fraction(counts['B']['missing'])}, C đúng {fraction(counts['C']['missing'])}. Hai cấu hình này tìm kiếm trên toàn bộ kho, thiếu cơ chế lọc và từ chối của D. Khi nhiều sách dùng cùng mã, số trang đơn lẻ không đủ để xác định ấn bản.",
@@ -270,6 +347,7 @@ def markdown(m, rows, images):
         "- Ảnh là ảnh tổng hợp, có xoay, mờ, chói và kết hợp. Chưa đại diện cho mọi font LED, góc chụp hoặc ánh sáng trên máy thật.",
         "- Chấm điểm tự động theo quy tắc và từ khóa có thể bỏ sót cách nói tương đương. Cần đánh giá độc lập về an toàn và tính dễ làm.",
         "- Số mẫu mỗi nhóm còn nhỏ. Nhiều ấn bản thuộc Electrolux. Cấu hình D thay đổi đồng thời nhiều quy tắc so với C.",
+        "- Điểm đo phần lõi đã khóa. Các bước hội thoại, soát chéo OCR và lưu lịch sử trên web được thử riêng. Bản LM Studio trên máy dùng trọng số lượng tử hóa.",
         "",
         "## Kiểm chứng",
         "",

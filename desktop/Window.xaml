@@ -1,0 +1,220 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Title="Nhà Mình" Width="710" Height="667" MinWidth="555" MinHeight="500" MaxWidth="925"
+ FontFamily="Segoe UI" FontSize="14" Background="#F6F6FB" Foreground="#202036" WindowStartupLocation="CenterScreen"
+ TextOptions.TextFormattingMode="Display" UseLayoutRounding="True" SnapsToDevicePixels="True">
+  <Window.Resources>
+    <SolidColorBrush x:Key="Ink" Color="#202036"/>
+    <SolidColorBrush x:Key="Dim" Color="#62647D"/>
+    <SolidColorBrush x:Key="Purple" Color="#5E4BD1"/>
+    <Style TargetType="Button">
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Padding" Value="14,10"/>
+      <Setter Property="Background" Value="#EFECFF"/>
+      <Setter Property="Foreground" Value="#5544BD"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border x:Name="shape" CornerRadius="10" Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}" BorderThickness="1" BorderBrush="{TemplateBinding BorderBrush}">
+              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="shape" Property="Opacity" Value="0.86"/></Trigger>
+              <Trigger Property="IsPressed" Value="True"><Setter TargetName="shape" Property="Opacity" Value="0.72"/></Trigger>
+              <Trigger Property="IsEnabled" Value="False"><Setter TargetName="shape" Property="Opacity" Value="0.44"/></Trigger>
+              <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="shape" Property="BorderBrush" Value="#3823AD"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style TargetType="ComboBoxItem">
+      <Setter Property="Padding" Value="12,9"/>
+      <Setter Property="Foreground" Value="#292741"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="ComboBoxItem">
+            <Border x:Name="row" CornerRadius="6" Background="Transparent" Padding="{TemplateBinding Padding}"><ContentPresenter/></Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsSelected" Value="True"><Setter TargetName="row" Property="Background" Value="#F0EFFF"/><Setter Property="Foreground" Value="#5141B9"/></Trigger>
+              <Trigger Property="IsHighlighted" Value="True"><Setter TargetName="row" Property="Background" Value="#E5E0FF"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style TargetType="ComboBox">
+      <Setter Property="Foreground" Value="#393454"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="ComboBox">
+            <Grid>
+              <ToggleButton x:Name="Btn" Focusable="False" IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}" ClickMode="Press" Cursor="Hand">
+                <ToggleButton.Template>
+                  <ControlTemplate TargetType="ToggleButton">
+                    <Border x:Name="frame" CornerRadius="9" BorderThickness="1" Background="#FBFBFF" BorderBrush="#DFDDED">
+                      <Path Data="M0 0 L5 5 L10 0" Stroke="#625C82" StrokeThickness="1.6" StrokeStartLineCap="Round" StrokeEndLineCap="Round" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,1,14,0"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                      <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="frame" Property="BorderBrush" Value="#9485E2"/></Trigger>
+                      <Trigger Property="IsChecked" Value="True"><Setter TargetName="frame" Property="BorderBrush" Value="#6855D7"/></Trigger>
+                      <Trigger Property="IsEnabled" Value="False"><Setter TargetName="frame" Property="Background" Value="#F5F5FA"/></Trigger>
+                    </ControlTemplate.Triggers>
+                  </ControlTemplate>
+                </ToggleButton.Template>
+              </ToggleButton>
+              <ContentPresenter Content="{TemplateBinding SelectionBoxItem}" ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}" Margin="12,0,34,0" VerticalAlignment="Center" IsHitTestVisible="False"/>
+              <Popup x:Name="PART_Popup" Placement="Bottom" IsOpen="{TemplateBinding IsDropDownOpen}" AllowsTransparency="True" Focusable="False" PopupAnimation="Fade">
+                <Border MinWidth="{Binding ActualWidth, ElementName=Btn}" Background="White" BorderBrush="#D9D7EE" CornerRadius="10" Margin="0,4,0,0" BorderThickness="1" Padding="4">
+                  <ScrollViewer CanContentScroll="True"><ItemsPresenter KeyboardNavigation.DirectionalNavigation="Contained"/></ScrollViewer>
+                </Border>
+              </Popup>
+            </Grid>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsKeyboardFocusWithin" Value="True"><Setter TargetName="Btn" Property="Opacity" Value="0.80"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style x:Key="Card" TargetType="Border">
+      <Setter Property="Background" Value="White"/>
+      <Setter Property="CornerRadius" Value="17"/>
+      <Setter Property="BorderBrush" Value="#E7E6F1"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="Padding" Value="20,15"/>
+    </Style>
+    <Style x:Key="Label" TargetType="TextBlock">
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="Foreground" Value="{StaticResource Ink}"/>
+      <Setter Property="FontSize" Value="15"/>
+    </Style>
+    <Style x:Key="Note" TargetType="TextBlock">
+      <Setter Property="FontSize" Value="13"/>
+      <Setter Property="Foreground" Value="{StaticResource Dim}"/>
+      <Setter Property="TextWrapping" Value="Wrap"/>
+      <Setter Property="Margin" Value="0,3,0,0"/>
+    </Style>
+    <Style TargetType="CheckBox">
+      <Setter Property="VerticalAlignment" Value="Center"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="CheckBox">
+            <Border x:Name="track" Background="#D0D0DC" CornerRadius="14" Padding="3" Width="44" Height="25">
+              <Ellipse Fill="White" Width="19" Height="19" Name="Dot" HorizontalAlignment="Left"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsChecked" Value="True"><Setter TargetName="track" Property="Background" Value="{StaticResource Purple}"/><Setter TargetName="Dot" Property="HorizontalAlignment" Value="Right"/></Trigger>
+              <Trigger Property="IsEnabled" Value="False"><Setter TargetName="track" Property="Opacity" Value="0.55"/></Trigger>
+              <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="track" Property="BorderThickness" Value="1"/><Setter TargetName="track" Property="BorderBrush" Value="#3823AD"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+  </Window.Resources>
+  <Grid Margin="24,18,24,18">
+    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+    <DockPanel LastChildFill="True" Margin="1,0,1,15">
+      <Border DockPanel.Dock="Right" Name="Badge" Background="#E9E8F1" CornerRadius="18" Padding="12,6" VerticalAlignment="Center">
+        <StackPanel Orientation="Horizontal">
+          <Ellipse Name="Lamp" Width="8" Height="8" Fill="#807F99" Margin="0,0,8,0"/>
+          <TextBlock Name="State" FontWeight="SemiBold" FontSize="13" Foreground="#56546E" Text="Chưa chạy"/>
+        </StackPanel>
+      </Border>
+      <StackPanel Orientation="Horizontal"><Image Name="Logo" Width="38" Height="38" RenderOptions.BitmapScalingMode="HighQuality"/><TextBlock Text="Nhà Mình" VerticalAlignment="Center" FontSize="23" FontWeight="Bold" Margin="11,-2,0,0"/></StackPanel>
+    </DockPanel>
+    <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Focusable="False">
+    <StackPanel>
+      <Border CornerRadius="17" Padding="22,10,15,10" Margin="0,0,0,13">
+        <Border.Background>
+          <LinearGradientBrush StartPoint="0,0" EndPoint="1,0.5">
+            <GradientStop Color="#EDEAFF" Offset="0"/><GradientStop Color="#E8E5FF" Offset=".58"/><GradientStop Color="#E6F3F3" Offset="1"/>
+          </LinearGradientBrush>
+        </Border.Background>
+        <DockPanel>
+          <Image Name="Art" Width="154" Height="94" DockPanel.Dock="Right" RenderOptions.BitmapScalingMode="HighQuality"/>
+          <StackPanel VerticalAlignment="Center">
+            <TextBlock Name="TitleText" Text="Trợ lý thiết bị" FontSize="23" FontWeight="SemiBold" Foreground="#2B2550"/>
+            <TextBlock Name="Intro" Text="Hỏi về máy giặt, điều hòa hoặc gửi ảnh mã lỗi." Style="{StaticResource Note}" MaxWidth="348" HorizontalAlignment="Left" FontSize="14" Foreground="#524F73"/>
+          </StackPanel>
+        </DockPanel>
+      </Border>
+      <Border Name="SetupCard" Style="{StaticResource Card}" Margin="0,0,0,13">
+        <StackPanel>
+          <Grid>
+            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+            <StackPanel VerticalAlignment="Center" Margin="0,0,8,0">
+              <TextBlock Text="Cách chạy" Style="{StaticResource Label}"/>
+              <TextBlock Name="ModelHint" Text="Đọc ảnh và chọn nguồn bằng Qwen3-VL." Style="{StaticResource Note}"/>
+            </StackPanel>
+            <ComboBox Name="Mode" Grid.Column="1" AutomationProperties.Name="Cách chạy" Width="207" Height="40" Padding="10,6" VerticalContentAlignment="Center" FontSize="14" SelectedIndex="0">
+              <ComboBoxItem Content="LM Studio · Qwen 4B" Tag="lmstudio"/>
+              <ComboBoxItem Content="Gọn nhẹ · OCR" Tag="none"/>
+              <ComboBoxItem Content="Ollama · Qwen 4B" Tag="ollama"/>
+              <ComboBoxItem Content="Qwen trực tiếp · GGUF" Tag="gguf"/>
+            </ComboBox>
+          </Grid>
+          <Border Height="1" Background="#ECECF3" Margin="0,13"/>
+          <DockPanel>
+            <CheckBox Name="Dense" DockPanel.Dock="Right" AutomationProperties.Name="Tìm kiếm nâng cao" IsChecked="True" Margin="20,0,0,0"/>
+            <StackPanel>
+              <TextBlock Text="Tìm kiếm nâng cao" Style="{StaticResource Label}"/>
+              <TextBlock Name="DenseHint" Text="BGE-M3 kết hợp tìm theo từ khóa." Style="{StaticResource Note}" />
+            </StackPanel>
+          </DockPanel>
+        </StackPanel>
+      </Border>
+      <Border Name="AccessCard" Style="{StaticResource Card}">
+        <StackPanel>
+          <DockPanel>
+            <ComboBox Name="Remote" DockPanel.Dock="Right" AutomationProperties.Name="Chia sẻ web" Margin="12,0,0,0" Width="207" Height="40" SelectedIndex="0">
+              <ComboBoxItem Content="Chỉ máy này" Tag="local"/>
+              <ComboBoxItem Content="Link khách" Tag="guest"/>
+              <ComboBoxItem Content="Microsoft riêng tư" Tag="private"/>
+            </ComboBox>
+            <StackPanel>
+              <TextBlock Text="Dùng trên thiết bị khác" Style="{StaticResource Label}"/>
+              <TextBlock Name="RemoteHint" Style="{StaticResource Note}" Text="Quét mã QR hoặc mở link để chat."/>
+            </StackPanel>
+          </DockPanel>
+          <Button Name="Login" Content="Đăng nhập Microsoft  ↗" Visibility="Collapsed" Margin="0,10,0,0" HorizontalAlignment="Left" BorderBrush="Transparent" Padding="12,6"/>
+          <Grid Name="Share" Visibility="Collapsed" Margin="0,10,0,0">
+            <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+            <Border Name="QrFrame" BorderBrush="#E9E8F1" BorderThickness="1" CornerRadius="10" Margin="0,0,14,0" Padding="2">
+              <Button Name="Zoom" Padding="0" BorderBrush="Transparent" Background="White" ToolTip="Phóng to mã QR" AutomationProperties.Name="Phóng to mã QR">
+                <Image Name="Qr" Width="212" Height="212" RenderOptions.BitmapScalingMode="NearestNeighbor"/>
+              </Button>
+            </Border>
+            <StackPanel Grid.Column="1" VerticalAlignment="Center">
+              <TextBlock Name="Url" TextWrapping="Wrap" FontSize="16" Foreground="#302963" FontWeight="SemiBold"/>
+              <TextBlock Name="LinkInfo" Style="{StaticResource Note}" Margin="0,6,0,0" />
+              <TextBlock Style="{StaticResource Note}" Text="Bấm mã để phóng to hoặc lưu ảnh QR." Margin="0,5,0,0"/>
+              <WrapPanel Margin="0,10,0,0">
+                <Button Name="Copy" Content="Sao chép link" Padding="12,7" Background="#5E4BD1" Foreground="White" BorderBrush="Transparent" Margin="0,0,8,4"/>
+                <Button Name="OpenLink" Content="Mở thử ↗" Padding="11,7" BorderBrush="Transparent" Margin="0,0,8,4"/>
+                <Button Name="EndLink" Content="Ngắt link" Padding="11,7" Background="White" BorderBrush="#ECDBE1" Foreground="#AC3652" Margin="0,0,0,4"/>
+              </WrapPanel>
+            </StackPanel>
+          </Grid>
+        </StackPanel>
+      </Border>
+    </StackPanel>
+    </ScrollViewer>
+    <StackPanel Grid.Row="2" Margin="0,12,0,0">
+      <ProgressBar Name="BusyBar" Height="3" Margin="0,0,0,6" Foreground="#6957E3" Background="#E1DDF9" BorderThickness="0" IsIndeterminate="True" Visibility="Collapsed"/>
+      <TextBlock Name="Detail" AutomationProperties.LiveSetting="Polite" Style="{StaticResource Note}" FontSize="13" Margin="1,0,1,12" Text="Chat mở trong Edge. Giữ cửa sổ này khi dùng ứng dụng."/>
+      <Grid Height="48">
+        <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="12"/><ColumnDefinition Width="184"/></Grid.ColumnDefinitions>
+        <Button Name="Start" Background="#6150D7" BorderBrush="#6150D7" Foreground="White" FontSize="16" Content="Chạy đầy đủ" IsDefault="True"/>
+        <Button Name="Stop" Grid.Column="2" Foreground="#B53850" Background="White" BorderBrush="#E9CFD6" FontSize="15" IsEnabled="False" AutomationProperties.Name="Tắt hệ thống">
+          <StackPanel Orientation="Horizontal">
+            <Path Data="M10 1V9 M5 4 A8 8 0 1 0 15 4" Stroke="#B53850" StrokeThickness="1.9" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Width="20" Height="21" VerticalAlignment="Center" Margin="0,1,9,0"/>
+            <TextBlock Text="Tắt hệ thống" VerticalAlignment="Center"/>
+          </StackPanel>
+        </Button>
+      </Grid>
+    </StackPanel>
+  </Grid>
+</Window>

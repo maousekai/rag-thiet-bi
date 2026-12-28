@@ -149,3 +149,55 @@ def test_chu_thich_anh_co_ma_nguy_hiem_khong_biet_hang():
         {"action": "confirm", "previous": a["turn"], "brand": "LG", "codes": "IE"}
     )
     assert not b["can_follow"] and "Mở hết" not in b["text"]
+
+
+@pytest.mark.parametrize(
+    "words",
+    [
+        "Sờ vào máy LG DE tê tê",
+        "Rờ vào vỏ bị tê người khi máy LG báo CL",
+        "Đụng máy lạnh là thấy tê ở đầu ngón tay",
+        "LG CL bị tê lúc chạm máy",
+        "LG CL so vao thay te te",
+        "LG CL, tay chạm máy bị giật và máy rò nước",
+        "Samsung 4C máy bị rò điện, mùi khí gas",
+    ],
+)
+def test_cham_dien_bang_cach_noi_thuong_ngay(words):
+    r = Chat(Assistant()).turn({"text": words})
+    assert r["status"] == "emergency" and not r["can_follow"] and not r["refs"]
+
+
+def test_den_nhay_can_hoi_hang_va_dung_remote():
+    chat = Chat(Assistant())
+    for start in [
+        {"action": "blink"},
+        {"text": "Máy chỉ nháy đèn"},
+        {"text": "Đèn TIMER nhấp nháy"},
+    ]:
+        q = chat.turn(start)
+        assert q["status"] == "ask_brand"
+        r = chat.turn({"previous": q["turn"], "text": "Panasonic"})
+        assert (
+            r["status"] == "blink"
+            and "CHECK" in r["text"]
+            and r["refs"][0]["page"] == 18
+        )
+    r = chat.turn({"text": "Máy Daikin chớp đèn liên tục"})
+    assert r["status"] == "blink" and "CANCEL" in r["text"]
+
+
+def test_thu_hien_thi_dau_gach_ma_dien_thoai():
+    chat = Chat(Assistant())
+    for code in ("H-19", "H–19", "h-19"):
+        r = chat.turn({"text": "Máy điều hoà Panasonic báo " + code})
+        assert r["danger"] and r["refs"][0]["page"] == 18
+        assert not r["can_follow"]
+    assert chat.turn({"text": "Máy giặt Panasonic H-19"})["status"] == "not_found"
+    assert chat.turn({"text": "LG CL sau khởi động"})["status"] == "answer"
+
+
+def test_khong_loi_dung_luot_qua_han_de_tiep_tuc():
+    chat = Chat(Assistant())
+    r = chat.turn({"text": "LG CL", "previous": "khong-con", "afterDanger": True})
+    assert r["danger"] and r["status"] == "stop" and not r["can_follow"]

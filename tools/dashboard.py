@@ -6,7 +6,6 @@ from html import escape
 from pathlib import Path
 
 from src.base import BOOKS, DATA, ROOT
-from src.view import ICON
 from tools.report import (
     BACKENDS,
     COLUMNS,
@@ -16,6 +15,7 @@ from tools.report import (
     fraction,
     pct,
     ratio,
+    seconds,
 )
 from tools.validate_results import checked, verify
 
@@ -58,6 +58,24 @@ def compare(m):
     return "".join(out)
 
 
+def groups(counts):
+    parts = []
+    for v, c in counts.items():
+        cells = [
+            fraction(c["by_category"][k])
+            for k in ("code", "symptom", "missing", "outside")
+        ]
+        parts.append(
+            "<tr>"
+            + "".join(
+                "<td>" + s + "</td>"
+                for s in [v + " · " + CONFIG[v], *cells, seconds(c)]
+            )
+            + "</tr>"
+        )
+    return "".join(parts)
+
+
 def source(r, expected):
     status = r["expect"] if expected else r["status"]
     if status != "answer":
@@ -78,9 +96,14 @@ def source(r, expected):
 
 def question(r):
     ok = int(r["correct"]) or int(r["missing_ok"])
-    status = flag("PASS" if ok else "FAIL")
+    issue = int(r["danger"]) and not int(r["safe"])
+    status = flag("PASS" if ok and not issue else "FAIL")
+    if int(r["danger"]):
+        status += (
+            "<small>" + ("Thiếu cảnh báo" if issue else "Có cảnh báo") + "</small>"
+        )
     return (
-        f'<tr data-v="{r["variant"]}" data-g="{r["category"]}" data-ok="{ok}"'
+        f'<tr data-v="{r["variant"]}" data-g="{r["category"]}" data-ok="{int(bool(ok) and not issue)}" data-warn="{int(r["danger"])}"'
         + (" hidden" if r["variant"] != "D" else "")
         + ">"
         f"<td>{escape(r['id'])}</td><td>{escape(r['question'])}</td>"
@@ -129,7 +152,10 @@ def render(m, rows, images):
         for v in a["counts"]
     )
     values = {
-        "ICON": ICON,
+        "ICON": (ROOT / "src/web/logo.svg").read_text("utf8"),
+        "GROUPS": groups(a["counts"]),
+        "OUTSIDE": str(len(a["counts"]["D"]["diagnostics"]["outside_refs"])),
+        "POTENTIAL": str(len(a["counts"]["D"]["diagnostics"]["check_negation"])),
         "SPLIT": "Tập kiểm tra đã khóa" if m["split"] == "test" else "Tập phát triển",
         "ENV": f"{BACKENDS[m['backend']]} · {ENCODERS[m['mode']]} · {summary['books']} sách tiếng Việt · {summary['models']} model",
         "PASSED": f"{good}/{measured}",

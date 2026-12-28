@@ -1,5 +1,7 @@
 * text=auto eol=lf
 *.png binary
+*.exe binary
+*.lock text eol=lf
 *.jpg binary
 *.npz binary
 *.csv text eol=lf

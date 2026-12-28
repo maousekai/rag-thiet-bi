@@ -102,7 +102,7 @@ def build(assistant, mode, backend):
         .replace("__LOGO__", load_file("logo.svg"))
     )
     with gr.Blocks(
-        title="Sổ tay nhà mình · Trợ lý thiết bị",
+        title="Nhà Mình · Trợ lý thiết bị",
         analytics_enabled=False,
         delete_cache=(900, 900),
     ) as app:

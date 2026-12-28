@@ -3,11 +3,14 @@
 import argparse
 import json
 import os
+import re
 import shutil
 import subprocess
+import time
 from pathlib import Path
 
 from src.providers import choose_model
+from tools.process import QUIET
 
 REPO = "Qwen/Qwen3-VL-4B-Instruct-GGUF"
 
@@ -39,6 +42,7 @@ def cli(*args, as_json=False):
         cmd,
         check=False,
         capture_output=True,
+        creationflags=QUIET,
         encoding="utf-8",
         errors="replace",
         timeout=210,
@@ -60,7 +64,44 @@ def cli(*args, as_json=False):
     return None
 
 
-def import_verified():
+def server_status(progress=None):
+    try:
+        return cli("server", "status", as_json=True)
+    except RuntimeError:
+        # Chỉ mở bản LM Studio đã cài của người dùng. Không tự cài hay đổi cấu hình hệ thống.
+        if os.name != "nt" or not progress:
+            raise
+        locate()
+        app = Path(os.environ["LOCALAPPDATA"]) / "Programs/LM Studio/LM Studio.exe"
+        if not app.is_file():
+            raise
+        try:
+            daemon = cli("daemon", "status", as_json=True)
+        except RuntimeError:
+            daemon = {}
+        if daemon.get("status") != "running":
+            progress("Đang mở LM Studio trên máy…")
+            subprocess.Popen(
+                [str(app)],
+                cwd=app.parent,
+                stdin=subprocess.DEVNULL,
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+            )
+        for attempt in range(15):
+            if attempt % 3 == 0:
+                progress("Đợi LM Studio khởi động…")
+            time.sleep(1)
+            try:
+                return cli("server", "status", as_json=True)
+            except RuntimeError:
+                continue
+        raise RuntimeError(
+            "Chưa kết nối được LM Studio. Mở ứng dụng và kiểm tra bộ chạy."
+        )
+
+
+def import_verified(progress=None):
     import truststore
 
     from tools.download_qwen import FILES, FOLDER, fetch
@@ -69,7 +110,9 @@ def import_verified():
     FOLDER.mkdir(exist_ok=True, parents=True)
     print("Kiểm tra và tải Qwen3-VL 4B Q4 nếu thiếu (khoảng 3 GB).", flush=True)
     for url in FILES:
-        fetch(url)
+        fetch(url, progress)
+    if progress:
+        progress("Đang đưa bản Qwen3-VL-4B đã kiểm tra vào LM Studio…")
     # --copy để giữ nguyên tệp nguồn. Nạp cả bộ chiếu trong cùng thư mục.
     for url in sorted(FILES, key=lambda u: "mmproj" not in u):
         f = FOLDER / url.split("/")[-1]
@@ -86,11 +129,11 @@ def available():
     ]
 
 
-def ensure(install=False):
+def ensure(install=False, *, identifier="", notify=None, progress=None):
     port = int(os.getenv("RAG_PROVIDER_PORT", "1234"))
     if not 1 <= port <= 65535:
         raise ValueError("Cổng không hợp lệ.")
-    server = cli("server", "status", as_json=True)
+    server = server_status(progress)
     if server.get("running") and server.get("port") != port:
         raise RuntimeError(
             "Máy chủ LM Studio đang dùng cổng khác. Đặt RAG_PROVIDER_PORT theo cổng đã chọn."
@@ -102,6 +145,20 @@ def ensure(install=False):
         for item in running
         if item.get("vision") and not item.get("deviceIdentifier")
     ]
+    # Một phiên bị ngắt đột ngột có thể để lại mô hình dưới tên ngẫu nhiên.
+    # Đối chiếu modelKey trước khi dùng lại. Phiên mới không nhận quyền dỡ bản này.
+    if identifier and not requested:
+        for item in running:
+            alias = item.get("identifier", "")
+            if (
+                alias in loaded
+                and re.fullmatch("nha-minh-[0-9a-f]{10}", alias)
+                and item.get("modelKey") == "qwen3-vl-4b-instruct"
+                and item.get("status") == "idle"
+                and not item.get("queued")
+            ):
+                requested = alias
+                break
     try:
         name = choose_model("lmstudio", loaded, requested)
     except RuntimeError:
@@ -114,12 +171,14 @@ def ensure(install=False):
                 for m in choices
             )
         ):
-            import_verified()
+            import_verified(progress)
             choices = available()
         name = choose_model("lmstudio", choices, requested)
         gpu = os.getenv("RAG_LM_GPU", "0.18")
         if gpu not in {"off", "max"} and not 0 <= float(gpu) <= 1:
             raise ValueError("RAG_LM_GPU phải là off, max hoặc số từ 0 đến 1.")
+        if progress:
+            progress("Đang nạp Qwen3-VL-4B vào LM Studio…")
         print("Đang nạp Qwen vào LM Studio. Vui lòng đợi.", flush=True)
         cli(
             "load",
@@ -130,10 +189,19 @@ def ensure(install=False):
             "1",
             "--context-length",
             "4096",
+            *(["--identifier", identifier] if identifier else []),
             "--yes",
         )
+        if identifier:
+            name = identifier
+            if notify:
+                notify("model", name)
     if not server.get("running"):
+        if progress:
+            progress("Đang bật máy chủ mô hình trên máy này…")
         cli("server", "start", "--bind", "127.0.0.1", "--port", str(port))
+        if notify:
+            notify("server", port)
     os.environ["RAG_MODEL"] = name
     print(f"LM Studio sẵn sàng tại 127.0.0.1, cổng {port}.", flush=True)
     return name

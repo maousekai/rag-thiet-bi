@@ -6,8 +6,26 @@ from dataclasses import replace
 from .answer import STOP, Assistant, Reply
 from .base import nfc, plain
 from .panel import compare_scans, omitted_risk, on_screen
-from .retrieve import EMERGENCY, REJECT, internal_work, leak, parse_query, urgent
+from .retrieve import ALL, EMERGENCY, REJECT, internal_work, leak, parse_query, urgent
 from .vision import blink, confirm
+
+
+def normalize_display(text):
+    """Một số bàn phím chèn gạch ngang giữa chữ cái và số trên đèn LED."""
+
+    def known(match):
+        code = (match[1] + match[2]).upper()
+        return code if code in ALL else match[0]
+
+    return re.sub(r"(?<![\w-])([A-Za-z])[-–]([0-9]{1,2})(?![\w-])", known, text or "")
+
+
+def touched(clean):
+    contact = r"\b(?:so|ro vao|cham|dung vao|dung may|vo may|dung tay|tay nam)\b"
+    shock = r"\b(?:bi giat|giat minh|thay te|bi te|te te|te ran|te nhe|te nguoi|te dau ngon|ran tay)\b"
+    return re.search(
+        contact + r".{0,46}" + shock + "|" + shock + r".{0,46}" + contact, clean
+    )
 
 
 class Interaction:
@@ -22,13 +40,17 @@ class Interaction:
         # Khí dễ cháy được ưu tiên để không khuyên thao tác công tắc.
         if re.search(r"\b(?:ro(?: ri)?|xi|mui)\s+(?:khi(?: gas?)?|gas?)\b", clean):
             return Reply("emergency", urgent("mùi gas"), danger=1)
-        if urgent(text) or leak(text) or internal_work(text):
-            return self.assistant.ask(text)
+        if msg := urgent(text):
+            return Reply("emergency", msg, danger=1)
+        if touched(" ".join(clean.split())):
+            return Reply("emergency", EMERGENCY, danger=1)
         if re.search(r"\b(?:bị|như|thấy|đang|gây)\s+giật(?: nhẹ)?\b", raw) or re.search(
             r"\b(?:(?:so|cham|dung vao|vo may).{0,32}(?:bi giat|thay te|bi te|te ran|te nhe)|dien (?:tren|o|ra) vo|nhiem dien|dien truyen ra)\b",
             clean,
         ):
             return Reply("emergency", EMERGENCY, danger=1)
+        if leak(text) or internal_work(text):
+            return self.assistant.ask(text)
         return None
 
     def caption_warning(self, text, brand="", model=""):
@@ -88,12 +110,12 @@ class Interaction:
         return reply
 
     def lookup(self, text, b="", m=""):
-        text = text or ""
+        text = normalize_display(text)
         if stop := self.warning(text, m):
             return stop
         if not text.strip():
             return Reply("pending", "Hãy nhập mã lỗi hoặc mô tả hiện tượng.")
-        if re.search(r"\bden\b.*\b(nhay|chop)\b", plain(text)):
+        if re.search(r"\bden\b.*\b(nhay|chop)\b|\b(nhay|chop)\b.*\bden\b", plain(text)):
             q = parse_query(text, b or "", m or "")
             if not q.codes and "power" not in text.lower():
                 return self.blink(b, text, m)
@@ -114,6 +136,11 @@ class Interaction:
             return Reply("not_found", REJECT)
         if q.codes:
             return self.lookup(text, brand, model)
+        if not q.brand:
+            return Reply(
+                "ask_brand",
+                "Đèn của máy hãng nào đang nháy? Hãy chọn hãng để kiểm tra đúng cách xem mã.",
+            )
         info = {"Panasonic": ("panasonic", 18), "Daikin": ("daikin", 73)}.get(q.brand)
         cards = [{"book": info[0], "page": info[1]}] if info else []
         return Reply("blink", blink(q.brand), cards=cards)

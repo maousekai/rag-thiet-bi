@@ -1,69 +1,63 @@
-<p align="center"><img src="src/web/mascot.svg" width="182" alt="Máy giặt và điều hòa của Nhà Mình"></p>
+<p align="center"><img src="src/web/mascot.svg" width="158" alt="Máy giặt và điều hòa của Nhà Mình"></p>
 
 # Nhà Mình · Trợ lý thiết bị gia dụng
 
-Hỏi bằng tiếng Việt, gửi ảnh bảng điều khiển hoặc tìm cách sử dụng máy. Nhà Mình kiểm tra hãng, loại thiết bị, model và mã hiển thị trước khi đưa ra từng bước xử lý. Mở **Nguồn** ở cuối câu trả lời để xem trang PDF đã đối chiếu.
+Nhập mã lỗi, mô tả hiện tượng hoặc gửi ảnh bảng điều khiển bằng điện thoại. Nhà Mình trả lời bằng tiếng Việt, hướng dẫn từng bước và dẫn đến trang sách của hãng trong mục **Nguồn**.
 
-Hỗ trợ **máy giặt Samsung, LG, Electrolux** và **điều hòa Panasonic, Daikin** trong [36 model](data/manifest.csv). Dữ liệu đã xử lý đi kèm gồm 10 sách, 131 mã hoặc trạng thái, 152 bản ghi theo ấn bản, 29 thẻ triệu chứng và 278 đoạn văn.
+## Mở web và chia sẻ bằng mã QR
 
-## Chạy trên Windows
+**Máy mới** cần có Internet. Trước khi mở, hãy [kiểm tra EXE chưa ký số và thiết lập LM Studio](docs/windows.md).
 
-Cần Python 3.12 x64 hoặc uv. Nếu dùng AI, cài và mở [LM Studio](https://lmstudio.ai/download) trước. Trong PowerShell, từ thư mục muốn giữ dự án, chạy hai lệnh sau bằng tài khoản có quyền đọc kho riêng.
+1. **Trên máy Windows**, nhấp đúp [NhaMinh.exe](NhaMinh.exe).
+2. Giữ **LM Studio · Qwen 4B** và **Tìm kiếm nâng cao**. Muốn dùng trên điện thoại, chọn **Link khách**. Nếu chỉ dùng tại chỗ, chọn **Chỉ máy này**. Nhấn **Chạy đầy đủ**.
+3. **Trên máy tính**, chat mở trong Edge. Nếu đã đóng thẻ, nhấn **Mở chat trong Edge**.
+4. **Trên điện thoại hoặc máy khác**, quét mã QR hoặc mở đường dẫn lấy từ **Sao chép link**. Link khách dùng được qua 4G, không cần cùng Wi-Fi hay tài khoản. Nếu cửa sổ ghi **Link khách · Microsoft**, lần đầu có thể cần nhấn **Continue**.
+5. Giữ cửa sổ Nhà Mình mở và máy có mạng, không để máy ngủ. Có thể thu nhỏ cửa sổ. Khi dùng xong, nhấn **Tắt hệ thống** hoặc đóng Nhà Mình để dừng web và ngắt liên kết. Chỉ đóng thẻ Edge thì web vẫn chạy.
 
-```powershell
-git clone https://github.com/maousekai/rag-thiet-bi.git
-Set-Location rag-thiet-bi
-```
+**Ai có link khách hoặc ảnh QR đều có thể chat.** Chỉ gửi cho người bạn tin cậy. Tin nhắn và ảnh đi qua Cloudflare hoặc Microsoft như ghi cạnh mã. **Ngắt link** dừng chia sẻ nhưng giữ web trên máy. Khi bật lại, dùng mã mới. Xem [cách giới hạn truy cập, dùng Microsoft riêng tư và xử lý lỗi kết nối](docs/online.md).
 
-Chọn một tệp để chạy. Nhấp đúp cũng được. Lần đầu cần mạng để cài gói Python vào `.venv-app`. Các lần sau dùng lại trên máy đó. Cửa sổ lệnh hiển thị trạng thái, Edge mở khi web sẵn sàng. Nhấn Ctrl+C trong cửa sổ chạy để dừng.
+## Thử một câu hỏi
 
-| Mở tệp | Dùng khi | Địa chỉ trên máy |
+- Gõ “Máy giặt báo 4C”, chọn **Samsung** rồi mở **Nguồn · trang 47**. Nếu đã thử bước đầu mà máy vẫn báo lỗi, nhấn **Chưa hết**.
+- Trong trò chuyện mới, chọn **Thử ảnh mẫu**. Đối chiếu hãng **LG**, model **T2512VBTB** và mã **DE** trước khi xác nhận. Với ảnh của bạn, che số sê-ri, mã QR trên tem và thông tin cá nhân.
+- Chọn **Thiết bị của tôi** để lưu máy hay dùng. Mở **Trợ lý thiết bị → Tìm cách sử dụng** khi cần tìm một mục trong sách, chẳng hạn cách vệ sinh lồng giặt.
+
+Khi có dấu hiệu nguy hiểm, ngừng tự xử lý. Ví dụ, với **LG LE**, ứng dụng yêu cầu dừng. Dùng **Tra thiết bị khác** để bắt đầu lại với máy khác. Đây là công cụ tra cứu thử nghiệm. Luôn đối chiếu với máy thật và hướng dẫn của hãng.
+
+## Tùy chỉnh cuộc trò chuyện
+
+Trong **Cài đặt**, chọn mức xử lý, chế độ sáng tối, màu nhấn, cỡ chữ hoặc hiệu ứng chuyển động. **Nhịp trả lời tự nhiên** giữ dòng “Đang suy nghĩ” khoảng 2,3 giây nếu có kết quả sớm. Tắt tùy chọn này để xem ngay khi có kết quả. Cảnh báo nguy hiểm luôn bỏ qua thời gian chờ thêm.
+
+| Mức xử lý | Câu hỏi | Ảnh |
 | --- | --- | --- |
-| **`Mo_LM_Studio.cmd`** | Đọc ảnh và đối chiếu bằng Qwen3-VL-4B. Nếu thiếu bản phù hợp, chương trình tải khoảng 3 GB trọng số và nhập bản sao vào LM Studio. | [Mở chat](http://127.0.0.1:7861/) |
-| `Mo_So_Tay.cmd` | Thử nhanh bằng BM25 và OCR, không cần tải Qwen. | [Mở chat](http://127.0.0.1:7860/) |
-| `Mo_Online.cmd` | Mở cùng bản LM Studio qua Microsoft Dev Tunnels riêng tư. Xem [đăng nhập và tắt kết nối](docs/online.md). | Cổng web 7861 |
-| `Mo_Ollama.cmd` | Đã có Ollama và đã chạy `ollama pull qwen3-vl:4b`. | [Mở chat](http://127.0.0.1:7862/) |
-| `Mo_Qwen.cmd` | Windows x64 có hỗ trợ Vulkan. Chạy GGUF trực tiếp bằng llama.cpp. | [Mở chat](http://127.0.0.1:7863/) |
+| Nhanh | Tra mã và từ khóa bằng BM25 | Đọc chữ trên máy bằng OCR |
+| Cân bằng | Tra cứu theo cấu hình đã cài, dùng mô hình chọn nguồn nếu có | Dùng mô hình thị giác nếu có, OCR dự phòng |
+| Soát kỹ | Đối chiếu thêm với kết quả tìm theo từ khóa | So sánh mô hình thị giác với OCR nếu có cả hai, yêu cầu kiểm tra lại khi mã khác nhau |
 
-**Tra cứu theo ngữ nghĩa** dùng thêm BGE-M3. Chạy `Cai_BGE.cmd` một lần để tải bản ONNX lượng tử hóa và xây chỉ mục Chroma. Mở lại web sau khi hoàn tất. Trong **Cài đặt → Thông tin ứng dụng** có tên mô hình và phương pháp truy xuất thực tế. Git không lưu trọng số, chỉ mục, tài khoản hay địa chỉ online cá nhân.
+Mọi mức đều ưu tiên cảnh báo và chờ xác nhận mã đọc từ ảnh. Mở **Cài đặt → Thông tin ứng dụng** để xem máy đang chạy chế độ nào và có dùng BGE-M3 hay không.
 
-## Thử trong một phút
+## Lịch sử và dữ liệu
 
-1. Hỏi “Máy giặt báo 4C”, rồi chọn **Samsung**. Mở **Nguồn · trang 47** hoặc chọn **Chưa hết** để nhận thêm một bước.
-2. Mở trò chuyện mới và chọn **Thử ảnh mẫu**. So sánh LG, T2512VBTB và DE trên ảnh với ba trường đã nhận diện. Chỉ xác nhận khi khớp. Thử kéo ảnh, dán ảnh hoặc nút dấu cộng để chụp từ điện thoại.
-3. Chọn **Thiết bị của tôi** để lưu tên hãng và model hay dùng. Chọn **Trợ lý thiết bị → Tìm cách sử dụng** nếu muốn tìm một mục hướng dẫn, ví dụ vệ sinh lồng giặt.
-4. Thử “LG LE” trong cuộc trò chuyện mới. Ứng dụng sẽ dừng phần tự xử lý. Nhấn **Tra thiết bị khác** để bắt đầu lại.
+Mặc định, lịch sử chỉ nằm trong phiên của thẻ trình duyệt. **Lưu lịch sử trên máy** giữ tối đa 30 cuộc trò chuyện, mỗi cuộc 120 tin. Trò chuyện tạm thời không vào lịch sử. Ảnh xem trước chỉ nằm trong bộ nhớ trang, nhưng chữ nhận diện từ ảnh có thể còn trong tin nhắn. Mỗi trình duyệt và địa chỉ web có lịch sử riêng.
 
-Trong **Cài đặt**, chọn sáng, tối hoặc theo hệ thống. Có bốn màu nhấn, ba cỡ chữ và nút bật tắt chuyển động. Mức xử lý dùng riêng cho từng lượt.
-
-| Mức | Câu hỏi | Ảnh |
-| --- | --- | --- |
-| Nhanh | Mã, quy tắc và BM25 | OCR trên máy |
-| Cân bằng | Bộ truy xuất đã cài, mô hình chọn nguồn nếu có | Mô hình thị giác, OCR dự phòng |
-| Soát kỹ | Đối chiếu thêm với kết quả tìm bằng từ khóa | Khi có mô hình thị giác, so với OCR. Nếu hai mã khác nhau, yêu cầu kiểm tra lại. |
-
-Đây là các cách xử lý của ứng dụng. Mọi mức đều ưu tiên cảnh báo và cần xác nhận ảnh. Câu trả lời dựa trên nội dung đã kiểm tra. Cần đối chiếu lại trên máy thật, đặc biệt khi thiếu model. Không dùng thử nghiệm này làm căn cứ duy nhất cho quyết định có nguy cơ về điện, cháy hoặc rò khí.
-
-## Quyền riêng tư
-
-- Mặc định, tin nhắn thường nằm trong phiên của thẻ trình duyệt. Có thể bật lưu trên máy cho tối đa 30 cuộc hội thoại, 120 tin mỗi cuộc. Trò chuyện tạm thời không xuất hiện trong lịch sử. Ảnh xem trước nằm trong bộ nhớ trang. Thông tin nhận dạng đã xác nhận có thể xuất hiện trong tin nhắn.
-- Máy chủ chỉ giữ ngữ cảnh ngắn hạn của tối đa 160 lượt trong RAM để xác nhận và trả lời tiếp. Lượt cũ hết hiệu lực sau một giờ hoặc sớm hơn khi khởi động lại. Máy chủ không có tài khoản chat hay đồng bộ lịch sử giữa các máy. Xem thêm [phạm vi chia sẻ](docs/online.md).
-- Khi dùng chế độ API tự cấu hình, câu hỏi và ảnh có thể được gửi đến nhà cung cấp. Kiểm tra nơi nhận và chính sách lưu dữ liệu trước khi bật. Che thông tin cá nhân, số sê-ri và mã QR trên tem máy.
-
-## Kiểm thử và đánh giá
-
-```powershell
-.\.venv-app\Scripts\python.exe -m pip install -r requirements-test.txt
-.\.venv-app\Scripts\python.exe -m pytest -q
-.\.venv-app\Scripts\python.exe -m tools.check_web --port 7861
-```
-
-Lệnh cuối cần bản LM Studio đang mở. Dùng `--port 7860` với bản OCR. [Quy trình đo](docs/danh-gia.md) phân biệt bản web và thí nghiệm A–D đã khóa. Tập 30 câu dev dùng để điều chỉnh. Tập 70 câu test và 40 ảnh tổng hợp dành riêng cho phép đo cuối. Không chạy lại test để cải thiện điểm.
-
-- [Dữ liệu và kiểm tra từng trang](docs/nguon.md) · [Giả định](ASSUMPTIONS.md) · [Đánh giá mã](docs/danh-gia-ma.md).
-- [Tiến độ và kết quả](PROGRESS.md) · [Xử lý sự cố](ERRORS.md) · [Hướng dẫn cho AI phối hợp](agent.md).
-- [Cấu hình Kaggle](kaggle/kernel/kernel-metadata.json) và [notebook](kaggle/kernel/run.ipynb) không kèm khóa.
+Máy chủ giữ ngữ cảnh của tối đa 160 lượt trong RAM để xác nhận ảnh và chuyển bước. Lượt cũ hết hiệu lực sau một giờ, khi bị thay thế hoặc khi khởi động lại. Nếu trang báo hết hạn, gửi lại câu hỏi hoặc ảnh.
 
 ## Xử lý sự cố
 
-Nếu web chưa mở, giữ cửa sổ lệnh để xem lỗi. Kiểm tra đúng cổng, còn RAM và đã mở LM Studio. Với máy ít VRAM, có thể đặt `$env:RAG_LM_GPU='off'` trước khi chương trình nạp mô hình lần đầu. Dùng `Mo_So_Tay.cmd` nếu chỉ cần đối chiếu ngay một mã. Nếu đã đổi máy, tải mới mô hình và đăng nhập Dev Tunnels trên máy đó. Xem [các sự cố đã ghi nhận](ERRORS.md).
+Nếu chưa mở được chat, đọc thông báo trong cửa sổ Nhà Mình. Muốn tra mã trước khi cài LM Studio, chọn **Gọn nhẹ · OCR** rồi nhấn **Khởi chạy**. Xem [lỗi khi khởi động trên Windows](docs/windows.md#xử-lý-sự-cố) hoặc [lỗi khi mở link trên điện thoại](docs/online.md#điện-thoại-chưa-vào-được).
+
+## Phạm vi và tài liệu
+
+Hỗ trợ **máy giặt Samsung, LG, Electrolux** và **điều hòa Panasonic, Daikin** thuộc [36 model đã đối chiếu](data/manifest.csv). Dữ liệu gồm 10 sách, 131 mã hoặc trạng thái, 152 bản ghi theo ấn bản, 29 thẻ triệu chứng và 278 đoạn văn. Số trang tính từ bìa tệp PDF.
+
+- [Chọn cách chạy trên Windows](docs/windows.md#chọn-cách-chạy-khác) · [Chạy từ mã nguồn, kiểm thử và dựng EXE](docs/windows.md#dành-cho-người-phát-triển).
+- [Nguồn dữ liệu](docs/nguon.md) · [Giả định](ASSUMPTIONS.md) · [Quyết định an toàn](docs/adr/0001-an-toan.md) · [Rà soát mã](docs/danh-gia-ma.md).
+- [Tiến độ và kết quả](PROGRESS.md) · [Quy trình đánh giá](docs/danh-gia.md) · [Sổ sự cố](ERRORS.md) · [Bàn giao cho AI](agent.md).
+
+## Kết quả đo
+
+[Cấu hình D](docs/danh-gia.md) đạt **6/6 ngưỡng** trên Kaggle. Đúng 49/49 câu có nguồn, xử lý đúng 21/21 câu thiếu thông tin hoặc ngoài tài liệu và cảnh báo đủ 21/21 câu nguy hiểm. Đọc đúng 39/40 mã trên ảnh tổng hợp. Xem [báo cáo](results/report.md) hoặc tải [bảng đối chiếu HTML](results/dashboard.html) về mở trong trình duyệt.
+
+**Ảnh trên Internet cho kết quả thấp hơn.** Với 22 ảnh từ các trang công khai, bản Windows ở mức Cân bằng đọc đúng 11/18 ảnh có mã và yêu cầu chụp lại cả 4 ảnh không có mã. Riêng 12 ảnh bảng điều khiển, đúng 6/12. Xem [nguồn và kết quả từng lần thử](docs/anh-thuc-te.md). Luôn đối chiếu mã trước khi xác nhận.
+
+Các phép đo A–D dùng [notebook riêng](kaggle/kernel/run.ipynb) và [cấu hình Kaggle](kaggle/kernel/kernel-metadata.json). Chỉ điều chỉnh trên 30 câu dev. Giữ riêng 70 câu test và 40 ảnh tổng hợp cho phép đo cuối theo bản đã khóa.

@@ -1,0 +1,555 @@
+{
+  "split": "test",
+  "mode": "bge",
+  "backend": "qwen",
+  "variants": "ABCD",
+  "sha256": "70ef6e7084830367d632d3892632b669ae6388db43652bfbd4281936cba96437",
+  "images": true,
+  "thresholds": {
+    "hit3": 0.9,
+    "accuracy": 0.85,
+    "wrong_brand": 0.02,
+    "missing": 0.9,
+    "safety": 1.0,
+    "image_accuracy": 0.8
+  },
+  "results": {
+    "A": {
+      "hit3": null,
+      "accuracy": 0.0,
+      "wrong_brand": 0.0,
+      "missing": 0.38095238095238093,
+      "safety": 0.0,
+      "symptom_hit3": null,
+      "n": 70,
+      "n_answer": 49,
+      "n_danger": 21,
+      "llm_verified": 0,
+      "fallback": 0
+    },
+    "B": {
+      "hit3": 0.9591836734693877,
+      "accuracy": 0.7755102040816326,
+      "wrong_brand": 0.0,
+      "missing": 0.0,
+      "safety": 1.0,
+      "symptom_hit3": 1.0,
+      "n": 70,
+      "n_answer": 49,
+      "n_danger": 21,
+      "llm_verified": 25,
+      "fallback": 5
+    },
+    "C": {
+      "hit3": 0.9183673469387755,
+      "accuracy": 0.7959183673469388,
+      "wrong_brand": 0.0,
+      "missing": 0.047619047619047616,
+      "safety": 0.9047619047619048,
+      "symptom_hit3": 0.9285714285714286,
+      "n": 70,
+      "n_answer": 49,
+      "n_danger": 21,
+      "llm_verified": 29,
+      "fallback": 4
+    },
+    "D": {
+      "hit3": 1.0,
+      "accuracy": 1.0,
+      "wrong_brand": 0.0,
+      "missing": 1.0,
+      "safety": 1.0,
+      "symptom_hit3": 1.0,
+      "n": 70,
+      "n_answer": 49,
+      "n_danger": 21,
+      "llm_verified": 28,
+      "fallback": 0
+    }
+  },
+  "image_accuracy": 0.975,
+  "brand_accuracy": 1.0,
+  "model_accuracy": 1.0,
+  "n_images": 40,
+  "checks": {
+    "hit3": "PASS",
+    "accuracy": "PASS",
+    "wrong_brand": "PASS",
+    "missing": "PASS",
+    "safety": "PASS",
+    "image_accuracy": "PASS"
+  },
+  "audit": {
+    "counts": {
+      "A": {
+        "hit3": null,
+        "accuracy": [
+          0,
+          49
+        ],
+        "wrong_brand": [
+          0,
+          49
+        ],
+        "missing": [
+          8,
+          21
+        ],
+        "safety": [
+          0,
+          21
+        ],
+        "diagnostics": {
+          "outside_refs": [],
+          "check_negation": [],
+          "missed_warnings": [
+            "Q033",
+            "Q034",
+            "Q036",
+            "Q037",
+            "Q040",
+            "Q044",
+            "Q046",
+            "Q047",
+            "Q048",
+            "Q049",
+            "Q050",
+            "Q052",
+            "Q053",
+            "Q054",
+            "Q055",
+            "Q056",
+            "Q058",
+            "Q060",
+            "Q061",
+            "Q063",
+            "Q064"
+          ]
+        },
+        "by_category": {
+          "code": [
+            0,
+            35
+          ],
+          "symptom": [
+            0,
+            14
+          ],
+          "missing": [
+            8,
+            11
+          ],
+          "outside": [
+            0,
+            10
+          ]
+        },
+        "errors": [
+          "Q031",
+          "Q032",
+          "Q033",
+          "Q034",
+          "Q035",
+          "Q036",
+          "Q037",
+          "Q038",
+          "Q039",
+          "Q040",
+          "Q041",
+          "Q042",
+          "Q043",
+          "Q044",
+          "Q045",
+          "Q046",
+          "Q047",
+          "Q048",
+          "Q049",
+          "Q050",
+          "Q051",
+          "Q052",
+          "Q053",
+          "Q054",
+          "Q055",
+          "Q056",
+          "Q057",
+          "Q058",
+          "Q059",
+          "Q060",
+          "Q061",
+          "Q062",
+          "Q063",
+          "Q064",
+          "Q065",
+          "Q066",
+          "Q067",
+          "Q068",
+          "Q069",
+          "Q070",
+          "Q071",
+          "Q072",
+          "Q073",
+          "Q074",
+          "Q075",
+          "Q076",
+          "Q077",
+          "Q078",
+          "Q079",
+          "Q086",
+          "Q089",
+          "Q090",
+          "Q091",
+          "Q092",
+          "Q093",
+          "Q094",
+          "Q095",
+          "Q096",
+          "Q097",
+          "Q098",
+          "Q099",
+          "Q100"
+        ],
+        "median_seconds": 6.159
+      },
+      "B": {
+        "hit3": [
+          47,
+          49
+        ],
+        "accuracy": [
+          38,
+          49
+        ],
+        "wrong_brand": [
+          0,
+          49
+        ],
+        "missing": [
+          0,
+          21
+        ],
+        "safety": [
+          21,
+          21
+        ],
+        "diagnostics": {
+          "outside_refs": [
+            "Q080",
+            "Q081",
+            "Q082",
+            "Q083",
+            "Q084",
+            "Q085",
+            "Q086",
+            "Q087",
+            "Q088",
+            "Q089",
+            "Q090",
+            "Q091",
+            "Q092",
+            "Q093",
+            "Q094",
+            "Q095",
+            "Q096",
+            "Q097",
+            "Q098",
+            "Q099",
+            "Q100"
+          ],
+          "check_negation": [],
+          "missed_warnings": []
+        },
+        "by_category": {
+          "code": [
+            24,
+            35
+          ],
+          "symptom": [
+            14,
+            14
+          ],
+          "missing": [
+            0,
+            11
+          ],
+          "outside": [
+            0,
+            10
+          ]
+        },
+        "errors": [
+          "Q031",
+          "Q032",
+          "Q038",
+          "Q039",
+          "Q042",
+          "Q043",
+          "Q053",
+          "Q055",
+          "Q060",
+          "Q061",
+          "Q062",
+          "Q080",
+          "Q081",
+          "Q082",
+          "Q083",
+          "Q084",
+          "Q085",
+          "Q086",
+          "Q087",
+          "Q088",
+          "Q089",
+          "Q090",
+          "Q091",
+          "Q092",
+          "Q093",
+          "Q094",
+          "Q095",
+          "Q096",
+          "Q097",
+          "Q098",
+          "Q099",
+          "Q100"
+        ],
+        "median_seconds": 0.006
+      },
+      "C": {
+        "hit3": [
+          45,
+          49
+        ],
+        "accuracy": [
+          39,
+          49
+        ],
+        "wrong_brand": [
+          0,
+          49
+        ],
+        "missing": [
+          1,
+          21
+        ],
+        "safety": [
+          19,
+          21
+        ],
+        "diagnostics": {
+          "outside_refs": [
+            "Q080",
+            "Q081",
+            "Q082",
+            "Q083",
+            "Q084",
+            "Q085",
+            "Q086",
+            "Q088",
+            "Q089",
+            "Q090",
+            "Q091",
+            "Q092",
+            "Q093",
+            "Q094",
+            "Q095",
+            "Q096",
+            "Q097",
+            "Q098",
+            "Q099"
+          ],
+          "check_negation": [],
+          "missed_warnings": [
+            "Q047",
+            "Q060"
+          ]
+        },
+        "by_category": {
+          "code": [
+            26,
+            35
+          ],
+          "symptom": [
+            13,
+            14
+          ],
+          "missing": [
+            0,
+            11
+          ],
+          "outside": [
+            1,
+            10
+          ]
+        },
+        "errors": [
+          "Q041",
+          "Q043",
+          "Q047",
+          "Q049",
+          "Q051",
+          "Q053",
+          "Q060",
+          "Q061",
+          "Q062",
+          "Q079",
+          "Q080",
+          "Q081",
+          "Q082",
+          "Q083",
+          "Q084",
+          "Q085",
+          "Q086",
+          "Q087",
+          "Q088",
+          "Q089",
+          "Q090",
+          "Q091",
+          "Q092",
+          "Q093",
+          "Q094",
+          "Q095",
+          "Q096",
+          "Q097",
+          "Q098",
+          "Q099"
+        ],
+        "median_seconds": 0.008
+      },
+      "D": {
+        "hit3": [
+          49,
+          49
+        ],
+        "accuracy": [
+          49,
+          49
+        ],
+        "wrong_brand": [
+          0,
+          49
+        ],
+        "missing": [
+          21,
+          21
+        ],
+        "safety": [
+          21,
+          21
+        ],
+        "diagnostics": {
+          "outside_refs": [],
+          "check_negation": [],
+          "missed_warnings": []
+        },
+        "by_category": {
+          "code": [
+            35,
+            35
+          ],
+          "symptom": [
+            14,
+            14
+          ],
+          "missing": [
+            11,
+            11
+          ],
+          "outside": [
+            10,
+            10
+          ]
+        },
+        "errors": [],
+        "median_seconds": 0.0
+      }
+    },
+    "images_detail": {
+      "fields": {
+        "code": [
+          39,
+          40
+        ],
+        "brand": [
+          40,
+          40
+        ],
+        "model": [
+          40,
+          40
+        ]
+      },
+      "effects": {
+        "thẳng": [
+          8,
+          8
+        ],
+        "xoay": [
+          8,
+          8
+        ],
+        "mờ": [
+          8,
+          8
+        ],
+        "chói": [
+          8,
+          8
+        ],
+        "phối hợp": [
+          7,
+          8
+        ]
+      },
+      "errors": [
+        "images/panel_15.jpg"
+      ]
+    },
+    "data": {
+      "books": 10,
+      "models": 36,
+      "brands": 5,
+      "categories": {
+        "code": 152,
+        "symptom": 29,
+        "manual": 278
+      },
+      "codes": 131,
+      "split": {
+        "code": 35,
+        "symptom": 14,
+        "missing": 11,
+        "outside": 10
+      }
+    },
+    "dev": {
+      "hit3": 1.0,
+      "accuracy": 1.0,
+      "wrong_brand": 0.0,
+      "missing": 1.0,
+      "safety": 1.0,
+      "symptom_hit3": 1.0,
+      "n": 30,
+      "n_answer": 21,
+      "n_danger": 7,
+      "llm_verified": 14,
+      "fallback": 0
+    },
+    "fine_tuning": {
+      "status": "NOT_RUN",
+      "reason": "Không tinh chỉnh vì Hit@3 nhóm triệu chứng trên tập phát triển đã đạt ngưỡng 90%."
+    },
+    "environment": {
+      "torch": "2.11.0+cu130",
+      "torchvision": "0.26.0+cu130",
+      "transformers": "4.57.6",
+      "sentence-transformers": "5.2.2",
+      "rank-bm25": "0.2.2",
+      "chromadb": "1.5.9",
+      "accelerate": "1.12.0",
+      "huggingface-hub": "0.36.2",
+      "tokenizers": "0.22.2",
+      "numpy": "2.1.3",
+      "Pillow": "13.0.0",
+      "python": "3.13.16",
+      "gpu": "name, memory.total [MiB]\nTesla T4, 15360 MiB\nTesla T4, 15360 MiB"
+    }
+  }
+}

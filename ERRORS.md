@@ -13,7 +13,14 @@
 | Mất mã rõ khi ảnh còn ký tự mờ | Kết quả nhiều mã bị gộp thành một lựa chọn. | Tách từng ô. Giữ mã rõ, chặn nếu bỏ sót mã nguy hiểm trong danh sách. |
 | Chứng chỉ TLS khi gọi dịch vụ ngoài | Kho chứng chỉ Python và hệ điều hành có thể khác nhau. | Công cụ tải và CLI Kaggle dùng truststore. Giữ kiểm tra TLS. Nếu đã hết phiên, đăng nhập lại bằng CLI chính thức. |
 | Notebook Kaggle v1 dừng trước dev | Thiếu trường kernelspec trong notebook. | Bổ sung tên kernel Python và metadata, kiểm tra notebook bằng nbformat. Lượt này chưa chấm test. |
-| Kaggle hiển thị QUEUED | Đang chờ tài nguyên. | Kiểm tra trạng thái của đúng notebook. Không gửi thêm một lượt test khác trong lúc chờ. |
+| Kaggle hiển thị QUEUED | Đang chờ tài nguyên. | V2 đã hoàn tất. Đối soát bằng `python -m tools.import_evidence`, không chạy lại tập test. |
+| Ảnh tổng hợp số 15 | Dễ nhầm số 0 và chữ O. Qwen FP16 trả `EFO` thay vì `EF0`. | Giữ điểm gốc 39/40, yêu cầu kiểm tra mã trước khi tra. |
+| Camera không quét được mã nhỏ | Mã cũ co xuống 135 px, 12/18 mẫu đọc được ở kích thước này và 0/18 khi làm mờ nhẹ trong mô phỏng. | Mỗi ô có 4 px trên cửa sổ và 8 px khi phóng to. Thử mặt nạ khác nếu OpenCV chưa đọc đúng địa chỉ. Mô phỏng lại đạt 18/18 cả khi làm mờ nhẹ. |
+| Tệp QR đúng nhưng cửa sổ trống | Khi đổi chiều cao cửa sổ, WPF có thể vẫn giữ kích thước khung lúc thu gọn. Thay đổi kích thước lần nữa làm mã xuất hiện. | Tính lại kích thước khung trước khi đổi chiều cao cửa sổ. Kiểm thử đọc QR từ ảnh render ban đầu, lúc thu hẹp và sau khi ngắt. |
+| Bật web nhưng không mở được từ ngoài | Có lần Cloudflare trả 530. QUIC không kết nối được, HTTP/2 không xác minh được chứng chỉ. | Chỉ hiện link sau khi đường công khai trả mã kiểm tra của đúng phiên. Nếu có sẵn Microsoft Dev Tunnels, thử đường tạm riêng cho khách. Giữ xác thực TLS và quyền đường Microsoft riêng tư. |
+| Link mở từ tin nhắn trắng trang | Trình nhắn tin có thể thêm tham số trước dấu `#`, trình quét có thể bỏ mã phía sau. | Chấp nhận tham số ở trang gốc, không dùng tham số thay mã mời. Cho dán link đúng máy chủ và thử lại sau gián đoạn mạng. |
+| Trình duyệt điện thoại nhấn gửi không có phản hồi | Mô phỏng trình duyệt thiếu `Array.at`, hộp thoại mới hoặc quyền thay đổi lịch sử. | Dùng cách lấy phần tử cuối tương thích, hỗ trợ hộp thoại dự phòng, điều chỉnh theo vùng nhìn khi bàn phím mở. |
+| Có hai bản Qwen trong RAM | Phiên khởi động bị ngắt có thể để lại Qwen với định danh tạm. | Kiểm tra đúng khóa mô hình, hỗ trợ ảnh, máy cục bộ và trạng thái rảnh trước khi dùng lại. Không tự dỡ mô hình của phiên khác. |
 | Không hiện liên kết online ngay | CLI có thể đệm dòng thông báo. | Kiểm tra số phiên từ dịch vụ trước khi in địa chỉ. Chưa đăng nhập thì xác thực bằng `devtunnel user login -d`. Khách chưa xác thực được chuyển đến trang đăng nhập. |
 | Trang cũ không còn xác nhận hoặc chuyển bước được | Lượt đã quá hạn, bị loại khỏi RAM hoặc máy chủ vừa khởi động lại. | Gửi lại câu hỏi hoặc ảnh. Hệ thống không nối bước vào mã của lượt khác. |
 

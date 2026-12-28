@@ -100,3 +100,26 @@ def test_khong_dung_luot_cu_qua_han():
         assert (
             chat.turn({"action": "no", "previous": old["turn"]})["status"] == "expired"
         )
+
+
+def test_anh_trong_suot_duoc_dat_len_nen_trang_nhu_trinh_duyet():
+    from io import BytesIO
+
+    from PIL import Image
+
+    from src.chat import decode_image
+
+    for kind in ("RGBA", "LA", "P"):
+        im = Image.new(kind, (100, 50))
+        if kind == "P":
+            im.info["transparency"] = 0
+        if kind == "RGBA":
+            im.putpixel((1, 1), (255, 0, 0, 128))
+            im.putpixel((2, 1), (0, 0, 30, 255))
+        b = BytesIO()
+        im.save(b, format="PNG")
+        got = decode_image(base64.b64encode(b.getvalue()).decode("ascii"))
+        assert got.mode == "RGB" and got.getpixel((0, 0)) == (255, 255, 255)
+        if kind == "RGBA":
+            assert got.getpixel((1, 1)) == (255, 127, 127)
+            assert got.getpixel((2, 1)) == (0, 0, 30)

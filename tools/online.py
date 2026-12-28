@@ -6,6 +6,7 @@ import re
 import shutil
 import subprocess
 import threading
+import time
 from ipaddress import ip_address
 from pathlib import Path
 
@@ -13,6 +14,7 @@ import psutil
 
 from src.base import ROOT
 from tools.check_web import LocalWeb
+from tools.process import QUIET, OwnedProcess
 
 WORK = ROOT / "work"
 CONFIG = WORK / "online.json"
@@ -35,10 +37,36 @@ def binary():
     raise RuntimeError("Cần cài Microsoft Dev Tunnels CLI. Xem docs/online.md.")
 
 
+class LoginNeeded(RuntimeError):
+    """CLI chưa thể xác minh truy cập với tài khoản hiện tại."""
+
+
+def sign_in(cancelled):
+    if cancelled.is_set():
+        return
+    # Chỉ mở luồng đăng nhập của Microsoft khi chủ máy bấm nút tương ứng.
+    login = OwnedProcess(
+        [binary(), "user", "login", "--use-browser-auth"],
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
+    )
+    try:
+        limit = time.monotonic() + 240
+        while not cancelled.wait(0.25):
+            status = login.process.poll()
+            if status == 0:
+                return
+            if status is not None or time.monotonic() > limit:
+                raise LoginNeeded("Chưa hoàn tất đăng nhập Microsoft. Có thể thử lại.")
+    finally:
+        login.stop()
+
+
 def query(*args):
     result = subprocess.run(
         [binary(), *args, "--json"],
         capture_output=True,
+        creationflags=QUIET,
         encoding="utf-8",
         errors="replace",
         timeout=65,
@@ -46,8 +74,8 @@ def query(*args):
         stdin=subprocess.DEVNULL,
     )
     if result.returncode:
-        raise RuntimeError(
-            "Không xác nhận được cấu hình Dev Tunnels. Kiểm tra mạng và devtunnel user show. Khi hết phiên, đăng nhập lại bằng devtunnel user login -d."
+        raise LoginNeeded(
+            "Chưa xác nhận được đường dẫn riêng. Kiểm tra mạng hoặc đăng nhập lại tài khoản đã tạo đường dẫn."
         )
     try:
         return json.loads(result.stdout.lstrip("\ufeff"))
@@ -145,10 +173,21 @@ def address(ref):
     return f"https://{name}-{PORT}.{region}.devtunnels.ms/"
 
 
-def host():
+def host(*, cancelled=None, notice=None):
+    cancelled = cancelled or threading.Event()
+    if cancelled.is_set():
+        return
     verify_web()
+    if cancelled.is_set():
+        return
     ref, live = prepare()
+    if cancelled.is_set():
+        return
     if live:
+        if notice:
+            raise RuntimeError(
+                "Đã có kết nối riêng thuộc phiên khác. Ứng dụng không nhận quyền tắt phiên đó."
+            )
         print(
             "Đã có phiên trên đường dẫn này. Kiểm tra bằng devtunnel show.",
             address(ref),
@@ -157,14 +196,16 @@ def host():
     verify_web()
     if STOP.exists():
         STOP.unlink()
-    child = subprocess.Popen(
+    if cancelled.is_set():
+        return
+    owned = OwnedProcess(
         [binary(), "host", ref],
         stdout=subprocess.PIPE,
         stderr=subprocess.STDOUT,
         encoding="utf-8",
         errors="replace",
-        stdin=subprocess.DEVNULL,
     )
+    child = owned.process
     ready = threading.Event()
 
     announced = threading.Lock()
@@ -178,8 +219,10 @@ def host():
                 address(ref),
                 flush=True,
             )
-            print("Dùng Ctrl+C hoặc Dung_Online.cmd để dừng.", flush=True)
+            print("Dùng Ctrl+C hoặc tools/cli/Dung_Online.cmd để dừng.", flush=True)
             ready.set()
+            if notice:
+                notice(address(ref))
 
     def announce():
         # Chỉ hiện liên kết web, không ghi yêu cầu hoặc URL quản trị.
@@ -189,14 +232,18 @@ def host():
 
     thread = threading.Thread(target=announce, daemon=True)
     thread.start()
+    check_at = time.monotonic() + 8
     try:
-        while True:
+        while not cancelled.is_set():
             try:
-                code = child.wait(timeout=8)
+                code = child.wait(timeout=0.5)
             except subprocess.TimeoutExpired:
                 if STOP.is_file():
                     STOP.unlink()
                     break
+                if time.monotonic() < check_at:
+                    continue
+                check_at = time.monotonic() + 8
                 verify_web()
                 if (
                     not ready.is_set()
@@ -210,9 +257,7 @@ def host():
                 )
             break
     finally:
-        if child.poll() is None:
-            child.terminate()
-            child.wait(timeout=10)
+        owned.stop()
         thread.join(timeout=2)
         print("Đã đóng kết nối web từ xa.")
 

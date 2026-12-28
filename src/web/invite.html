@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="same-origin" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Mở trò chuyện · Nhà Mình</title>
+    <link rel="icon" href="/logo.svg" />
+    <link rel="stylesheet" href="/invite.css" />
+    <script defer src="/invite.js"></script>
+  </head>
+  <body>
+    <main>
+      <img src="/logo.svg" width="56" height="56" alt="" />
+      <h1>Nhà Mình</h1>
+      <p id="status" role="status" class="loading">Đang mở cuộc trò chuyện…</p>
+      <button id="retry" type="button" hidden>Thử lại</button>
+      <form id="manual" hidden autocomplete="off">
+        <label for="address">Liên kết mời</label>
+        <input
+          type="url"
+          id="address"
+          required
+          inputmode="url"
+          placeholder="Dán link đầy đủ ở đây"
+          spellcheck="false"
+          autocomplete="off"
+          autocapitalize="off"
+          maxlength="2048"
+        />
+        <button type="submit">Mở trò chuyện</button>
+      </form>
+      <noscript>Hãy bật JavaScript và mở lại liên kết để trò chuyện.</noscript>
+    </main>
+  </body>
+</html>

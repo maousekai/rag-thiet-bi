@@ -49,3 +49,33 @@ def test_loai_tai_khoan_va_dia_chi_tu_file_van_ban():
     ):
         with pytest.raises(ValueError):
             inspect_blob("docs/thu.md", data.encode())
+
+
+def test_exe_co_ma_nguon_va_bo_chay_dung_phien_ban():
+    import io
+    import zipfile
+
+    from tools import build_windows as win
+
+    assert allowed("NhaMinh.exe") and not allowed("tools/NhaMinh.exe")
+    assert not allowed("Mo_Online.cmd")
+    assert allowed("tools/cli/Mo_Online.cmd")
+    with pytest.raises(ValueError):
+        inspect_blob("NhaMinh.exe", b"MZ\x00\x01")
+    with zipfile.ZipFile(io.BytesIO(win.bundle())) as z:
+        assert sorted(z.namelist()) == sorted(win.BUNDLE)
+        assert all(allowed(name) for name in z.namelist())
+        for f in z.namelist():
+            assert z.read(f) == win.source_bytes(f)
+        assert not any(name.startswith(("work/", "results/")) for name in z.namelist())
+
+
+def test_du_lieu_doi_thi_phai_dung_lai_exe(monkeypatch):
+    from tools import build_windows as win
+
+    mapping = {"src/app.py": b"old"}
+    monkeypatch.setattr(win, "BUNDLE", list(mapping))
+    monkeypatch.setattr(win, "source_bytes", lambda n: mapping.get(n, b"sample"))
+    old = win.source_hashes()
+    mapping["src/app.py"] = b"new"
+    assert old != win.source_hashes()

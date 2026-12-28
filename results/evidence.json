@@ -1,0 +1,18 @@
+{
+  "archive_sha256": "10e2a240770f75ea29e74e7486d4c858f034a3c3d7f144ef360b66894ccc1c10",
+  "original_sha256": {
+    "answers.csv": "2e1ab1c365d6ca50766d06d4498490ffea29bc815d61fca93a03cd716bd01e96",
+    "dev/answers.csv": "d0fc7d945ec9be7a08c3e930b9f1e7622bc8fbea9f3416cfd4789b39af533021",
+    "dev/demo.json": "795556ff1743de45254d39618c9dca83f802dde92f3cfa0d725ea2f9668c5bab",
+    "dev/metrics.json": "db0ae6363b1ff3aeccbe6b7852e6862353e4a4ddf207721f975c52ec85af9c5d",
+    "dev/run.json": "8cddb6b9ab8792bbd300c39e7a1f704a8e53afb570f14c6e9b0396b59f5eabb8",
+    "environment.json": "300bbfb0d0a188444797e082010e6888fcee70cc5db192804b8e96a6477aa0bd",
+    "execution.json": "406a9432496da0a045d48c2445034e26b520e05c5f38dd117309e1692aa204c5",
+    "image_answers.csv": "c77a0dcbdb9bbcf196105384e2d4e90ef09fe2699e3981e96984a0b11259e14b",
+    "metrics.json": "edb6b1216b7dd20135bc62ccd129ccb9ba9476784f4ce82fd8d24b6fb0307425",
+    "run.json": "a7cdd209550f2079201b5236e6e7dbf2fbd8ea0801cf7adfb49a601d0c15cc7b"
+  },
+  "normalized": "LF",
+  "checkpoint_ok": true,
+  "note": "metrics.json được bổ sung trường audit sau khi kiểm chứng. Mã băm gốc dùng bản trước bước này."
+}

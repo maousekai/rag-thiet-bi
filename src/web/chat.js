@@ -100,6 +100,7 @@ const phone = matchMedia("(max-width: 780px)");
 const defaults = {
   theme: "light",
   effects: !lowMotion.matches,
+  pace: true,
   effort: "balanced",
   accent: "violet",
   size: "normal",
@@ -257,6 +258,9 @@ function screen() {
 function summary(s) {
   return s.replace(/\s+/g, " ").trim().slice(0, 70);
 }
+function last(rows) {
+  return rows?.[rows.length - 1];
+}
 function uid() {
   return Array.from(crypto.getRandomValues(new Uint32Array(4)), (n) =>
     n.toString(16),
@@ -267,7 +271,7 @@ function normalize(s) {
     .toLocaleLowerCase("vi")
     .normalize("NFD")
     .replace(/\p{M}/gu, "")
-    .replaceAll("đ", "d");
+    .replace(/đ/g, "d");
 }
 function openThread(thread, temp = false) {
   if (busy) {
@@ -279,12 +283,12 @@ function openThread(thread, temp = false) {
   temporary = temp;
   closeSide();
   closePopup();
-  dialog.close();
+  closeDialog();
   preview(null);
   box.value = "";
   selectDevice(thread?.device || null);
   setMode(thread?.mode || "lookup");
-  feedBody.replaceChildren();
+  feedBody.textContent = "";
   screen();
   showRecent();
   (thread?.rows || []).forEach((r, i) =>
@@ -307,7 +311,7 @@ function erase(t) {
       );
 }
 function showRecent() {
-  recent.replaceChildren();
+  recent.textContent = "";
   $(".kicker").hidden = !threads.length;
   for (const t of threads) {
     const row = el("div", "thread" + (t === current ? " active" : ""));
@@ -450,6 +454,10 @@ function addRefs(host, refs) {
   host.append(source);
 }
 function copyRow(r, b) {
+  if (!navigator.clipboard?.writeText) {
+    message("Vui lòng chọn đoạn văn bản cần sao chép.");
+    return;
+  }
   const refs = (r.refs || [])
     .map((x) => x.title + " · trang " + x.page + "\n" + x.url)
     .join("\n");
@@ -614,7 +622,7 @@ function addAnswer(host, r, active) {
         "Nhập lại câu hỏi",
         () => {
           box.value =
-            current.rows.filter((it) => it.role === "user").at(-1)?.text || "";
+            last(current.rows.filter((it) => it.role === "user"))?.text || "";
           adjust();
           box.focus();
         },
@@ -664,15 +672,23 @@ function render(r, active = false) {
   feedBody.append(article);
   return article;
 }
+// Chỉ làm dịu nhịp hiển thị. Không giữ cảnh báo hay thêm thời gian vào lượt chậm.
+function thinkingDelay(result, elapsed, enabled) {
+  if (
+    !enabled ||
+    result.danger ||
+    ["emergency", "stop", "error", "expired"].includes(result.status)
+  )
+    return 0;
+  return Math.max(0, 2300 - elapsed);
+}
+
 function waiting(photo) {
   const item = el("article", "assistant-line waiting"),
     dots = el("span", "dots");
   dots.append(el("i"), el("i"), el("i"));
-  const body = el(
-    "div",
-    "thinking",
-    photo ? "Đang đọc màn hình" : "Đang tra cứu",
-  );
+  const body = el("div", "thinking", photo ? "Đang đọc ảnh" : "Đang suy nghĩ");
+  dots.setAttribute("aria-hidden", "true");
   body.append(dots);
   item.append($(".wordmark svg").cloneNode(true), body);
   feedBody.append(item);
@@ -686,7 +702,8 @@ async function send(action = "lookup", text = "", extra = {}, shown = null) {
   closePopup();
   closeSide();
   const draft = box.value.trim();
-  if (current?.rows.at(-1)?.danger && !current.rows.at(-1).turn) {
+  const previous = last(current?.rows);
+  if (previous?.danger && !previous.turn) {
     message("Hãy dừng xử lý thiết bị này. Mở trò chuyện mới để tra máy khác.");
     return;
   }
@@ -706,7 +723,7 @@ async function send(action = "lookup", text = "", extra = {}, shown = null) {
     text:
       text && draft && text !== draft ? [text, draft].join(" ") : text || draft,
     effort: settings.effort,
-    afterDanger: !!current?.rows.at(-1)?.danger,
+    afterDanger: !!previous?.danger,
     brand: device?.brand || "",
     model: device?.model || "",
     ...extra,
@@ -723,7 +740,7 @@ async function send(action = "lookup", text = "", extra = {}, shown = null) {
       mode: askMode,
     };
   }
-  data.previous = current.rows.at(-1)?.turn || "";
+  data.previous = previous?.turn || "";
   current.device = device;
   current.mode = askMode;
   if (!temporary) {
@@ -753,6 +770,7 @@ async function send(action = "lookup", text = "", extra = {}, shown = null) {
   showRecent();
   screen();
   save();
+  const started = performance.now();
   const loader = waiting(isPhoto);
   jump(true);
   let reply;
@@ -767,6 +785,9 @@ async function send(action = "lookup", text = "", extra = {}, shown = null) {
       text: "Chưa nhận được phản hồi từ máy chủ. Hãy kiểm tra đường truyền hoặc tải lại trang.",
     };
   }
+  const spent = performance.now() - started;
+  const delay = thinkingDelay(reply, spent, settings.pace);
+  if (delay > 0) await new Promise((done) => setTimeout(done, delay));
   loader.remove();
   reply.role = "bot";
   reply.id = uid();
@@ -828,7 +849,7 @@ async function putImage(file) {
 
 function closePopup() {
   popup.hidden = true;
-  popup.replaceChildren();
+  popup.textContent = "";
   if (activePopup) activePopup.setAttribute("aria-expanded", "false");
   activePopup = null;
 }
@@ -850,23 +871,51 @@ function menu(anchor, items) {
     popup.append(b);
   }
   popup.hidden = false;
-  const rect = anchor.getBoundingClientRect(),
-    pad = 10;
+  placeMenu();
+  popup.firstElementChild?.focus({ preventScroll: true });
+}
+function placeMenu() {
+  if (!activePopup || popup.hidden) return;
+  const rect = activePopup.getBoundingClientRect();
+  const viewport = window.visualViewport;
+  const pad = 10;
+  const minTop = (viewport?.offsetTop || 0) + pad;
+  const bottom = minTop + (viewport?.height || innerHeight) - 2 * pad;
   const top =
-    rect.bottom + 7 + popup.offsetHeight < innerHeight - pad
+    rect.bottom + 7 + popup.offsetHeight < bottom
       ? rect.bottom + 7
       : rect.top - popup.offsetHeight - 7;
-  popup.style.top = Math.max(pad, top) + "px";
+  popup.style.top = Math.max(minTop, top) + "px";
   popup.style.left =
     Math.max(pad, Math.min(innerWidth - popup.offsetWidth - pad, rect.left)) +
     "px";
-  popup.firstElementChild?.focus({ preventScroll: true });
+}
+// Một số trình duyệt nhúng nhận thẻ dialog nhưng chưa có showModal và close.
+function closeDialog() {
+  if (!dialog.open) return;
+  if (dialog.close) dialog.close();
+  else {
+    dialog.open = false;
+    dialog.removeAttribute("open");
+    root.classList.remove("dialog-open");
+  }
 }
 function modal(title) {
   closePopup();
   $("#nha-modal-title").textContent = title;
-  content.replaceChildren();
-  if (!dialog.open) dialog.showModal();
+  content.textContent = "";
+  if (!dialog.open) {
+    if (dialog.showModal) dialog.showModal();
+    else {
+      dialog.open = true;
+      dialog.setAttribute("open", "");
+      dialog.setAttribute("role", "dialog");
+      dialog.setAttribute("aria-modal", "true");
+      dialog.classList.add("fallback");
+      root.classList.add("dialog-open");
+      $('[data-act="close"]', dialog)?.focus();
+    }
+  }
   content.scrollTop = 0;
 }
 function tip(text) {
@@ -874,7 +923,7 @@ function tip(text) {
 }
 function actions(label, fn, remove = false) {
   const bar = el("div", "footer-actions");
-  quick(bar, "Hủy", () => dialog.close(), "", "chip");
+  quick(bar, "Hủy", closeDialog, "", "chip");
   const b = quick(bar, label, fn, "", remove ? "solid danger" : "solid");
   content.append(bar);
   return b;
@@ -885,7 +934,7 @@ function confirm(title, explain, label, fn) {
   actions(
     label,
     () => {
-      dialog.close();
+      closeDialog();
       fn();
     },
     true,
@@ -906,7 +955,7 @@ function threadMenu(t, anchor) {
             return;
           }
           t.title = summary(n.value);
-          dialog.close();
+          closeDialog();
           save();
           showRecent();
         };
@@ -949,7 +998,7 @@ function findChats() {
   const results = el("div", "matches");
   content.append(results);
   function search() {
-    results.replaceChildren();
+    results.textContent = "";
     const term = normalize(q.value.trim());
     const hits = threads.filter(
       (t) =>
@@ -986,7 +1035,7 @@ function devices(manage = false) {
         d.name || d.model || d.brand,
         () => {
           selectDevice(d);
-          dialog.close();
+          closeDialog();
           message("Đã chọn " + (d.name || d.model || d.brand));
         },
         "box",
@@ -1086,7 +1135,7 @@ function devices(manage = false) {
       }
     }
     selectDevice(d);
-    dialog.close();
+    closeDialog();
   });
 }
 function section(title) {
@@ -1190,6 +1239,15 @@ function settingsMenu() {
     },
   );
   toggle(
+    "Nhịp trả lời tự nhiên",
+    "Hiện “Đang suy nghĩ” khoảng 2,3 giây với câu trả lời nhanh. Cảnh báo nguy hiểm luôn hiện ngay.",
+    settings.pace,
+    (v) => {
+      settings.pace = v;
+      appearance();
+    },
+  );
+  toggle(
     "Lưu lịch sử trên máy",
     "Khi tắt, lịch sử chỉ còn trong thẻ hiện tại. Ảnh không được ghi vào lịch sử.",
     settings.keep,
@@ -1272,7 +1330,9 @@ function help() {
       "",
       catalog.external
         ? "Câu hỏi và ảnh gửi đến API do chủ máy cấu hình."
-        : "Xử lý trên máy chạy ứng dụng. Khi truy cập từ xa, nội dung đi qua kết nối riêng đã chọn.",
+        : server.guestRelay
+          ? `Bạn đang dùng link khách. Tin nhắn và ảnh đi qua ${server.guestRelay} tới máy đang chia sẻ. Hãy che thông tin cá nhân trước khi gửi.`
+          : "Xử lý trên máy chạy ứng dụng. Khi truy cập từ xa, nội dung đi qua kết nối riêng đã chọn.",
     ),
     el(
       "p",
@@ -1312,7 +1372,7 @@ root.addEventListener("click", (evt) => {
       help();
       break;
     case "close":
-      dialog.close();
+      closeDialog();
       break;
     case "choose":
       devices();
@@ -1399,10 +1459,15 @@ box.addEventListener("keydown", (e) => {
     !phone.matches
   ) {
     e.preventDefault();
-    form.requestSubmit();
+    if (form.requestSubmit) form.requestSubmit();
+    else go.click();
   }
 });
 function keyboard(e) {
+  if (dialog.open && !dialog.showModal && e.key === "Escape") {
+    closeDialog();
+    return;
+  }
   if (dialog.open || !root.isConnected) return;
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
     e.preventDefault();
@@ -1435,7 +1500,7 @@ dialog.addEventListener("click", (e) => {
     e.clientX > r.right ||
     e.clientY > r.bottom
   )
-    dialog.close();
+    closeDialog();
 });
 for (const f of [$(".photo-input"), $(".camera-input")]) {
   f.onchange = () => {
@@ -1475,20 +1540,34 @@ root.addEventListener("drop", (evt) => {
   if (!dialog.open) putImage(evt.dataTransfer.files[0]);
 });
 feed.addEventListener("scroll", () => jump());
-darkMedia.addEventListener("change", () => appearance(false));
-phone.addEventListener("change", fit);
-function resize() {
+function watchMedia(query, listener) {
+  if (query.addEventListener) query.addEventListener("change", listener);
+  else query.addListener?.(listener);
+}
+watchMedia(darkMedia, () => appearance(false));
+watchMedia(phone, fit);
+// Bàn phím có thể đẩy trang lên sau sự kiện resize mà không đổi chiều cao CSS.
+function positionView() {
   const viewport = window.visualViewport;
-  if (viewport && viewport.scale === 1) {
-    root.style.setProperty("--view-height", Math.round(viewport.height) + "px");
-    root.style.setProperty("--view-top", Math.round(viewport.offsetTop) + "px");
-  }
-  closePopup();
+  if (viewport && viewport.scale !== 1) return;
+  const height = Math.round(viewport?.height || window.innerHeight);
+  root.style.setProperty("--view-height", height + "px");
+  root.style.setProperty(
+    "--view-top",
+    Math.round(viewport?.offsetTop || 0) + "px",
+  );
+  root.classList.toggle("compact", height <= 535);
+  root.classList.toggle("tight", height <= 365);
+  placeMenu();
+}
+function resize() {
+  positionView();
   adjust();
   jump();
 }
 window.addEventListener("resize", resize);
 window.visualViewport?.addEventListener("resize", resize);
+window.visualViewport?.addEventListener("scroll", positionView);
 // Khi một thẻ xóa lịch sử, các thẻ cũ không được ghi lại bản đã xóa.
 window.addEventListener("storage", (event) => {
   if (!root.isConnected || event.storageArea !== localStorage) return;
@@ -1529,10 +1608,10 @@ window.addEventListener("storage", (event) => {
       current.title = active.title;
       threads[selected] = current;
     } else {
-      const changedRows = active.rows.at(-1)?.id !== current.rows.at(-1)?.id;
+      const changedRows = last(active.rows)?.id !== last(current.rows)?.id;
       current = active;
       if (changedRows) {
-        feedBody.replaceChildren();
+        feedBody.textContent = "";
         current.rows.forEach((r, i) =>
           render(r, i === current.rows.length - 1),
         );
@@ -1542,7 +1621,7 @@ window.addEventListener("storage", (event) => {
     }
   }
   if (dialog.open && $("#nha-modal-title").textContent !== "Cài đặt")
-    dialog.close();
+    closeDialog();
   closePopup();
   showRecent();
 });

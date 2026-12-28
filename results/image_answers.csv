@@ -1,0 +1,41 @@
+﻿file,synthetic,brand,model,code,effect,angle,blur,read_code,read_brand,read_model,state,ok,brand_ok,model_ok
+images/panel_01.jpg,1,LG,T2511VBTB,PE,thẳng,0,0,PE,LG,T2511VBTB,confirm,1,1,1
+images/panel_02.jpg,1,LG,T2512VBTB,OE,xoay,4,0,OE,LG,T2512VBTB,confirm,1,1,1
+images/panel_03.jpg,1,Panasonic,CS-PU18WKH-8M,F93,mờ,0,1.5,F93,Panasonic,CS-PU18WKH-8M,confirm,1,1,1
+images/panel_04.jpg,1,Samsung,WA12CG5886,DC1,chói,0,0,DC1,Samsung,WA12CG5886,confirm,1,1,1
+images/panel_05.jpg,1,Daikin,FTKF71ZVMV,U4,phối hợp,-4,2.1,U4,Daikin,FTKF71ZVMV,confirm,1,1,1
+images/panel_06.jpg,1,Panasonic,CS-PU18WKH-8M,H00,thẳng,0,0,H00,Panasonic,CS-PU18WKH-8M,confirm,1,1,1
+images/panel_07.jpg,1,Electrolux,EWF7525DGWA,E40,xoay,8,0,E40,Electrolux,EWF7525DGWA,confirm,1,1,1
+images/panel_08.jpg,1,LG,T2514VBTB,CL,mờ,0,2.1,CL,LG,T2514VBTB,confirm,1,1,1
+images/panel_09.jpg,1,Daikin,FTKF35ZVMV,L5,chói,0,0,L5,Daikin,FTKF35ZVMV,confirm,1,1,1
+images/panel_10.jpg,1,Samsung,WA12CG5886,9C2,phối hợp,-7,2.7,9C2,Samsung,WA12CG5886,confirm,1,1,1
+images/panel_11.jpg,1,Daikin,FTKF60ZVMV,C9,thẳng,0,0,C9,Daikin,FTKF60ZVMV,confirm,1,1,1
+images/panel_12.jpg,1,Daikin,FTKF71ZVMV,F3,xoay,4,0,F3,Daikin,FTKF71ZVMV,confirm,1,1,1
+images/panel_13.jpg,1,Electrolux,EWF7525DGWA,E40,mờ,0,2.1,E40,Electrolux,EWF7525DGWA,confirm,1,1,1
+images/panel_14.jpg,1,Samsung,WA12CG5886,4C,chói,0,0,4C,Samsung,WA12CG5886,confirm,1,1,1
+images/panel_15.jpg,1,Electrolux,EWF7525DGWA,EF0,phối hợp,8,2.1,EFO,Electrolux,EWF7525DGWA,confirm,0,1,1
+images/panel_16.jpg,1,Daikin,FTKF35ZVMV,P4,thẳng,0,0,P4,Daikin,FTKF35ZVMV,confirm,1,1,1
+images/panel_17.jpg,1,Electrolux,EWF7525DGWA,E20,xoay,-4,0,E20,Electrolux,EWF7525DGWA,confirm,1,1,1
+images/panel_18.jpg,1,Panasonic,CS-PU18WKH-8M,H97,mờ,0,1.5,H97,Panasonic,CS-PU18WKH-8M,confirm,1,1,1
+images/panel_19.jpg,1,Electrolux,EWF7525DGWA,E91,chói,0,0,E91,Electrolux,EWF7525DGWA,confirm,1,1,1
+images/panel_20.jpg,1,Panasonic,CS-PU12WKH-8M,H58,phối hợp,-4,1.5,H58,Panasonic,CS-PU12WKH-8M,confirm,1,1,1
+images/panel_21.jpg,1,Samsung,WA14CG5886,5C,thẳng,0,0,5C,Samsung,WA14CG5886,confirm,1,1,1
+images/panel_22.jpg,1,Electrolux,EWF8025DGWA,E10,xoay,4,0,E10,Electrolux,EWF8025DGWA,confirm,1,1,1
+images/panel_23.jpg,1,Daikin,FTKF35ZVMV,U0,mờ,0,2.1,U0,Daikin,FTKF35ZVMV,confirm,1,1,1
+images/panel_24.jpg,1,LG,T2515VBTB,LE,chói,0,0,LE,LG,T2515VBTB,confirm,1,1,1
+images/panel_25.jpg,1,Daikin,FTKF60ZVMV,E6,phối hợp,8,1.5,E6,Daikin,FTKF60ZVMV,confirm,1,1,1
+images/panel_26.jpg,1,Electrolux,EWF8025DGWA,EH0,thẳng,0,0,EH0,Electrolux,EWF8025DGWA,confirm,1,1,1
+images/panel_27.jpg,1,Panasonic,CS-PU18WKH-8M,H19,xoay,-4,0,H19,Panasonic,CS-PU18WKH-8M,confirm,1,1,1
+images/panel_28.jpg,1,Samsung,WA12CG5886,OC,mờ,0,2.7,OC,Samsung,WA12CG5886,confirm,1,1,1
+images/panel_29.jpg,1,Panasonic,CS-PU12WKH-8M,F97,chói,0,0,F97,Panasonic,CS-PU12WKH-8M,confirm,1,1,1
+images/panel_30.jpg,1,Panasonic,CS-PU18WKH-8M,H11,phối hợp,4,1.5,H11,Panasonic,CS-PU18WKH-8M,confirm,1,1,1
+images/panel_31.jpg,1,LG,T2511VBTB,FE,thẳng,0,0,FE,LG,T2511VBTB,confirm,1,1,1
+images/panel_32.jpg,1,Daikin,FTKF60ZVMV,A6,xoay,-4,0,A6,Daikin,FTKF60ZVMV,confirm,1,1,1
+images/panel_33.jpg,1,Panasonic,CS-PU18WKH-8M,H14,mờ,0,1.5,H14,Panasonic,CS-PU18WKH-8M,confirm,1,1,1
+images/panel_34.jpg,1,LG,T2515VBTB,IE,chói,0,0,IE,LG,T2515VBTB,confirm,1,1,1
+images/panel_35.jpg,1,Samsung,WA14CG5886,1C,phối hợp,8,2.1,1C,Samsung,WA14CG5886,confirm,1,1,1
+images/panel_36.jpg,1,Samsung,WA12CG5886,UB,thẳng,0,0,UB,Samsung,WA12CG5886,confirm,1,1,1
+images/panel_37.jpg,1,LG,T2512VBTB,E3,xoay,-4,0,E3,LG,T2512VBTB,confirm,1,1,1
+images/panel_38.jpg,1,LG,T2514VBTB,UE,mờ,0,2.7,UE,LG,T2514VBTB,confirm,1,1,1
+images/panel_39.jpg,1,Samsung,WA14CG5886,4C2,chói,0,0,4C2,Samsung,WA14CG5886,confirm,1,1,1
+images/panel_40.jpg,1,Electrolux,EWF8025DGWA,E20,phối hợp,-7,2.7,E20,Electrolux,EWF8025DGWA,confirm,1,1,1

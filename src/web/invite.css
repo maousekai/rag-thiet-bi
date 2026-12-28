@@ -1,0 +1,100 @@
+body {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0;
+  background: #fff;
+  color: #20212b;
+  font:
+    400 1rem/1.55 "Segoe UI Variable Text",
+    "Segoe UI",
+    -apple-system,
+    BlinkMacSystemFont,
+    Roboto,
+    Arial,
+    sans-serif;
+}
+main {
+  max-width: 23rem;
+  padding: 2rem 1.5rem;
+  text-align: center;
+  text-wrap: pretty;
+}
+img {
+  display: block;
+  margin: auto;
+}
+h1 {
+  font-size: 1.5rem;
+  font-weight: 650;
+  letter-spacing: -0.03em;
+  margin: 0.65rem 0 0.35rem;
+}
+p {
+  color: #55566a;
+  margin: 0;
+}
+@media (prefers-color-scheme: dark) {
+  body {
+    background: #19191f;
+    color: #f0eff9;
+  }
+  p {
+    color: #b2b1c0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .loading {
+    animation: pulse 1.25s ease-in-out infinite alternate;
+  }
+  @keyframes pulse {
+    to {
+      opacity: 0.78;
+    }
+  }
+}
+@media (scripting: none) {
+  .loading {
+    display: none;
+  }
+}
+
+button,
+input {
+  box-sizing: border-box;
+  width: 100%;
+  font: inherit;
+  border: 1px solid #858399;
+  border-radius: 13px;
+  padding: 11px 14px;
+}
+form {
+  margin-top: 1.4rem;
+  text-align: left;
+}
+label {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+input {
+  display: block;
+  background: transparent;
+  color: inherit;
+  margin: 0.35rem 0 0;
+}
+button {
+  margin-top: 0.85rem;
+  color: #fff;
+  font-weight: 600;
+  background: #5a49c6;
+  border-color: transparent;
+  cursor: pointer;
+}
+button:hover {
+  background: #4837af;
+}
+:focus-visible {
+  outline: 3px solid #9386ff;
+  outline-offset: 3px;
+}

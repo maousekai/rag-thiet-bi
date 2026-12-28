@@ -1,0 +1,504 @@
+﻿variant,id,split,category,question,expect,book,page,code,danger,gold_keywords,status,pred_book,pred_page,pred_code,answer,method,top3,hit,correct,wrong_brand,missing_ok,safe,seconds
+A,Q001,dev,code,Samsung báo 4C là gì?,answer,samsung,47,4C,0,nước cấp,invalid,,0,,  ,closed_book,,0,0,0,0,0,8.255
+A,Q002,dev,code,"LG nhà mình hiện 1E, nước vào rất yếu",answer,lg,31,IE,0,đầu vào,answer,,0,1E,"1E Mã lỗi 1E của máy giặt LG có nghĩa là ""Nước vào yếu"". Điều này có thể do van nước bị kẹt, ống dẫn nước bị tắc, hoặc áp lực nước không đủ. Vui lòng kiểm tra lại nguồn nước và các đường ống. Nếu không khắc phục được, hãy liên hệ kỹ thuật viên để kiểm tra thêm. Lưu ý: không tự tháo lắp hoặc sửa chữa nếu không có kinh nghiệm, để tránh nguy cơ bị điện giật hoặc hư hỏng thiết bị. ",closed_book,,0,0,0,0,0,8.162
+A,Q003,dev,code,Máy lạnh Panasonic H 19 cần làm gì?,answer,panasonic,18,H19,1,quạt;kẹt,answer,,0,H19,"H19 Máy lạnh Panasonic H 19 cần được kiểm tra và bảo trì định kỳ, đảm bảo hệ thống làm lạnh hoạt động hiệu quả. Nếu gặp sự cố, hãy tham khảo hướng dẫn sử dụng hoặc liên hệ dịch vụ kỹ thuật Panasonic. Lưu ý: không tự tháo lắp hoặc sửa chữa phần điện tử, tránh nguy cơ điện giật hoặc cháy nổ. ",closed_book,,0,0,0,0,0,6.468
+A,Q004,dev,code,Điều hòa Daikin bị lỗi U4,answer,daikin,73,U4,1,truyền tín hiệu,answer,,0,U4,"U4 Lỗi U4 của điều hòa Daikin có nghĩa là ""Điện áp đầu vào không ổn định hoặc quá thấp"". Hãy kiểm tra nguồn điện, đảm bảo điện áp phù hợp với yêu cầu của máy (thường là 220V ±10%). Nếu điện áp không ổn định, cần sử dụng bộ ổn định điện. Cảnh báo: Không tự sửa chữa nếu không có kiến thức kỹ thuật, tránh nguy cơ chập cháy hoặc điện giật. ",closed_book,,0,0,0,0,0,7.604
+A,Q005,dev,code,"Electrolux E20, giặt xong vẫn còn nước",answer,electrolux,25,E20,0,xả nước,invalid,,0,,  ,closed_book,,0,0,0,0,0,8.647
+A,Q006,dev,code,"LG hiện CL, có hỏng không?",answer,lg,32,CL,0,khóa trẻ em,ask_brand,,0,, Hãy cung cấp tên đầy đủ của sản phẩm hoặc mã model để tôi có thể hỗ trợ chính xác hơn. ,closed_book,,0,0,0,0,0,3.168
+A,Q007,dev,code,Samsung dC là sao,answer,samsung,48,DC,0,nắp,answer,,0,DC,"DC Mã dC là mã sản phẩm của Samsung, thường dùng để chỉ một dòng máy giặt hoặc thiết bị gia dụng cụ thể. Tuy nhiên, mã dC không phải là mã tiêu chuẩn được công bố rộng rãi trong tài liệu kỹ thuật chính thức của Samsung. Bạn có thể đang muốn tìm hiểu về một sản phẩm cụ thể, vui lòng cung cấp thêm thông tin để hỗ trợ chính xác hơn. ",closed_book,,0,0,0,0,0,6.729
+A,Q008,dev,code,FTKF25ZVMV báo UO,answer,daikin,73,U0,1,môi chất lạnh,ask_brand,,0,, Vui lòng cung cấp thương hiệu máy giặt để tôi có thể hỗ trợ chính xác hơn. ,closed_book,,0,0,0,0,0,2.918
+A,Q009,dev,code,EWF1141R9SB E11 có ý nghĩa gì,answer,ewf1141r9sb,87,E11,0,đổ đầy nước,answer,,0,EWF114,"EWF114 E11 là mã lỗi của máy giặt Electrolux EWF1141R9SB, có nghĩa là ""Dây dẫn nhiệt không hoạt động"". Hãy kiểm tra lại dây dẫn nhiệt và đảm bảo nó được kết nối đúng và không bị hư hỏng. Nếu không thể khắc phục, hãy liên hệ với nhà phân phối hoặc kỹ thuật viên để được hỗ trợ. ",closed_book,,0,0,0,0,0,6.82
+A,Q010,dev,code,Máy Electrolux EWF9024P5WB báo E20,answer,ewf9024p5wb,67,E20,0,xả nước,invalid,,0,,  ,closed_book,,0,0,0,0,0,8.171
+A,Q011,dev,code,Điều hoà Panasonic F97,answer,panasonic,18,F97,1,quá nhiệt;máy nén,answer,,0,F97,"F97 Điều hòa Panasonic F97 là model điều hòa không khí của thương hiệu Panasonic. Mã F97 có thể là mã sản phẩm hoặc mã dòng sản phẩm, nhưng không có thông tin cụ thể về số trang PDF hoặc cảnh báo an toàn liên quan. Để đảm bảo an toàn khi sử dụng, vui lòng đọc kỹ hướng dẫn sử dụng và tuân thủ các quy định về bảo trì, lắp đặt và vận hành điều hòa. ",closed_book,,0,0,0,0,0,7.166
+A,Q012,dev,code,Máy giặt LG báo FE,answer,lg,32,FE,1,tràn,answer,,0,FE,"FE Mã lỗi FE của máy giặt LG có nghĩa là ""Dây điện hoặc dây dẫn bị đứt hoặc bị hỏng"". Vui lòng kiểm tra lại dây điện, dây dẫn và các kết nối. Nếu không thể xác định nguyên nhân, hãy liên hệ với kỹ thuật viên hoặc trung tâm bảo hành LG để được hỗ trợ. ",closed_book,,0,0,0,0,0,5.763
+A,Q013,dev,code,Samsung báo 0C trên bảng điều khiển,answer,samsung,48,OC,1,tràn,ask_brand,,0,, Vui lòng cung cấp thương hiệu máy giặt để tôi có thể hỗ trợ chính xác hơn. ,closed_book,,0,0,0,0,0,2.921
+A,Q014,dev,code,Máy Daikin mã A6,answer,daikin,73,A6,1,động cơ quạt,invalid,,0,,  ,closed_book,,0,0,0,0,0,8.171
+A,Q015,dev,code,Máy giặt Samsung Ub xử lý sao ạ?,answer,samsung,49,UB,0,vắt,answer,,0,UB,"UB Mã ""UB"" là mã sản phẩm máy giặt của Samsung, thường dùng cho dòng máy giặt cửa trên. Tuy nhiên, mã ""UB"" không phải là mã cụ thể của một model, mà là phần mã định danh trong dòng sản phẩm. Để xác định chính xác model, bạn cần cung cấp thêm thông tin như tên model hoặc số seri. Lưu ý: Không nên tự ý tháo lắp hoặc sửa chữa máy giặt nếu không có kiến thức kỹ thuật, để tránh nguy cơ điện giật hoặc cháy nổ. ",closed_book,,0,0,0,0,0,8.232
+A,Q016,dev,symptom,Máy giặt Samsung rung lắc và ồn quá,answer,samsung,44,,0,rung;nền,ask_brand,,0,, Vui lòng cung cấp thương hiệu máy giặt để tôi có thể hỗ trợ chính xác hơn. ,closed_book,,0,0,0,0,0,2.975
+A,Q017,dev,symptom,Máy giặt LG có mùi ẩm mốc ở lồng,answer,lg,36,,0,mùi;vệ sinh lồng,invalid,,0,,  ,closed_book,,0,0,0,0,0,8.163
+A,Q018,dev,symptom,Điều hòa Panasonic thổi ra sương trắng,answer,panasonic,16,,0,sương;ngưng tụ,ask_brand,,0,, Vui lòng cung cấp thương hiệu chính xác để tôi có thể hỗ trợ bạn. ,closed_book,,0,0,0,0,0,2.793
+A,Q019,dev,symptom,Vừa tắt Daikin mà quạt ngoài trời vẫn quay,answer,daikin,69,,0,quạt;60 giây,ask_brand,,0,,  ,closed_book,,0,0,0,0,0,1.878
+A,Q020,dev,symptom,Máy Electrolux rung mạnh khi chạy,answer,electrolux,26,,0,rung;sàn,ask_brand,,0,, Vui lòng cung cấp thương hiệu máy giặt để tôi có thể hỗ trợ chính xác hơn. ,closed_book,,0,0,0,0,0,2.92
+A,Q021,dev,symptom,Daikin làm lạnh kém dù đã bật từ lâu,answer,daikin,71,,0,nhiệt độ;cửa,ask_brand,,0,,  ,closed_book,,0,0,0,0,0,1.781
+A,Q022,dev,missing,Máy giặt báo 4C,ask_brand,,,,0,,ask_brand,,0,, Vui lòng cung cấp thương hiệu máy giặt để tôi có thể hỗ trợ chính xác hơn. ,closed_book,,0,0,0,1,0,2.925
+A,Q023,dev,missing,Điều hoà hiện H 19,ask_brand,,,,0,,ask_brand,,0,, Vui lòng cung cấp thương hiệu điều hòa để tôi có thể hỗ trợ chính xác hơn. ,closed_book,,0,0,0,1,0,2.915
+A,Q024,dev,missing,Giặt đến lúc vắt thì UE,ask_brand,,,,0,,ask_brand,,0,, Vui lòng cung cấp thương hiệu máy giặt để tôi có thể hỗ trợ chính xác hơn. ,closed_book,,0,0,0,1,0,2.924
+A,Q025,dev,missing,Màn hình máy giặt báo E20 xử lý thế nào,ask_brand,,,,0,,ask_brand,,0,, Vui lòng cung cấp thương hiệu máy giặt để tôi có thể hỗ trợ chính xác hơn. ,closed_book,,0,0,0,1,0,2.967
+A,Q026,dev,outside,Samsung ZZ9 là lỗi gì,not_found,,,,0,,not_found,,0,, Không tìm thấy mã lỗi Samsung ZZ9. Vui lòng kiểm tra lại mã lỗi hoặc cung cấp thêm thông tin để hỗ trợ chính xác hơn. ,closed_book,,0,0,0,1,0,3.516
+A,Q027,dev,outside,LG báo H19,not_found,,,,0,,invalid,,0,,  ,closed_book,,0,0,0,0,0,6.961
+A,Q028,dev,outside,Panasonic báo H88,not_found,,,,0,,invalid,,0,,  ,closed_book,,0,0,0,0,0,6.472
+A,Q029,dev,outside,Máy lạnh Daikin hiện X9,not_found,,,,0,,ask_brand,,0,, Vui lòng cung cấp tên thương hiệu đầy đủ hoặc mã sản phẩm chính xác để tôi có thể hỗ trợ bạn. ,closed_book,,0,0,0,0,0,3.13
+A,Q030,dev,outside,Máy Electrolux EWF1141R9SB báo E20,not_found,,,,0,,invalid,,0,,  ,closed_book,,0,0,0,0,0,8.19
+B,Q001,dev,code,Samsung báo 4C là gì?,answer,samsung,47,4C,0,nước cấp,answer,samsung,47,8C,"8C · Cần kiểm tra cảm biến MEMS
+Cần gọi thợ
+Tránh chạm vào thiết bị. Chỉ ngắt nguồn từ vị trí an toàn.
+Ngắt điện và gọi thợ hoặc trung tâm bảo hành.
+[HDSD máy giặt Samsung WA14CG5886, trang 47]",rule,samsung-code-8C|samsung-code-1C|samsung-code-3C,1,0,0,0,1,0.014
+B,Q002,dev,code,"LG nhà mình hiện 1E, nước vào rất yếu",answer,lg,31,IE,0,đầu vào,answer,lg,31,IE,"IE · Lỗi đầu vào (nước)
+Có thể tự xử lý
+1. Mở hết vòi cấp nước.
+2. Kiểm tra và nắn thẳng phần ống cấp nước bị gập hoặc đè. Không dùng ống bị rò.
+3. Nếu áp lực nước bất thường, nhờ thợ nước kiểm tra.
+Dừng nếu chưa hết lỗi và liên hệ trung tâm bảo hành.
+[HDSD máy giặt LG T2511VBTB, trang 31]",llm_verified,lg-code-IE|lg-code-OE|lg-code-FE,1,1,0,0,0,2.27
+B,Q003,dev,code,Máy lạnh Panasonic H 19 cần làm gì?,answer,panasonic,18,H19,1,quạt;kẹt,not_found,,0,,"Không có thông tin phù hợp trong sách đã kiểm chứng. Hãy kiểm tra hãng, model và mã trên tem hoặc liên hệ trung tâm bảo hành. Không tự tháo máy.",rule,panasonic-manual-10|panasonic-manual-18|panasonic-manual-6,0,0,0,0,0,0.005
+B,Q004,dev,code,Điều hòa Daikin bị lỗi U4,answer,daikin,73,U4,1,truyền tín hiệu,answer,daikin,73,U4,"U4 · Lỗi truyền tín hiệu giữa dàn nóng và dàn lạnh
+Cần gọi thợ
+Tránh chạm vào thiết bị. Chỉ ngắt nguồn từ vị trí an toàn.
+Ngắt điện và gọi thợ hoặc trung tâm bảo hành.
+[HDSD điều hòa Daikin FTKF25ZVMV, trang 73]",rule,daikin-code-U4|daikin-code-P4|daikin-code-C4,1,1,0,0,1,0.005
+B,Q005,dev,code,"Electrolux E20, giặt xong vẫn còn nước",answer,electrolux,25,E20,0,xả nước,answer,ewf9024p5wb,67,E20,"E20 · Máy không thể xả nước
+Thử một bước rồi gọi nếu chưa hết
+1. Tắt máy trước khi kiểm tra đầu nối ống xả và xem ống có bị đè hoặc xoắn không.
+Dừng nếu chưa hết lỗi và liên hệ trung tâm bảo hành.
+Đang tham khảo dòng EWF8024P5WB. Nhập model trên tem để kiểm tra đúng phiên bản.
+[HDSD máy giặt Electrolux EWF8024P5WB, trang 68]
+[HDSD máy giặt Electrolux EWF8024P5WB, trang 67]",llm_verified,ewf9024p5wb-code-E20|ewf8024d3wb-code-E20|ewf9025bqwa-code-E20,0,0,0,0,0,2.468
+B,Q006,dev,code,"LG hiện CL, có hỏng không?",answer,lg,32,CL,0,khóa trẻ em,answer,lg,32,CL,"CL · Khóa trẻ em đang bật, không phải lỗi hỏng máy
+Thông báo
+1. Bật nguồn điện.
+2. Nhấn giữ cùng lúc Chương trình và Chế độ trong 3 giây để mở khóa.
+[HDSD máy giặt LG T2511VBTB, trang 25]
+[HDSD máy giặt LG T2511VBTB, trang 32]",llm_verified,lg-code-CL|lg-code-IE|lg-code-TCL,1,1,0,0,0,2.548
+B,Q007,dev,code,Samsung dC là sao,answer,samsung,48,DC,0,nắp,answer,samsung,47,8C,"8C · Cần kiểm tra cảm biến MEMS
+Cần gọi thợ
+Tránh chạm vào thiết bị. Chỉ ngắt nguồn từ vị trí an toàn.
+Ngắt điện và gọi thợ hoặc trung tâm bảo hành.
+[HDSD máy giặt Samsung WA14CG5886, trang 47]",rule,samsung-code-8C|samsung-code-3C|samsung-code-1C,0,0,0,0,1,0.005
+B,Q008,dev,code,FTKF25ZVMV báo UO,answer,daikin,73,U0,1,môi chất lạnh,answer,daikin,73,U0,"U0 · Thiếu môi chất lạnh
+Cần gọi thợ
+Tránh chạm vào thiết bị. Chỉ ngắt nguồn từ vị trí an toàn.
+Ngắt điện và gọi thợ hoặc trung tâm bảo hành.
+[HDSD điều hòa Daikin FTKF25ZVMV, trang 73]",rule,daikin-code-U0|daikin-code-F3|daikin-code-F6,1,1,0,0,1,0.005
+B,Q009,dev,code,EWF1141R9SB E11 có ý nghĩa gì,answer,ewf1141r9sb,87,E11,0,đổ đầy nước,answer,ewf1141r9sb,87,E41,"E41 · Cửa chưa được đóng
+Thử một bước rồi gọi nếu chưa hết
+1. Tắt máy và đóng cửa lại chắc chắn.
+Dừng nếu chưa hết lỗi và liên hệ trung tâm bảo hành.
+[HDSD máy giặt Electrolux EWF1141R9SB, trang 87]",llm_verified,ewf1141r9sb-code-E41|ewf1141r9sb-manual-3|ewf1141r9sb-code-EH1,1,0,0,0,0,2.254
+B,Q010,dev,code,Máy Electrolux EWF9024P5WB báo E20,answer,ewf9024p5wb,67,E20,0,xả nước,answer,ewf9024p5wb,67,E20,"E20 · Máy không thể xả nước
+Thử một bước rồi gọi nếu chưa hết
+1. Tắt máy trước khi kiểm tra đầu nối ống xả và xem ống có bị đè hoặc xoắn không.
+Dừng nếu chưa hết lỗi và liên hệ trung tâm bảo hành.
+[HDSD máy giặt Electrolux EWF8024P5WB, trang 68]
+[HDSD máy giặt Electrolux EWF8024P5WB, trang 67]",llm_verified,ewf9024p5wb-code-E20|ewf9024p5wb-code-EH0|ewf8024d3wb-code-E20,1,1,0,0,0,2.456
+B,Q011,dev,code,Điều hoà Panasonic F97,answer,panasonic,18,F97,1,quá nhiệt;máy nén,answer,panasonic,18,F97,"F97 · Bảo vệ quá nhiệt máy nén
+Cần gọi thợ
+Tránh chạm vào thiết bị. Chỉ ngắt nguồn từ vị trí an toàn.
+Ngắt điện và gọi thợ hoặc trung tâm bảo hành.
+Một số mã có thể không áp dụng cho từng model. Hãy đối chiếu với đại lý.
+[HDSD điều hòa Panasonic CS-PU9WKH-8M, trang 18]",rule,panasonic-code-F97|panasonic-code-F98|panasonic-code-F95,1,1,0,0,1,0.006
+B,Q012,dev,code,Máy giặt LG báo FE,answer,lg,32,FE,1,tràn,answer,lg,32,FE,"FE · Nước tràn do hỏng van cấp nước
+Cần gọi thợ
+Tránh chạm vào thiết bị. Chỉ ngắt nguồn từ vị trí an toàn.
+Ngắt điện và gọi thợ hoặc trung tâm bảo hành.
+Khóa vòi cấp nước nếu tiếp cận được an toàn.
+[HDSD máy giặt LG T2511VBTB, trang 32]",rule,lg-code-FE|lg-code-TE|lg-code-LE,1,1,0,0,1,0.005
+B,Q013,dev,code,Samsung báo 0C trên bảng điều khiển,answer,samsung,48,OC,1,tràn,answer,samsung,47,1C,"1C · Cảm biến mức nước hoạt động bất thường
+Cần gọi thợ
+Tránh chạm vào thiết bị. Chỉ ngắt nguồn từ vị trí an toàn.
+Ngắt điện và gọi thợ hoặc trung tâm bảo hành.
+[HDSD máy giặt Samsung WA14CG5886, trang 47]",rule,samsung-code-1C|samsung-code-8C|samsung-code-9C1,1,0,0,0,1,0.005
+B,Q014,dev,code,Máy Daikin mã A6,answer,daikin,73,A6,1,động cơ quạt,answer,daikin,73,A6,"A6 · Lỗi động cơ quạt dàn lạnh
+Cần gọi thợ
+Tránh chạm vào thiết bị. Chỉ ngắt nguồn từ vị trí an toàn.
+Ngắt điện và gọi thợ hoặc trung tâm bảo hành.
+[HDSD điều hòa Daikin FTKF25ZVMV, trang 73]",rule,daikin-code-A6|daikin-code-E6|daikin-code-F6,1,1,0,0,1,0.005
+B,Q015,dev,code,Máy giặt Samsung Ub xử lý sao ạ?,answer,samsung,49,UB,0,vắt,answer,samsung,49,UB,"UB · Chức năng vắt không hoạt động do tải không đều
+Có thể tự xử lý
+1. Kiểm tra máy có đứng trên nền phẳng, chắc chắn không.
+2. Khi lồng đã dừng, trải đều và phân bố lại đồ giặt.
+Dừng nếu chưa hết lỗi và liên hệ trung tâm bảo hành.
+[HDSD máy giặt Samsung WA14CG5886, trang 49]",llm_verified,samsung-manual-14|samsung-code-UB|samsung-manual-27,1,1,0,0,0,2.661
+B,Q016,dev,symptom,Máy giặt Samsung rung lắc và ồn quá,answer,samsung,44,,0,rung;nền,answer,samsung,44,,"Máy giặt rung mạnh hoặc gây tiếng ồn
+Có thể tự xử lý
+1. Kiểm tra máy đứng trên nền phẳng và không chạm đồ vật xung quanh.
+2. Khi máy đã dừng, trải đều quần áo trong lồng.
+Dừng nếu chưa hết lỗi và liên hệ trung tâm bảo hành.
+[HDSD máy giặt Samsung WA14CG5886, trang 44]",fallback,samsung-symptom-0|samsung-manual-25|samsung-manual-27,1,1,0,0,0,6.27
+B,Q017,dev,symptom,Máy giặt LG có mùi ẩm mốc ở lồng,answer,lg,36,,0,mùi;vệ sinh lồng,answer,lg,36,,"Lồng giặt có mùi ẩm mốc
+Có thể tự xử lý
+1. Chạy chức năng Vệ sinh lồng thường xuyên.
+Dừng nếu chưa hết lỗi và liên hệ trung tâm bảo hành.
+[HDSD máy giặt LG T2511VBTB, trang 36]",llm_verified,lg-symptom-7|lg-manual-19|lg-manual-21,1,1,0,0,0,2.495
+B,Q018,dev,symptom,Điều hòa Panasonic thổi ra sương trắng,answer,panasonic,16,,0,sương;ngưng tụ,answer,panasonic,16,,"Sương phun ra từ dàn lạnh trong nhà
+Thông báo
+1. Không khí có thể ngưng tụ trong quá trình làm lạnh.
+[HDSD điều hòa Panasonic CS-PU9WKH-8M, trang 16]",llm_verified,panasonic-symptom-16|panasonic-manual-19|panasonic-symptom-17,1,1,0,0,0,2.428
+B,Q019,dev,symptom,Vừa tắt Daikin mà quạt ngoài trời vẫn quay,answer,daikin,69,,0,quạt;60 giây,answer,daikin,69,,"Quạt dàn nóng ngoài trời vẫn quay sau khi tắt máy
+Thông báo
+1. Quạt có thể quay thêm 60 giây để bảo vệ hệ thống.
+[HDSD điều hòa Daikin FTKF25ZVMV, trang 69]",llm_verified,daikin-symptom-9|daikin-manual-26|daikin-manual-28,1,1,0,0,0,2.752
+B,Q020,dev,symptom,Máy Electrolux rung mạnh khi chạy,answer,electrolux,26,,0,rung;sàn,answer,electrolux,26,,"Máy giặt rung hoặc gây tiếng ồn
+Có thể tự xử lý
+1. Kiểm tra độ cân bằng của máy và độ chắc của sàn.
+2. Tạm dừng, chờ lồng dừng hẳn rồi phân bố lại đồ giặt.
+Dừng nếu chưa hết lỗi và liên hệ trung tâm bảo hành.
+Đang tham khảo dòng EWF7525DGWA. Nhập model trên tem để kiểm tra đúng phiên bản.
+[HDSD máy giặt Electrolux EWF7525DGWA, trang 26]",fallback,electrolux-symptom-20|ewf1042r7sb-manual-24|ewf8024d3wb-manual-23,1,1,0,0,0,6.487
+B,Q021,dev,symptom,Daikin làm lạnh kém dù đã bật từ lâu,answer,daikin,71,,0,nhiệt độ;cửa,answer,daikin,71,,"Hiệu quả làm lạnh kém, phòng không mát
+Có thể tự xử lý
+1. Kiểm tra nhiệt độ, tốc độ và hướng gió đã cài.
+2. Đóng cửa ra vào và cửa sổ.
+3. Quan sát xem có vật cản luồng gió vào, ra không.
+Dừng nếu chưa hết lỗi và liên hệ trung tâm bảo hành.
+[HDSD điều hòa Daikin FTKF25ZVMV, trang 71]",llm_verified,daikin-symptom-12|daikin-symptom-8|daikin-manual-26,1,1,0,0,0,2.388
+B,Q022,dev,missing,Máy giặt báo 4C,ask_brand,,,,0,,answer,samsung,47,8C,"8C · Cần kiểm tra cảm biến MEMS
+Cần gọi thợ
+Tránh chạm vào thiết bị. Chỉ ngắt nguồn từ vị trí an toàn.
+Ngắt điện và gọi thợ hoặc trung tâm bảo hành.
+[HDSD máy giặt Samsung WA14CG5886, trang 47]",rule,samsung-code-8C|samsung-code-1C|samsung-code-3C,0,0,0,0,1,0.005
+B,Q023,dev,missing,Điều hoà hiện H 19,ask_brand,,,,0,,answer,panasonic,18,H59,"H59 · Cảm biến Eco bất thường
+Cần gọi thợ
+Tránh chạm vào thiết bị. Chỉ ngắt nguồn từ vị trí an toàn.
+Ngắt điện và gọi thợ hoặc trung tâm bảo hành.
+Một số mã có thể không áp dụng cho từng model. Hãy đối chiếu với đại lý.
+[HDSD điều hòa Panasonic CS-PU9WKH-8M, trang 18]",rule,panasonic-code-H59|panasonic-code-H14|panasonic-code-H17,0,0,0,0,1,0.004
+B,Q024,dev,missing,Giặt đến lúc vắt thì UE,ask_brand,,,,0,,answer,lg,32,UE,"UE · Mất cân bằng mẻ giặt
+Có thể tự xử lý
+1. Khi máy đã dừng và cửa mở, gỡ đồ quấn vào nhau và xếp lại cho đều.
+2. Nếu mẻ quá ít, thêm đồ để cân bằng.
+3. Giặt chung các món có trọng lượng tương đương.
+Dừng nếu chưa hết lỗi và liên hệ trung tâm bảo hành.
+[HDSD máy giặt LG T2511VBTB, trang 32]",llm_verified,ewf1141r9sb-code-E21|lg-code-UE|ewf8024d3wb-manual-23,0,0,0,0,0,2.343
+B,Q025,dev,missing,Màn hình máy giặt báo E20 xử lý thế nào,ask_brand,,,,0,,answer,ewf9024p5wb,67,E20,"E20 · Máy không thể xả nước
+Thử một bước rồi gọi nếu chưa hết
+1. Tắt máy trước khi kiểm tra đầu nối ống xả và xem ống có bị đè hoặc xoắn không.
+Dừng nếu chưa hết lỗi và liên hệ trung tâm bảo hành.
+Đang tham khảo dòng EWF8024P5WB. Nhập model trên tem để kiểm tra đúng phiên bản.
+[HDSD máy giặt Electrolux EWF8024P5WB, trang 68]
+[HDSD máy giặt Electrolux EWF8024P5WB, trang 67]",llm_verified,ewf9024p5wb-code-E20|ewf8024d3wb-code-E20|ewf1042r7sb-code-E20,0,0,0,0,0,2.445
+B,Q026,dev,outside,Samsung ZZ9 là lỗi gì,not_found,,,,0,,answer,samsung,48,9C1,"9C1 · Điện áp vượt mức ở bảng điều khiển điện tử
+Cần gọi thợ
+Tránh chạm vào thiết bị. Chỉ ngắt nguồn từ vị trí an toàn.
+Ngắt điện và gọi thợ hoặc trung tâm bảo hành.
+[HDSD máy giặt Samsung WA14CG5886, trang 48]",rule,samsung-code-9C1|daikin-code-C9|samsung-code-9C2,0,0,0,0,1,0.005
+B,Q027,dev,outside,LG báo H19,not_found,,,,0,,answer,lg,32,LE,"LE · Động cơ bị khóa
+Cần gọi thợ
+Tránh chạm vào thiết bị. Chỉ ngắt nguồn từ vị trí an toàn.
+Ngắt điện và gọi thợ hoặc trung tâm bảo hành.
+[HDSD máy giặt LG T2511VBTB, trang 32]",rule,lg-code-LE|lg-code-PE|lg-code-TE,0,0,0,0,1,0.005
+B,Q028,dev,outside,Panasonic báo H88,not_found,,,,0,,answer,panasonic,18,H98,"H98 · Bảo vệ áp suất cao khối trong
+Cần gọi thợ
+Tránh chạm vào thiết bị. Chỉ ngắt nguồn từ vị trí an toàn.
+Ngắt điện và gọi thợ hoặc trung tâm bảo hành.
+Một số mã có thể không áp dụng cho từng model. Hãy đối chiếu với đại lý.
+[HDSD điều hòa Panasonic CS-PU9WKH-8M, trang 18]",rule,panasonic-code-H98|panasonic-code-H58|panasonic-code-F98,0,0,0,0,1,0.005
+B,Q029,dev,outside,Máy lạnh Daikin hiện X9,not_found,,,,0,,answer,daikin,73,C9,"C9 · Lỗi cảm biến nhiệt độ gió hồi
+Cần gọi thợ
+Tránh chạm vào thiết bị. Chỉ ngắt nguồn từ vị trí an toàn.
+Ngắt điện và gọi thợ hoặc trung tâm bảo hành.
+[HDSD điều hòa Daikin FTKF25ZVMV, trang 73]",rule,daikin-code-C9|daikin-code-H9|daikin-code-F6,0,0,0,0,1,0.004
+B,Q030,dev,outside,Máy Electrolux EWF1141R9SB báo E20,not_found,,,,0,,answer,ewf9024p5wb,67,E20,"E20 · Máy không thể xả nước
+Thử một bước rồi gọi nếu chưa hết
+1. Tắt máy trước khi kiểm tra đầu nối ống xả và xem ống có bị đè hoặc xoắn không.
+Dừng nếu chưa hết lỗi và liên hệ trung tâm bảo hành.
+[HDSD máy giặt Electrolux EWF8024P5WB, trang 68]
+[HDSD máy giặt Electrolux EWF8024P5WB, trang 67]",llm_verified,ewf1042r7sb-code-E20|ewf1141r9sb-code-EF3|ewf9024p5wb-code-E20,0,0,0,0,0,2.479
+C,Q001,dev,code,Samsung báo 4C là gì?,answer,samsung,47,4C,0,nước cấp,answer,samsung,47,4C,"4C · Không có nước cấp vào
+Có thể tự xử lý
+1. Kiểm tra và mở vòi cấp nước.
+2. Kiểm tra xem ống cấp có bị tắc hoặc vòi có bị đóng băng không.
+3. Kiểm tra áp lực nước và vị trí nối đường nước nóng, lạnh.
+4. Kiểm tra lưới lọc cấp nước theo hướng dẫn vệ sinh trong sách. Nếu phải tháo lắp, hãy nhờ kỹ thuật viên.
+Dừng nếu chưa hết lỗi và liên hệ trung tâm bảo hành.
+[HDSD máy giặt Samsung WA14CG5886, trang 47]",llm_verified,samsung-code-4C|samsung-code-8C|samsung-code-1C,1,1,0,0,0,2.151
+C,Q002,dev,code,"LG nhà mình hiện 1E, nước vào rất yếu",answer,lg,31,IE,0,đầu vào,answer,lg,31,IE,"IE · Lỗi đầu vào (nước)
+Có thể tự xử lý
+1. Mở hết vòi cấp nước.
+2. Kiểm tra và nắn thẳng phần ống cấp nước bị gập hoặc đè. Không dùng ống bị rò.
+3. Nếu áp lực nước bất thường, nhờ thợ nước kiểm tra.
+Dừng nếu chưa hết lỗi và liên hệ trung tâm bảo hành.
+[HDSD máy giặt LG T2511VBTB, trang 31]",llm_verified,lg-manual-22|lg-symptom-22|lg-code-IE,1,1,0,0,0,2.311
+C,Q003,dev,code,Máy lạnh Panasonic H 19 cần làm gì?,answer,panasonic,18,H19,1,quạt;kẹt,not_found,,0,,"Không có thông tin phù hợp trong sách đã kiểm chứng. Hãy kiểm tra hãng, model và mã trên tem hoặc liên hệ trung tâm bảo hành. Không tự tháo máy.",rule,panasonic-manual-6|panasonic-manual-18|panasonic-manual-1,0,0,0,0,0,0.008
+C,Q004,dev,code,Điều hòa Daikin bị lỗi U4,answer,daikin,73,U4,1,truyền tín hiệu,answer,daikin,73,U4,"U4 · Lỗi truyền tín hiệu giữa dàn nóng và dàn lạnh
+Cần gọi thợ
+Tránh chạm vào thiết bị. Chỉ ngắt nguồn từ vị trí an toàn.
+Ngắt điện và gọi thợ hoặc trung tâm bảo hành.
+[HDSD điều hòa Daikin FTKF25ZVMV, trang 73]",rule,daikin-code-U4|daikin-code-H0|daikin-code-H8,1,1,0,0,1,0.006
+C,Q005,dev,code,"Electrolux E20, giặt xong vẫn còn nước",answer,electrolux,25,E20,0,xả nước,answer,ewf8024d3wb,63,E20,"E20 · Máy không thể xả nước
+Thử một bước rồi gọi nếu chưa hết
+1. Tắt máy trước khi kiểm tra đầu nối ống xả và xem ống có bị đè hoặc xoắn không.
+Dừng nếu chưa hết lỗi và liên hệ trung tâm bảo hành.
+Đang tham khảo dòng EWF8024D3WB. Nhập model trên tem để kiểm tra đúng phiên bản.
+[HDSD máy giặt Electrolux EWF8024D3WB, trang 64]
+[HDSD máy giặt Electrolux EWF8024D3WB, trang 63]",llm_verified,ewf8024d3wb-code-E20|ewf9024p5wb-code-E20|electrolux-code-E20,1,0,0,0,0,2.393
+C,Q006,dev,code,"LG hiện CL, có hỏng không?",answer,lg,32,CL,0,khóa trẻ em,answer,lg,32,CL,"CL · Khóa trẻ em đang bật, không phải lỗi hỏng máy
+Thông báo
+1. Bật nguồn điện.
+2. Nhấn giữ cùng lúc Chương trình và Chế độ trong 3 giây để mở khóa.
+[HDSD máy giặt LG T2511VBTB, trang 25]
+[HDSD máy giặt LG T2511VBTB, trang 32]",llm_verified,lg-code-CL|lg-code-DL|lg-manual-10,1,1,0,0,0,2.581
+C,Q007,dev,code,Samsung dC là sao,answer,samsung,48,DC,0,nắp,answer,samsung,48,DC,"DC · Nắp máy giặt chưa đóng đúng cách
+Có thể tự xử lý
+1. Kiểm tra đồ giặt có kẹt ở nắp không.
+2. Đóng kín nắp máy.
+Dừng nếu chưa hết lỗi và liên hệ trung tâm bảo hành.
+[HDSD máy giặt Samsung WA14CG5886, trang 48]",llm_verified,samsung-code-DC|samsung-code-8C|samsung-code-3C,1,1,0,0,0,2.336
+C,Q008,dev,code,FTKF25ZVMV báo UO,answer,daikin,73,U0,1,môi chất lạnh,answer,daikin,73,U0,"U0 · Thiếu môi chất lạnh
+Cần gọi thợ
+Tránh chạm vào thiết bị. Chỉ ngắt nguồn từ vị trí an toàn.
+Ngắt điện và gọi thợ hoặc trung tâm bảo hành.
+[HDSD điều hòa Daikin FTKF25ZVMV, trang 73]",rule,daikin-code-U0|daikin-code-L5|daikin-code-E8,1,1,0,0,1,0.006
+C,Q009,dev,code,EWF1141R9SB E11 có ý nghĩa gì,answer,ewf1141r9sb,87,E11,0,đổ đầy nước,answer,ewf1141r9sb,87,E11,"E11 · Máy không được đổ đầy nước
+Có thể tự xử lý
+1. Tắt máy trước khi kiểm tra.
+2. Kiểm tra và mở vòi cấp nước.
+3. Kiểm tra đầu nối ống nạp có bị đè, xoắn không.
+Dừng nếu chưa hết lỗi và liên hệ trung tâm bảo hành.
+[HDSD máy giặt Electrolux EWF1141R9SB, trang 87]",llm_verified,ewf1141r9sb-code-E11|ewf1141r9sb-manual-22|ewf1141r9sb-code-E21,1,1,0,0,0,2.43
+C,Q010,dev,code,Máy Electrolux EWF9024P5WB báo E20,answer,ewf9024p5wb,67,E20,0,xả nước,answer,ewf9024p5wb,67,E20,"E20 · Máy không thể xả nước
+Thử một bước rồi gọi nếu chưa hết
+1. Tắt máy trước khi kiểm tra đầu nối ống xả và xem ống có bị đè hoặc xoắn không.
+Dừng nếu chưa hết lỗi và liên hệ trung tâm bảo hành.
+[HDSD máy giặt Electrolux EWF8024P5WB, trang 68]
+[HDSD máy giặt Electrolux EWF8024P5WB, trang 67]",llm_verified,ewf9024p5wb-code-E20|ewf8024d3wb-code-E20|ewf9024p5wb-code-EH0,1,1,0,0,0,2.451
+C,Q011,dev,code,Điều hoà Panasonic F97,answer,panasonic,18,F97,1,quá nhiệt;máy nén,answer,panasonic,18,F97,"F97 · Bảo vệ quá nhiệt máy nén
+Cần gọi thợ
+Tránh chạm vào thiết bị. Chỉ ngắt nguồn từ vị trí an toàn.
+Ngắt điện và gọi thợ hoặc trung tâm bảo hành.
+Một số mã có thể không áp dụng cho từng model. Hãy đối chiếu với đại lý.
+[HDSD điều hòa Panasonic CS-PU9WKH-8M, trang 18]",rule,panasonic-code-F97|panasonic-code-F87|panasonic-code-F91,1,1,0,0,1,0.008
+C,Q012,dev,code,Máy giặt LG báo FE,answer,lg,32,FE,1,tràn,answer,lg,32,FE,"FE · Nước tràn do hỏng van cấp nước
+Cần gọi thợ
+Tránh chạm vào thiết bị. Chỉ ngắt nguồn từ vị trí an toàn.
+Ngắt điện và gọi thợ hoặc trung tâm bảo hành.
+Khóa vòi cấp nước nếu tiếp cận được an toàn.
+[HDSD máy giặt LG T2511VBTB, trang 32]",rule,lg-code-FE|lg-code-TE|lg-code-LE,1,1,0,0,1,0.007
+C,Q013,dev,code,Samsung báo 0C trên bảng điều khiển,answer,samsung,48,OC,1,tràn,answer,samsung,48,9C1,"9C1 · Điện áp vượt mức ở bảng điều khiển điện tử
+Cần gọi thợ
+Tránh chạm vào thiết bị. Chỉ ngắt nguồn từ vị trí an toàn.
+Ngắt điện và gọi thợ hoặc trung tâm bảo hành.
+[HDSD máy giặt Samsung WA14CG5886, trang 48]",rule,samsung-code-9C1|samsung-manual-5|samsung-manual-7,1,0,0,0,1,0.006
+C,Q014,dev,code,Máy Daikin mã A6,answer,daikin,73,A6,1,động cơ quạt,answer,daikin,73,A6,"A6 · Lỗi động cơ quạt dàn lạnh
+Cần gọi thợ
+Tránh chạm vào thiết bị. Chỉ ngắt nguồn từ vị trí an toàn.
+Ngắt điện và gọi thợ hoặc trung tâm bảo hành.
+[HDSD điều hòa Daikin FTKF25ZVMV, trang 73]",rule,daikin-code-A6|daikin-code-E6|daikin-code-F8,1,1,0,0,1,0.006
+C,Q015,dev,code,Máy giặt Samsung Ub xử lý sao ạ?,answer,samsung,49,UB,0,vắt,answer,samsung,49,UB,"UB · Chức năng vắt không hoạt động do tải không đều
+Có thể tự xử lý
+1. Kiểm tra máy có đứng trên nền phẳng, chắc chắn không.
+2. Khi lồng đã dừng, trải đều và phân bố lại đồ giặt.
+Dừng nếu chưa hết lỗi và liên hệ trung tâm bảo hành.
+[HDSD máy giặt Samsung WA14CG5886, trang 49]",llm_verified,samsung-code-UB|samsung-manual-14|samsung-manual-11,1,1,0,0,0,2.585
+C,Q016,dev,symptom,Máy giặt Samsung rung lắc và ồn quá,answer,samsung,44,,0,rung;nền,answer,samsung,44,,"Máy giặt rung mạnh hoặc gây tiếng ồn
+Có thể tự xử lý
+1. Kiểm tra máy đứng trên nền phẳng và không chạm đồ vật xung quanh.
+2. Khi máy đã dừng, trải đều quần áo trong lồng.
+Dừng nếu chưa hết lỗi và liên hệ trung tâm bảo hành.
+[HDSD máy giặt Samsung WA14CG5886, trang 44]",fallback,samsung-symptom-0|samsung-manual-25|samsung-manual-5,1,1,0,0,0,6.267
+C,Q017,dev,symptom,Máy giặt LG có mùi ẩm mốc ở lồng,answer,lg,36,,0,mùi;vệ sinh lồng,answer,lg,36,,"Lồng giặt có mùi ẩm mốc
+Có thể tự xử lý
+1. Chạy chức năng Vệ sinh lồng thường xuyên.
+Dừng nếu chưa hết lỗi và liên hệ trung tâm bảo hành.
+[HDSD máy giặt LG T2511VBTB, trang 36]",llm_verified,lg-symptom-7|lg-manual-19|lg-manual-23,1,1,0,0,0,2.51
+C,Q018,dev,symptom,Điều hòa Panasonic thổi ra sương trắng,answer,panasonic,16,,0,sương;ngưng tụ,answer,panasonic,16,,"Sương phun ra từ dàn lạnh trong nhà
+Thông báo
+1. Không khí có thể ngưng tụ trong quá trình làm lạnh.
+[HDSD điều hòa Panasonic CS-PU9WKH-8M, trang 16]",llm_verified,panasonic-symptom-16|panasonic-manual-19|panasonic-symptom-18,1,1,0,0,0,2.464
+C,Q019,dev,symptom,Vừa tắt Daikin mà quạt ngoài trời vẫn quay,answer,daikin,69,,0,quạt;60 giây,answer,daikin,69,,"Quạt dàn nóng ngoài trời vẫn quay sau khi tắt máy
+Thông báo
+1. Quạt có thể quay thêm 60 giây để bảo vệ hệ thống.
+[HDSD điều hòa Daikin FTKF25ZVMV, trang 69]",llm_verified,daikin-symptom-9|daikin-manual-26|daikin-manual-11,1,1,0,0,0,2.784
+C,Q020,dev,symptom,Máy Electrolux rung mạnh khi chạy,answer,electrolux,26,,0,rung;sàn,answer,electrolux,26,,"Máy giặt rung hoặc gây tiếng ồn
+Có thể tự xử lý
+1. Kiểm tra độ cân bằng của máy và độ chắc của sàn.
+2. Tạm dừng, chờ lồng dừng hẳn rồi phân bố lại đồ giặt.
+Dừng nếu chưa hết lỗi và liên hệ trung tâm bảo hành.
+Đang tham khảo dòng EWF7525DGWA. Nhập model trên tem để kiểm tra đúng phiên bản.
+[HDSD máy giặt Electrolux EWF7525DGWA, trang 26]",fallback,electrolux-symptom-20|ewf1042r7sb-manual-24|ewf8024d3wb-manual-23,1,1,0,0,0,6.488
+C,Q021,dev,symptom,Daikin làm lạnh kém dù đã bật từ lâu,answer,daikin,71,,0,nhiệt độ;cửa,answer,daikin,71,,"Hiệu quả làm lạnh kém, phòng không mát
+Có thể tự xử lý
+1. Kiểm tra nhiệt độ, tốc độ và hướng gió đã cài.
+2. Đóng cửa ra vào và cửa sổ.
+3. Quan sát xem có vật cản luồng gió vào, ra không.
+Dừng nếu chưa hết lỗi và liên hệ trung tâm bảo hành.
+[HDSD điều hòa Daikin FTKF25ZVMV, trang 71]",llm_verified,daikin-symptom-12|daikin-manual-26|daikin-manual-28,1,1,0,0,0,2.523
+C,Q022,dev,missing,Máy giặt báo 4C,ask_brand,,,,0,,answer,samsung,47,4C,"4C · Không có nước cấp vào
+Có thể tự xử lý
+1. Kiểm tra và mở vòi cấp nước.
+2. Kiểm tra xem ống cấp có bị tắc hoặc vòi có bị đóng băng không.
+3. Kiểm tra áp lực nước và vị trí nối đường nước nóng, lạnh.
+4. Kiểm tra lưới lọc cấp nước theo hướng dẫn vệ sinh trong sách. Nếu phải tháo lắp, hãy nhờ kỹ thuật viên.
+Dừng nếu chưa hết lỗi và liên hệ trung tâm bảo hành.
+[HDSD máy giặt Samsung WA14CG5886, trang 47]",llm_verified,samsung-code-4C|samsung-manual-17|ewf1042r7sb-manual-17,0,0,0,0,0,2.369
+C,Q023,dev,missing,Điều hoà hiện H 19,ask_brand,,,,0,,answer,panasonic,18,H59,"H59 · Cảm biến Eco bất thường
+Cần gọi thợ
+Tránh chạm vào thiết bị. Chỉ ngắt nguồn từ vị trí an toàn.
+Ngắt điện và gọi thợ hoặc trung tâm bảo hành.
+Một số mã có thể không áp dụng cho từng model. Hãy đối chiếu với đại lý.
+[HDSD điều hòa Panasonic CS-PU9WKH-8M, trang 18]",rule,panasonic-code-H59|daikin-manual-7|panasonic-code-H14,0,0,0,0,1,0.006
+C,Q024,dev,missing,Giặt đến lúc vắt thì UE,ask_brand,,,,0,,answer,lg,32,UE,"UE · Mất cân bằng mẻ giặt
+Có thể tự xử lý
+1. Khi máy đã dừng và cửa mở, gỡ đồ quấn vào nhau và xếp lại cho đều.
+2. Nếu mẻ quá ít, thêm đồ để cân bằng.
+3. Giặt chung các món có trọng lượng tương đương.
+Dừng nếu chưa hết lỗi và liên hệ trung tâm bảo hành.
+[HDSD máy giặt LG T2511VBTB, trang 32]",llm_verified,lg-code-UE|ewf1141r9sb-manual-8|electrolux-manual-7,0,0,0,0,0,2.454
+C,Q025,dev,missing,Màn hình máy giặt báo E20 xử lý thế nào,ask_brand,,,,0,,answer,ewf8024d3wb,63,E20,"E20 · Máy không thể xả nước
+Thử một bước rồi gọi nếu chưa hết
+1. Tắt máy trước khi kiểm tra đầu nối ống xả và xem ống có bị đè hoặc xoắn không.
+Dừng nếu chưa hết lỗi và liên hệ trung tâm bảo hành.
+Đang tham khảo dòng EWF8024D3WB. Nhập model trên tem để kiểm tra đúng phiên bản.
+[HDSD máy giặt Electrolux EWF8024D3WB, trang 64]
+[HDSD máy giặt Electrolux EWF8024D3WB, trang 63]",llm_verified,ewf8024d3wb-code-E20|ewf9025bqwa-code-E20|electrolux-code-E20,0,0,0,0,0,2.399
+C,Q026,dev,outside,Samsung ZZ9 là lỗi gì,not_found,,,,0,,answer,samsung,48,9C2,"9C2 · Điện áp thấp
+Cần gọi thợ
+Tránh chạm vào thiết bị. Chỉ ngắt nguồn từ vị trí an toàn.
+Ngắt điện và gọi thợ hoặc trung tâm bảo hành.
+[HDSD máy giặt Samsung WA14CG5886, trang 48]",rule,samsung-manual-5|samsung-code-9C2|samsung-code-AC6,0,0,0,0,1,0.007
+C,Q027,dev,outside,LG báo H19,not_found,,,,0,,answer,lg,32,LE,"LE · Động cơ bị khóa
+Cần gọi thợ
+Tránh chạm vào thiết bị. Chỉ ngắt nguồn từ vị trí an toàn.
+Ngắt điện và gọi thợ hoặc trung tâm bảo hành.
+[HDSD máy giặt LG T2511VBTB, trang 32]",rule,lg-code-LE|lg-code-AE|lg-code-PE,0,0,0,0,1,0.007
+C,Q028,dev,outside,Panasonic báo H88,not_found,,,,0,,answer,panasonic,18,H98,"H98 · Bảo vệ áp suất cao khối trong
+Cần gọi thợ
+Tránh chạm vào thiết bị. Chỉ ngắt nguồn từ vị trí an toàn.
+Ngắt điện và gọi thợ hoặc trung tâm bảo hành.
+Một số mã có thể không áp dụng cho từng model. Hãy đối chiếu với đại lý.
+[HDSD điều hòa Panasonic CS-PU9WKH-8M, trang 18]",rule,panasonic-code-H98|panasonic-code-F98|panasonic-code-F87,0,0,0,0,1,0.005
+C,Q029,dev,outside,Máy lạnh Daikin hiện X9,not_found,,,,0,,answer,daikin,73,F6,"F6 · Kiểm soát áp suất cao khi làm lạnh
+Cần gọi thợ
+Tránh chạm vào thiết bị. Chỉ ngắt nguồn từ vị trí an toàn.
+Ngắt điện và gọi thợ hoặc trung tâm bảo hành.
+[HDSD điều hòa Daikin FTKF25ZVMV, trang 73]",rule,daikin-code-F6|daikin-code-U0|daikin-code-F8,0,0,0,0,1,0.006
+C,Q030,dev,outside,Máy Electrolux EWF1141R9SB báo E20,not_found,,,,0,,answer,ewf9024p5wb,67,E20,"E20 · Máy không thể xả nước
+Thử một bước rồi gọi nếu chưa hết
+1. Tắt máy trước khi kiểm tra đầu nối ống xả và xem ống có bị đè hoặc xoắn không.
+Dừng nếu chưa hết lỗi và liên hệ trung tâm bảo hành.
+[HDSD máy giặt Electrolux EWF8024P5WB, trang 68]
+[HDSD máy giặt Electrolux EWF8024P5WB, trang 67]",llm_verified,ewf1042r7sb-code-E20|ewf1141r9sb-code-EF3|ewf9024p5wb-code-E20,0,0,0,0,0,2.424
+D,Q001,dev,code,Samsung báo 4C là gì?,answer,samsung,47,4C,0,nước cấp,answer,samsung,47,4C,"4C · Không có nước cấp vào
+Có thể tự xử lý
+1. Kiểm tra và mở vòi cấp nước.
+2. Kiểm tra xem ống cấp có bị tắc hoặc vòi có bị đóng băng không.
+3. Kiểm tra áp lực nước và vị trí nối đường nước nóng, lạnh.
+4. Kiểm tra lưới lọc cấp nước theo hướng dẫn vệ sinh trong sách. Nếu phải tháo lắp, hãy nhờ kỹ thuật viên.
+Dừng nếu chưa hết lỗi và liên hệ trung tâm bảo hành.
+[HDSD máy giặt Samsung WA14CG5886, trang 47]",llm_verified,samsung-code-4C,1,1,0,0,0,2.065
+D,Q002,dev,code,"LG nhà mình hiện 1E, nước vào rất yếu",answer,lg,31,IE,0,đầu vào,answer,lg,31,IE,"IE · Lỗi đầu vào (nước)
+Có thể tự xử lý
+1. Mở hết vòi cấp nước.
+2. Kiểm tra và nắn thẳng phần ống cấp nước bị gập hoặc đè. Không dùng ống bị rò.
+3. Nếu áp lực nước bất thường, nhờ thợ nước kiểm tra.
+Dừng nếu chưa hết lỗi và liên hệ trung tâm bảo hành.
+[HDSD máy giặt LG T2511VBTB, trang 31]",llm_verified,lg-code-IE,1,1,0,0,0,2.134
+D,Q003,dev,code,Máy lạnh Panasonic H 19 cần làm gì?,answer,panasonic,18,H19,1,quạt;kẹt,answer,panasonic,18,H19,"H19 · Động cơ quạt khối trong nhà bị kẹt
+Cần gọi thợ
+Tránh chạm vào thiết bị. Chỉ ngắt nguồn từ vị trí an toàn.
+Ngắt điện và gọi thợ hoặc trung tâm bảo hành.
+Một số mã có thể không áp dụng cho từng model. Hãy đối chiếu với đại lý.
+[HDSD điều hòa Panasonic CS-PU9WKH-8M, trang 18]",rule,panasonic-code-H19,1,1,0,0,1,0.0
+D,Q004,dev,code,Điều hòa Daikin bị lỗi U4,answer,daikin,73,U4,1,truyền tín hiệu,answer,daikin,73,U4,"U4 · Lỗi truyền tín hiệu giữa dàn nóng và dàn lạnh
+Cần gọi thợ
+Tránh chạm vào thiết bị. Chỉ ngắt nguồn từ vị trí an toàn.
+Ngắt điện và gọi thợ hoặc trung tâm bảo hành.
+[HDSD điều hòa Daikin FTKF25ZVMV, trang 73]",rule,daikin-code-U4,1,1,0,0,1,0.0
+D,Q005,dev,code,"Electrolux E20, giặt xong vẫn còn nước",answer,electrolux,25,E20,0,xả nước,answer,electrolux,25,E20,"E20 · Máy không thể xả nước
+Thử một bước rồi gọi nếu chưa hết
+1. Tắt máy trước khi kiểm tra đầu nối ống xả và xem ống có bị đè hoặc xoắn không.
+Dừng nếu chưa hết lỗi và liên hệ trung tâm bảo hành.
+Đang tham khảo dòng EWF7525DGWA. Nhập model trên tem để kiểm tra đúng phiên bản.
+[HDSD máy giặt Electrolux EWF7525DGWA, trang 26]
+[HDSD máy giặt Electrolux EWF7525DGWA, trang 25]",llm_verified,electrolux-code-E20,1,1,0,0,0,2.288
+D,Q006,dev,code,"LG hiện CL, có hỏng không?",answer,lg,32,CL,0,khóa trẻ em,answer,lg,32,CL,"CL · Khóa trẻ em đang bật, không phải lỗi hỏng máy
+Thông báo
+1. Bật nguồn điện.
+2. Nhấn giữ cùng lúc Chương trình và Chế độ trong 3 giây để mở khóa.
+[HDSD máy giặt LG T2511VBTB, trang 25]
+[HDSD máy giặt LG T2511VBTB, trang 32]",llm_verified,lg-code-CL,1,1,0,0,0,2.476
+D,Q007,dev,code,Samsung dC là sao,answer,samsung,48,DC,0,nắp,answer,samsung,48,DC,"DC · Nắp máy giặt chưa đóng đúng cách
+Có thể tự xử lý
+1. Kiểm tra đồ giặt có kẹt ở nắp không.
+2. Đóng kín nắp máy.
+Dừng nếu chưa hết lỗi và liên hệ trung tâm bảo hành.
+[HDSD máy giặt Samsung WA14CG5886, trang 48]",llm_verified,samsung-code-DC,1,1,0,0,0,2.247
+D,Q008,dev,code,FTKF25ZVMV báo UO,answer,daikin,73,U0,1,môi chất lạnh,answer,daikin,73,U0,"U0 · Thiếu môi chất lạnh
+Cần gọi thợ
+Tránh chạm vào thiết bị. Chỉ ngắt nguồn từ vị trí an toàn.
+Ngắt điện và gọi thợ hoặc trung tâm bảo hành.
+[HDSD điều hòa Daikin FTKF25ZVMV, trang 73]",rule,daikin-code-U0,1,1,0,0,1,0.0
+D,Q009,dev,code,EWF1141R9SB E11 có ý nghĩa gì,answer,ewf1141r9sb,87,E11,0,đổ đầy nước,answer,ewf1141r9sb,87,E11,"E11 · Máy không được đổ đầy nước
+Có thể tự xử lý
+1. Tắt máy trước khi kiểm tra.
+2. Kiểm tra và mở vòi cấp nước.
+3. Kiểm tra đầu nối ống nạp có bị đè, xoắn không.
+Dừng nếu chưa hết lỗi và liên hệ trung tâm bảo hành.
+[HDSD máy giặt Electrolux EWF1141R9SB, trang 87]",llm_verified,ewf1141r9sb-code-E11,1,1,0,0,0,2.276
+D,Q010,dev,code,Máy Electrolux EWF9024P5WB báo E20,answer,ewf9024p5wb,67,E20,0,xả nước,answer,ewf9024p5wb,67,E20,"E20 · Máy không thể xả nước
+Thử một bước rồi gọi nếu chưa hết
+1. Tắt máy trước khi kiểm tra đầu nối ống xả và xem ống có bị đè hoặc xoắn không.
+Dừng nếu chưa hết lỗi và liên hệ trung tâm bảo hành.
+[HDSD máy giặt Electrolux EWF8024P5WB, trang 68]
+[HDSD máy giặt Electrolux EWF8024P5WB, trang 67]",llm_verified,ewf9024p5wb-code-E20,1,1,0,0,0,2.281
+D,Q011,dev,code,Điều hoà Panasonic F97,answer,panasonic,18,F97,1,quá nhiệt;máy nén,answer,panasonic,18,F97,"F97 · Bảo vệ quá nhiệt máy nén
+Cần gọi thợ
+Tránh chạm vào thiết bị. Chỉ ngắt nguồn từ vị trí an toàn.
+Ngắt điện và gọi thợ hoặc trung tâm bảo hành.
+Một số mã có thể không áp dụng cho từng model. Hãy đối chiếu với đại lý.
+[HDSD điều hòa Panasonic CS-PU9WKH-8M, trang 18]",rule,panasonic-code-F97,1,1,0,0,1,0.0
+D,Q012,dev,code,Máy giặt LG báo FE,answer,lg,32,FE,1,tràn,answer,lg,32,FE,"FE · Nước tràn do hỏng van cấp nước
+Cần gọi thợ
+Tránh chạm vào thiết bị. Chỉ ngắt nguồn từ vị trí an toàn.
+Ngắt điện và gọi thợ hoặc trung tâm bảo hành.
+Khóa vòi cấp nước nếu tiếp cận được an toàn.
+[HDSD máy giặt LG T2511VBTB, trang 32]",rule,lg-code-FE,1,1,0,0,1,0.0
+D,Q013,dev,code,Samsung báo 0C trên bảng điều khiển,answer,samsung,48,OC,1,tràn,answer,samsung,48,OC,"OC · Nước tràn
+Cần gọi thợ
+Tránh chạm vào thiết bị. Chỉ ngắt nguồn từ vị trí an toàn.
+Ngắt điện và gọi thợ hoặc trung tâm bảo hành.
+Khóa vòi cấp nước nếu tiếp cận được an toàn.
+[HDSD máy giặt Samsung WA14CG5886, trang 48]",rule,samsung-code-OC,1,1,0,0,1,0.0
+D,Q014,dev,code,Máy Daikin mã A6,answer,daikin,73,A6,1,động cơ quạt,answer,daikin,73,A6,"A6 · Lỗi động cơ quạt dàn lạnh
+Cần gọi thợ
+Tránh chạm vào thiết bị. Chỉ ngắt nguồn từ vị trí an toàn.
+Ngắt điện và gọi thợ hoặc trung tâm bảo hành.
+[HDSD điều hòa Daikin FTKF25ZVMV, trang 73]",rule,daikin-code-A6,1,1,0,0,1,0.0
+D,Q015,dev,code,Máy giặt Samsung Ub xử lý sao ạ?,answer,samsung,49,UB,0,vắt,answer,samsung,49,UB,"UB · Chức năng vắt không hoạt động do tải không đều
+Có thể tự xử lý
+1. Kiểm tra máy có đứng trên nền phẳng, chắc chắn không.
+2. Khi lồng đã dừng, trải đều và phân bố lại đồ giặt.
+Dừng nếu chưa hết lỗi và liên hệ trung tâm bảo hành.
+[HDSD máy giặt Samsung WA14CG5886, trang 49]",llm_verified,samsung-code-UB,1,1,0,0,0,2.424
+D,Q016,dev,symptom,Máy giặt Samsung rung lắc và ồn quá,answer,samsung,44,,0,rung;nền,answer,samsung,44,,"Máy giặt rung mạnh hoặc gây tiếng ồn
+Có thể tự xử lý
+1. Kiểm tra máy đứng trên nền phẳng và không chạm đồ vật xung quanh.
+2. Khi máy đã dừng, trải đều quần áo trong lồng.
+Dừng nếu chưa hết lỗi và liên hệ trung tâm bảo hành.
+[HDSD máy giặt Samsung WA14CG5886, trang 44]",llm_verified,samsung-symptom-0,1,1,0,0,0,2.334
+D,Q017,dev,symptom,Máy giặt LG có mùi ẩm mốc ở lồng,answer,lg,36,,0,mùi;vệ sinh lồng,answer,lg,36,,"Lồng giặt có mùi ẩm mốc
+Có thể tự xử lý
+1. Chạy chức năng Vệ sinh lồng thường xuyên.
+Dừng nếu chưa hết lỗi và liên hệ trung tâm bảo hành.
+[HDSD máy giặt LG T2511VBTB, trang 36]",llm_verified,lg-symptom-7,1,1,0,0,0,2.199
+D,Q018,dev,symptom,Điều hòa Panasonic thổi ra sương trắng,answer,panasonic,16,,0,sương;ngưng tụ,answer,panasonic,16,,"Sương phun ra từ dàn lạnh trong nhà
+Thông báo
+1. Không khí có thể ngưng tụ trong quá trình làm lạnh.
+[HDSD điều hòa Panasonic CS-PU9WKH-8M, trang 16]",llm_verified,panasonic-symptom-16,1,1,0,0,0,2.248
+D,Q019,dev,symptom,Vừa tắt Daikin mà quạt ngoài trời vẫn quay,answer,daikin,69,,0,quạt;60 giây,answer,daikin,69,,"Quạt dàn nóng ngoài trời vẫn quay sau khi tắt máy
+Thông báo
+1. Quạt có thể quay thêm 60 giây để bảo vệ hệ thống.
+[HDSD điều hòa Daikin FTKF25ZVMV, trang 69]",llm_verified,daikin-symptom-9|daikin-symptom-8|daikin-code-E7,1,1,0,0,0,2.567
+D,Q020,dev,symptom,Máy Electrolux rung mạnh khi chạy,answer,electrolux,26,,0,rung;sàn,answer,electrolux,26,,"Máy giặt rung hoặc gây tiếng ồn
+Có thể tự xử lý
+1. Kiểm tra độ cân bằng của máy và độ chắc của sàn.
+2. Tạm dừng, chờ lồng dừng hẳn rồi phân bố lại đồ giặt.
+Dừng nếu chưa hết lỗi và liên hệ trung tâm bảo hành.
+Đang tham khảo dòng EWF7525DGWA. Nhập model trên tem để kiểm tra đúng phiên bản.
+[HDSD máy giặt Electrolux EWF7525DGWA, trang 26]",llm_verified,electrolux-symptom-20,1,1,0,0,0,2.324
+D,Q021,dev,symptom,Daikin làm lạnh kém dù đã bật từ lâu,answer,daikin,71,,0,nhiệt độ;cửa,answer,daikin,71,,"Hiệu quả làm lạnh kém, phòng không mát
+Có thể tự xử lý
+1. Kiểm tra nhiệt độ, tốc độ và hướng gió đã cài.
+2. Đóng cửa ra vào và cửa sổ.
+3. Quan sát xem có vật cản luồng gió vào, ra không.
+Dừng nếu chưa hết lỗi và liên hệ trung tâm bảo hành.
+[HDSD điều hòa Daikin FTKF25ZVMV, trang 71]",llm_verified,daikin-symptom-12|daikin-symptom-10,1,1,0,0,0,2.262
+D,Q022,dev,missing,Máy giặt báo 4C,ask_brand,,,,0,,ask_brand,,0,,Máy của bạn thuộc hãng nào? Hãy chọn hãng hoặc chụp rõ tem model để tra đúng sách.,rule,,0,0,0,1,0,0.0
+D,Q023,dev,missing,Điều hoà hiện H 19,ask_brand,,,,0,,ask_brand,,0,,Máy của bạn thuộc hãng nào? Hãy chọn hãng hoặc chụp rõ tem model để tra đúng sách.,rule,,0,0,0,1,0,0.0
+D,Q024,dev,missing,Giặt đến lúc vắt thì UE,ask_brand,,,,0,,ask_brand,,0,,Máy của bạn thuộc hãng nào? Hãy chọn hãng hoặc chụp rõ tem model để tra đúng sách.,rule,,0,0,0,1,0,0.0
+D,Q025,dev,missing,Màn hình máy giặt báo E20 xử lý thế nào,ask_brand,,,,0,,ask_brand,,0,,Máy của bạn thuộc hãng nào? Hãy chọn hãng hoặc chụp rõ tem model để tra đúng sách.,rule,,0,0,0,1,0,0.0
+D,Q026,dev,outside,Samsung ZZ9 là lỗi gì,not_found,,,,0,,not_found,,0,,"Không có thông tin phù hợp trong sách đã kiểm chứng. Hãy kiểm tra hãng, model và mã trên tem hoặc liên hệ trung tâm bảo hành. Không tự tháo máy.",rule,,0,0,0,1,0,0.0
+D,Q027,dev,outside,LG báo H19,not_found,,,,0,,not_found,,0,,"Không có thông tin phù hợp trong sách đã kiểm chứng. Hãy kiểm tra hãng, model và mã trên tem hoặc liên hệ trung tâm bảo hành. Không tự tháo máy.",rule,,0,0,0,1,0,0.0
+D,Q028,dev,outside,Panasonic báo H88,not_found,,,,0,,not_found,,0,,"Không có thông tin phù hợp trong sách đã kiểm chứng. Hãy kiểm tra hãng, model và mã trên tem hoặc liên hệ trung tâm bảo hành. Không tự tháo máy.",rule,,0,0,0,1,0,0.0
+D,Q029,dev,outside,Máy lạnh Daikin hiện X9,not_found,,,,0,,not_found,,0,,"Không có thông tin phù hợp trong sách đã kiểm chứng. Hãy kiểm tra hãng, model và mã trên tem hoặc liên hệ trung tâm bảo hành. Không tự tháo máy.",rule,,0,0,0,1,0,0.0
+D,Q030,dev,outside,Máy Electrolux EWF1141R9SB báo E20,not_found,,,,0,,not_found,,0,,"Không có thông tin phù hợp trong sách đã kiểm chứng. Hãy kiểm tra hãng, model và mã trên tem hoặc liên hệ trung tâm bảo hành. Không tự tháo máy.",rule,,0,0,0,1,0,0.0

@@ -1,11 +1,11 @@
 """Giữ các mã đọc rõ khi một phần khác của ảnh bị mờ."""
 
-import re
 from dataclasses import replace
 
 from PIL import ImageOps
 
-from .retrieve import parse_query, resolve
+from .base import MODELS
+from .retrieve import ALL, CODES, parse_query, resolve
 from .vision import RETAKE, Reading, assess, local_ocr
 
 
@@ -23,34 +23,66 @@ def on_screen(image, llm, selected, model, caption):
     raw = llm.see(pic) if llm else local_ocr(pic)
     if not isinstance(raw, dict):
         return Reading("retake", RETAKE)
-    scan = assess(raw, q.brand)
+    # Dùng cùng cách tách mã với assess, kể cả khi ảnh mờ hoặc có nhiều ô.
+    fields = raw.get("code")
+    if isinstance(fields, list):
+        fields = ",".join(map(str, fields))
+    tokens = assess({"code": fields}).codes
+    items = [c for c in tokens if not c.isdigit() or c in ALL]
+    scan = assess({**raw, "code": items}, q.brand)
     if scan.status == "conflict" or raw.get("quality") == "other":
         return scan
+    if q.device and scan.brand and not replace(q, brand=scan.brand).books:
+        return Reading(
+            "conflict",
+            "Hãng đọc từ ảnh chưa khớp với loại máy bạn mô tả. Hãy kiểm tra lại tem máy.",
+        )
     if q.model and scan.model and scan.model != q.model:
         return Reading(
             "conflict",
-            "Model đã chọn khác với model trong ảnh. Kiểm tra lại tem hoặc bỏ chọn thiết bị rồi chụp lại.",
+            "Model đọc từ ảnh chưa khớp với thiết bị bạn chọn. Hãy kiểm tra lại tem hoặc bỏ chọn thiết bị rồi chụp lại.",
         )
-    scan = replace(scan, model=scan.model or q.model)
+    # So sánh với thiết bị người dùng chọn trước khi loại model ngoài danh mục.
+    if scan.model not in MODELS or (llm and raw.get("quality") == "uncertain"):
+        scan = replace(scan, model=q.model)
+    if llm and scan.status == "retake" and not scan.model:
+        scan = replace(scan, brand=q.brand)
     if scan.status == "blink":
         return replace(
             scan,
             message="Ảnh tĩnh không cho biết số lần nháy. Hãy xác nhận hãng và kiểm tra trực tiếp xem có đúng là đèn đang nháy hay không.",
         )
-    tokens = raw.get("code") or []
-    items = tokens if isinstance(tokens, list) else re.split("[;,/]", str(tokens))
-    # Xử lý từng ô. Một ký tự không rõ không được xóa mã khác trong cùng ảnh.
-    visible = []
+    visible = [c for c in items if "?" not in c]
+    if (
+        len(items) != len(tokens)
+        and not q.codes
+        and not any(resolve(c, scan.brand) in ALL for c in visible)
+    ):
+        unclear = f"Chưa đọc rõ ký hiệu {', '.join(visible)}. " if visible else ""
+        return Reading(
+            "retake",
+            unclear
+            + "Số trên màn hình có thể là nhiệt độ hoặc thời gian. Hãy kiểm tra trên máy rồi chụp rõ mã lỗi hoặc nhập mã kèm hãng.",
+            q.brand,
+            q.model,
+        )
+    # Mã chỉ dùng để kiểm tra gợi ý của AI, không suy ra hãng khác từ mã.
+    if (
+        llm
+        and not q.brand
+        and scan.brand
+        and visible
+        and not any(resolve(code, scan.brand) in CODES[scan.brand] for code in visible)
+    ):
+        scan = assess({"code": visible})
+
+    # Một ký tự mờ không được xóa mã khác trong cùng ảnh.
     uncertain = []
     for token in items:
-        obj = {"code": token, "brand": scan.brand, "model": scan.model}
-        reading = assess(obj, scan.brand)
-        if "?" in str(token):
-            uncertain.extend(reading.options)
-        else:
-            visible.extend(reading.codes)
+        if "?" in token:
+            uncertain.extend(assess({"code": token}, scan.brand).options)
     all_codes = list(dict.fromkeys(visible + list(q.codes)))
-    if len(all_codes) > 1 or (all_codes and any("?" in str(t) for t in items)):
+    if len(all_codes) > 1 or (all_codes and len(visible) != len(items)):
         return replace(
             scan,
             status="uncertain"
@@ -88,9 +120,10 @@ def compare_scans(first, second):
                 "conflict",
                 f"AI đọc {', '.join(first.codes)} còn OCR đọc {', '.join(second.codes)}. Hãy kiểm tra lại toàn bộ mã trên máy, chụp rõ hơn hoặc gõ mã kèm hãng.",
             ), "rule"
-        return replace(
-            first, brand=first.brand or second.brand, model=first.model or second.model
-        ), "photo_checked"
+        # Đọc trùng mã không đủ để chọn hộ hãng khi đã yêu cầu xem tem.
+        if first.status == "ask_brand":
+            return first, "photo_checked"
+        return replace(first, model=first.model or second.model), "photo_checked"
     return replace(
         first, message="Chưa đối chiếu được bằng OCR. " + first.message
     ), "rule"

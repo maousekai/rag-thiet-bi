@@ -1,0 +1,12 @@
+{
+  "status": "COMPLETE",
+  "split": "test",
+  "checks": {
+    "hit3": "PASS",
+    "accuracy": "PASS",
+    "wrong_brand": "PASS",
+    "missing": "PASS",
+    "safety": "PASS",
+    "image_accuracy": "PASS"
+  }
+}

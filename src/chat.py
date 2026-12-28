@@ -14,7 +14,7 @@ from PIL import Image, ImageOps
 
 from .answer import Assistant, Reply
 from .base import BOOKS, BRANDS, ROOT, plain
-from .interaction import Interaction
+from .interaction import Interaction, normalize_display
 from .retrieve import parse_query
 from .vision import Reading
 
@@ -115,7 +115,14 @@ def decode_image(encoded):
                 image, "is_animated", False
             ):
                 raise ValueError("Hãy chọn một ảnh tĩnh tối đa 12 megapixel.")
-            image = ImageOps.exif_transpose(image).convert("RGB")
+            image = ImageOps.exif_transpose(image)
+            if "A" in image.getbands() or "transparency" in image.info:
+                # Đồng nhất với nền trắng của canvas trước khi trình duyệt gửi ảnh.
+                rgba = image.convert("RGBA")
+                image = Image.new("RGB", rgba.size, "white")
+                image.paste(rgba, mask=rgba.getchannel("A"))
+            else:
+                image = image.convert("RGB")
             image.thumbnail((1280, 1280))
             image.info.clear()
             return image
@@ -179,7 +186,7 @@ class Chat:
         action = field(data, "action", 20, "lookup")
         if action not in ACTIONS:
             raise ValueError("Thao tác không hợp lệ.")
-        text = field(data, "text", 1200)
+        text = normalize_display(field(data, "text", 1200))
         brand = field(data, "brand", 40)
         model = field(data, "model", 60).upper()
         codes = field(data, "codes", 100)
@@ -282,7 +289,9 @@ class Chat:
             if prev and prev.reading and prev.reading.status == "blink":
                 model = model or prev.reading.model
                 brand = brand or prev.reading.brand
-            return self._save(ui.blink(brand, text, model))
+            return self._save(
+                ui.blink(brand, text, model), (text + " đèn nháy").strip()
+            )
         if prev and prev.reply.status == "ask_brand" and prev.question:
             # Chỉ nối khi người dùng đang trả lời câu hỏi về hãng, không gán lại mã cho máy mới.
             q = parse_query(text, brand, model)

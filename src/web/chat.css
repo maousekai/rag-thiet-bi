@@ -132,6 +132,7 @@ gradio-app {
   scrollbar-width: thin;
 }
 #nha [hidden],
+#nha dialog:not([open]),
 #nha.start .feed,
 #nha:not(.start) .greeting,
 #nha:not(.start) .pills {
@@ -945,6 +946,8 @@ gradio-app {
   padding: 6px;
   min-width: 220px;
   max-width: calc(100% - 24px);
+  max-height: calc(var(--view-height, 100vh) - 20px);
+  overflow-y: auto;
   z-index: 10;
   animation: nha-in 0.13s ease;
 }
@@ -985,6 +988,26 @@ gradio-app {
   display: flex;
   flex-direction: column;
   animation: nha-in 0.2s ease-out;
+}
+#nha.dialog-open::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 11;
+  background: #10112b56;
+}
+#nha dialog.fallback[open] {
+  z-index: 12;
+  top: calc(var(--view-top, 0px) + var(--view-height, 100vh) / 2);
+  left: 50%;
+  right: auto;
+  bottom: auto;
+  margin: 0;
+  transform: translate(-50%, -50%);
+  animation: none;
 }
 #nha dialog::backdrop {
   background: #10112b56;
@@ -1603,34 +1626,39 @@ gradio-app {
     margin-top: 14px;
   }
 }
-@media (max-height: 535px) {
-  #nha .mascot,
-  #nha .pills,
-  #nha .footnote {
-    display: none;
-  }
-  #nha .greeting h1 {
-    font-size: 23px;
-  }
-  #nha .greeting {
-    margin-bottom: 15px;
-  }
+/* Bám vào phần còn thấy khi mở bàn phím, kể cả khi trình duyệt giữ nguyên 100vh. */
+#nha.compact.start .dock {
+  transform: none;
 }
-@media (max-height: 365px) {
-  #nha .greeting,
-  #nha .privacy {
-    display: none;
-  }
-  #nha .top {
-    height: 44px;
-  }
-  #nha .composer {
-    gap: 4px;
-    padding: 8px;
-  }
-  #nha .dock {
-    padding-bottom: 5px;
-  }
+#nha.compact .mascot,
+#nha.compact .pills,
+#nha.compact .footnote,
+#nha.tight .greeting,
+#nha.tight .privacy {
+  display: none;
+}
+#nha.compact .greeting h1 {
+  font-size: 23px;
+}
+#nha.compact .greeting {
+  margin-bottom: 15px;
+}
+#nha.compact .composer textarea {
+  max-height: min(110px, calc(var(--view-height, 100vh) * 0.22));
+}
+#nha.tight .top {
+  height: 44px;
+}
+#nha.tight .composer {
+  gap: 4px;
+  padding: 8px;
+}
+#nha.tight .dock {
+  padding-bottom: 5px;
+}
+#nha.tight .attachment img {
+  width: 36px;
+  height: 36px;
 }
 #nha .pills.draft {
   visibility: hidden;

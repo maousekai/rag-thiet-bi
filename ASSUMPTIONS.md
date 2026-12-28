@@ -14,6 +14,12 @@ Thư viện chỉ bao phủ máy giặt Samsung, LG, Electrolux và điều hòa
 - Không dùng ảnh để kết luận máy hỏng. Mọi mã từ ảnh phải qua xác nhận. Đèn nháy do người dùng mô tả. Không đếm nháy từ một ảnh tĩnh.
 - Khi chỉ biết hiện tượng, mã trả về là gợi ý cần đối chiếu. Nút tìm trang dẫn đến mục trong sách. Các đoạn tự do trong sách không được đưa thẳng vào quy trình sửa máy.
 
+## Truy cập từ điện thoại
+
+Chủ máy đã chọn cách chia sẻ tạm bằng link hoặc QR cho người không có tài khoản. Chế độ Link khách tạo đường dẫn tới giao diện giới hạn, dùng một mã mời riêng cho mỗi lần chia sẻ. Nếu đường Cloudflare chưa nối được, có thể dùng Microsoft Dev Tunnels đã đăng nhập trên máy chủ với đường khách mới. Microsoft có thể hiển thị nút Continue. Khi ngắt, mã mời và cookie không còn cho phép gửi tin. Trình duyệt có thể còn giữ tin cũ. Mất điện, máy ngủ hay nhà cung cấp gián đoạn có thể làm kết nối dừng sớm.
+
+Giữ chế độ Microsoft riêng tư cho nhu cầu vào bằng tài khoản. Máy mới mặc định chỉ chạy cục bộ, lần sau nhớ cách chia sẻ đã chọn. Xem [hướng dẫn](docs/online.md).
+
 ## An toàn
 
 Quy tắc nguy hiểm và kiểm thử chuẩn yêu cầu dừng với lỗi động cơ LG LE. Ví dụ thử lại sau 30 phút trong kế hoạch mâu thuẫn với quy tắc này. Ưu tiên dừng, không hướng dẫn chạy lại. Dùng LG DE để minh họa mức thử một bước. Xem [quyết định an toàn](docs/adr/0001-an-toan.md).

@@ -1,0 +1,8 @@
+{
+  "split": "test",
+  "mode": "bge",
+  "backend": "qwen",
+  "variants": "ABCD",
+  "sha256": "70ef6e7084830367d632d3892632b669ae6388db43652bfbd4281936cba96437",
+  "images": true
+}

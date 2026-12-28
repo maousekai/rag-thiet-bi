@@ -48,7 +48,7 @@ def start(backend, port, online=False, no_browser=False):
             and "RAG_INDEX" not in os.environ
         ):
             print(
-                "Lần đầu chạy BM25. Có thể tải thêm BGE-M3 bằng Cai_BGE.cmd.",
+                "Lần đầu chạy BM25. Có thể tải thêm BGE-M3 bằng tools/cli/Cai_BGE.cmd.",
                 flush=True,
             )
         print(

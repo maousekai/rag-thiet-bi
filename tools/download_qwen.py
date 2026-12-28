@@ -17,7 +17,7 @@ FILES = {
 }
 
 
-def fetch(url):
+def fetch(url, progress=None):
     path = FOLDER / url.split("/")[-1]
     if path.is_file():
         with path.open("rb") as f:
@@ -31,9 +31,16 @@ def fetch(url):
             if r.status_code != 200:
                 raise RuntimeError((path.name, r.status_code))
             with tmp.open("wb") as f:
+                last = 0
                 for block in r.iter_content(1024 * 1024):
                     sha.update(block)
                     f.write(block)
+                    if progress and f.tell() // (8 * 1024**2) > last:
+                        last = f.tell() // (8 * 1024**2)
+                        item = (
+                            "bộ chiếu ảnh" if "mmproj" in path.name else "Qwen3-VL-4B"
+                        )
+                        progress(f"Đang tải {item} · {f.tell() // 1000000} MB")
         if sha.hexdigest() != FILES[url]:
             raise ValueError(path.name)
         tmp.replace(path)

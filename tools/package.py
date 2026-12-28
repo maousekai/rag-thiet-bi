@@ -21,13 +21,24 @@ FIXED = [
     "GLOSSARY.md",
     "PROGRESS.md",
     "README.md",
-    "Cai_BGE.cmd",
-    "Dung_Online.cmd",
-    "Mo_LM_Studio.cmd",
-    "Mo_Ollama.cmd",
-    "Mo_Online.cmd",
-    "Mo_Qwen.cmd",
-    "Mo_So_Tay.cmd",
+    "pytest.ini",
+    "NhaMinh.exe",
+    "desktop/Window.xaml",
+    "desktop/Main.cs",
+    "desktop/Install.cs",
+    "desktop/app.manifest",
+    "desktop/checksums.json",
+    "desktop/requirements-win64.lock",
+    "desktop/requirements-gguf.lock",
+    ".scratch/phat-hanh/02-ung-dung-windows.md",
+    ".scratch/phat-hanh/03-quet-ma-dien-thoai.md",
+    "tools/cli/Cai_BGE.cmd",
+    "tools/cli/Dung_Online.cmd",
+    "tools/cli/Mo_LM_Studio.cmd",
+    "tools/cli/Mo_Ollama.cmd",
+    "tools/cli/Mo_Online.cmd",
+    "tools/cli/Mo_Qwen.cmd",
+    "tools/cli/Mo_So_Tay.cmd",
     "evaluation.lock",
     "requirements.txt",
     "requirements-app.txt",
@@ -47,6 +58,10 @@ FIXED = [
     "src/web/index.html",
     "src/web/chat.css",
     "src/web/chat.js",
+    "src/web/invite.html",
+    "src/web/invite.css",
+    "src/web/invite.js",
+    "src/web/guest.js",
     "examples/panel.png",
     "kaggle/data/dataset-metadata.json",
     "kaggle/kernel/kernel-metadata.json",
@@ -83,6 +98,7 @@ SENSITIVE = re.compile(
     r"hf_[A-Za-z0-9]{24,}|sk-[A-Za-z0-9_-]{28,}|KGAT_[a-zA-Z0-9_-]{22,}|"
     r"-----BEGIN (?:RSA |OPENSSH |EC )?PRIVATE KEY-----|"
     r"https?://[a-z0-9-]+-[0-9]+\.[a-z0-9]+\.devtunnels\.ms|"
+    r"https?://[a-z0-9-]+\.trycloudflare\.com(/#\S+)?|"
     r"https?://[^/\s:@]+:[^/\s@]+@|[a-z]:[\\/]Users[\\/][a-z0-9_.-]+[\\/])",
     flags=re.IGNORECASE,
 )
@@ -99,6 +115,11 @@ def allowed(name):
 def inspect_blob(name, content):
     if not allowed(name):
         raise ValueError(f"Ngoài danh mục phát hành tại {name}")
+    if name == "NhaMinh.exe":
+        from tools.build_windows import verify_app
+
+        verify_app(content)
+        return
     if name.endswith((".jpg", ".png")):
         if not content.startswith((b"\xff\xd8\xff", b"\x89PNG\r\n")):
             raise ValueError(f"Kiểm tra ảnh {name}")

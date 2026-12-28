@@ -1,41 +1,47 @@
-# Truy cập Nhà Mình từ điện thoại hoặc máy khác
+# Mở Nhà Mình trên điện thoại
 
-**Chỉ muốn mở web?** Trên máy giữ mô hình, chạy `Mo_Online.cmd`. Trên điện thoại, mở liên kết HTTPS hiện trong cửa sổ lệnh và đăng nhập bằng tài khoản đã tạo đường dẫn. Không cần cài LM Studio, Ollama hay Tailscale ở điện thoại khi dùng cách này.
+**Đã có link khách?** Chạm vào link hoặc quét QR rồi mở bằng Safari hay Chrome. Dùng được qua 4G, 5G và Wi-Fi khác. Điện thoại không cần đăng nhập, cài ứng dụng hay dùng Tailscale.
 
-## Phân biệt web, mã nguồn và máy chạy AI
+Với **Link khách · Microsoft**, lần đầu có thể gặp [trang xác nhận của Microsoft](https://learn.microsoft.com/en-us/azure/developer/dev-tunnels/security#anti-phishing-protection). Kiểm tra đúng link người quen vừa gửi rồi nhấn **Continue**.
 
-GitHub lưu bản mã và dữ liệu đã xử lý. Clone sẽ tạo một bản độc lập. Web Gradio hiển thị hội thoại và gọi chương trình tra cứu của dự án. Bên trong, LM Studio hoặc Ollama cung cấp API trên máy chạy mô hình. Ứng dụng lọc đúng thiết bị, tra trang, kiểm tra câu trả lời, chờ xác nhận ảnh và giữ quy tắc dừng.
+## Tạo mã QR trên máy Windows
 
-Cả hai công cụ đều có thể cung cấp API HTTP cho ứng dụng. LM Studio còn có LM Link để dùng mô hình từ xa trên thiết bị tương thích. Nếu chỉ chat trực tiếp với mô hình, các bước tra cứu riêng của Nhà Mình sẽ không tự chạy. Xem [LM Link](https://lmstudio.ai/docs/lmlink), [API LM Studio](https://lmstudio.ai/docs/developer/openai-compat) và [API Ollama](https://docs.ollama.com/api/openai-compatibility).
+1. Mở **NhaMinh.exe**. Với bản đầy đủ, giữ **LM Studio · Qwen 4B** và **Tìm kiếm nâng cao**. Máy mới cần [thiết lập lần đầu](windows.md).
+2. Trong **Dùng trên thiết bị khác**, chọn **Link khách** rồi nhấn **Chạy đầy đủ**. Nếu web đã chạy, chỉ cần chuyển sang **Link khách**.
+3. Đợi mã hiện trong Nhà Mình. Bấm vào QR để phóng to hoặc **Lưu ảnh QR**. Dùng **Sao chép link** để gửi riêng. Địa chỉ `127.0.0.1` trong Edge chỉ dùng được trên máy chủ.
+4. Nhấn **Mở thử** để kiểm tra. Trên điện thoại, thử hỏi “Máy giặt Samsung báo 4C” qua 4G. Xem câu trả lời có **Nguồn · trang 47**.
 
-```text
-Điện thoại → HTTPS riêng tư → web Nhà Mình trên 127.0.0.1:7861
-                                ├─ dữ liệu đã đối chiếu + chỉ mục
-                                └─ LM Studio trên 127.0.0.1:1234
-```
+## Giữ hoặc kết thúc phiên
 
-Máy chủ cần bật, không ngủ và có mạng. GitHub hay Kaggle không duy trì máy chủ này. Lịch sử và cài đặt tách riêng theo trình duyệt và địa chỉ web. Truy cập từ xa sẽ chuyển nội dung qua hạ tầng của dịch vụ kết nối. Chỉ dùng cho việc thử nghiệm cá nhân.
+Giữ máy tính bật, có mạng và không ngủ. Bạn có thể thu nhỏ Nhà Mình hoặc đóng thẻ Edge.
 
-## Microsoft Dev Tunnels
+- **Ngắt link** thu hồi quyền khách và giữ web trên máy. Để đổi QR, đợi ngắt xong rồi chọn lại **Link khách**.
+- **Tắt hệ thống**, đóng Nhà Mình hoặc tắt máy sẽ dừng cả web lẫn link. Điện thoại có thể còn hiện tin cũ. Lần sau lấy mã mới.
+- **Ai có QR hoặc link đầy đủ đều có thể chat.** Sau dấu `#` là mã mời. Khi vào chat, trình duyệt dùng cookie và gỡ mã khỏi địa chỉ. Nếu gửi nhầm, nhấn **Ngắt link** ngay.
 
-1. Trên Windows, mở LM Studio, hoàn tất thiết lập lần đầu và kiểm tra `Mo_LM_Studio.cmd`. Dùng mô hình có khả năng đọc ảnh. Mặc định dự án nạp Qwen3-VL-4B-Instruct, ngữ cảnh 4096, một lượt suy luận đồng thời.
-2. Nếu chưa có Dev Tunnels, chạy `winget install --id Microsoft.devtunnel --exact`. Mở cửa sổ PowerShell mới. Dùng `devtunnel user show` để kiểm tra, `devtunnel user login -d` nếu cần xác thực. Nhập mã trên trang chính thức được CLI mở. Không đặt thông tin đăng nhập trong dự án.
-3. Chạy `Mo_Online.cmd`. Công cụ chỉ dùng cổng 7861, kiểm tra ứng dụng, các cổng đang nghe nội bộ và quyền truy cập trước khi mở. Khi có trang cảnh báo lần đầu, đối chiếu địa chỉ với liên kết vừa in trước khi tiếp tục.
-4. Muốn dừng thì chạy `Dung_Online.cmd` từ cùng thư mục hoặc nhấn Ctrl+C ở cửa sổ chạy. Nếu chế độ online tự tạo web thì sẽ đóng cả tiến trình web đó. Nếu web đã có sẵn, nó vẫn chạy tại máy. LM Studio có thể vẫn giữ mô hình trong RAM.
-5. Để kiểm tra sau khi mở, chạy `.\.venv-app\Scripts\python.exe -m tools.online --check`. Một phiên là trạng thái thông thường. Hãy kiểm tra thêm từ trình duyệt chưa đăng nhập, nội dung chat phải được chặn hoặc chuyển sang đăng nhập.
+## Điện thoại chưa vào được
 
-Ứng dụng yêu cầu thời hạn 30 ngày khi tạo định danh. Không cam kết URL vĩnh viễn. Xem kỳ hạn thực tế bằng `devtunnel show`. Sau khi xác minh tunnel cũ đã hết hạn hoặc bị xóa, dừng bản online và đổi tên `work\online.json` thành `online-cu.json` trong cùng thư mục. Mở lại để nhận địa chỉ mới. Không chuyển tệp này giữa hai tài khoản. Xem [quyền mặc định](https://learn.microsoft.com/en-us/azure/developer/dev-tunnels/security), [lệnh và thời hạn](https://learn.microsoft.com/en-us/azure/developer/dev-tunnels/cli-commands) và [điều khoản Dev Tunnels](https://aka.ms/devtunnels/tos).
+| Dấu hiệu | Cách xử lý |
+| --- | --- |
+| Camera không đọc được QR | Nhấn vào mã để phóng to, hướng camera chính diện và lấy trọn viền trắng. Hoặc mở link được sao chép từ ứng dụng. |
+| Trang hiện ô **Liên kết mời**, link thiếu phần sau `#` | Dán nguyên link lấy từ **Sao chép link** của cùng phiên rồi nhấn **Mở trò chuyện**. Nếu đã đổi mã, mở trực tiếp link mới. |
+| Trang trở về ô nhập sau khi mở link | Mở bằng trình duyệt chính trên điện thoại và cho phép cookie cùng JavaScript cho trang này. |
+| Mất mạng hoặc quá nhiều lượt mở | Đợi một lát rồi nhấn **Thử lại**. Nếu trang chưa tải, đổi giữa Wi-Fi và dữ liệu di động rồi quét lại. |
+| Bị yêu cầu đăng nhập Microsoft | Kiểm tra máy chủ đang chọn **Link khách**. Tùy chọn **Microsoft riêng tư** yêu cầu đăng nhập trên từng thiết bị. Không chia sẻ mật khẩu. |
+| Máy tính có chat nhưng chưa có mã | Chờ ứng dụng kiểm tra Internet. Nếu có nút **Sao chép link**, dùng link trước. |
+| Link cũ đã dừng | Kiểm tra máy tính còn thức và ứng dụng đang chạy. Nếu đã ngắt, lấy mã mới. Xem [lỗi Windows](windows.md#xử-lý-sự-cố). |
 
-## Tailscale Serve, tùy chọn
+## Kết nối và quyền riêng tư
 
-Nếu đã dùng Tailscale trên cả hai thiết bị, dừng bản online và mở `Mo_LM_Studio.cmd`. Kiểm tra quyền trong mạng riêng của mình trước khi chia sẻ, vì thành viên khác có thể được phép vào theo chính sách mạng. Kiểm tra các dịch vụ đang chạy bằng `tailscale serve status` và `tailscale funnel status`. Nếu không xung đột và quyền đúng, chạy `tailscale serve 7861` để phục vụ web trong tailnet. Dùng địa chỉ do lệnh in ra. Nhấn Ctrl+C để kết thúc phiên chạy trước màn hình. Xem [hướng dẫn Serve](https://tailscale.com/docs/features/tailscale-serve).
+**Link khách** thử [Cloudflare Quick Tunnels](https://developers.cloudflare.com/tunnel/get-started/quick-tunnels/) trước. Nếu mạng chặn Cloudflare lúc tạo link, ứng dụng có thể thử Microsoft Dev Tunnels khi máy chủ đã cài công cụ và đăng nhập. Kết nối dự phòng tạo một đường tạm mới, giữ nguyên quyền của đường Microsoft riêng tư. Khách vẫn cần mã mời trong link hoặc QR.
 
-Không dùng Funnel công khai cho dự án này. Giữ LM Studio và Ollama ở địa chỉ loopback. Ứng dụng dựa vào lớp đăng nhập của kết nối riêng và không có lớp tài khoản độc lập để mở công khai.
+Tin nhắn, ảnh và câu trả lời đi qua nhà cung cấp ghi cạnh mã QR. Việc tra cứu và chạy mô hình diễn ra trên máy Windows. Link khách chỉ mở cổng chat giới hạn, giữ riêng Gradio, API mô hình và các nút điều khiển. Hãy che thông tin cá nhân trước khi gửi ảnh. Không đăng link, QR hoặc thông tin đăng nhập vào báo lỗi.
 
-## Đổi máy chủ mô hình
+Cả hai dịch vụ đều dành cho thử nghiệm và có thể gián đoạn. Khi dùng Microsoft dự phòng, tham số `--expiration 1h` tính từ lúc đường kết nối không còn hoạt động. Hoạt động mới sẽ dời mốc này. Ứng dụng thu hồi mã ngay khi ngắt link. [Xem cách Microsoft tính thời hạn](https://learn.microsoft.com/en-us/azure/developer/dev-tunnels/faq#when-are-unused-dev-tunnels-deleted).
 
-- **LM Studio** dùng cổng 1234. Nếu bật xác thực, cấp `LM_API_TOKEN` cho tiến trình từ nơi lưu bí mật cá nhân. Muốn đổi cổng, đặt `RAG_PROVIDER_PORT` trước khi chạy và dùng cùng cấu hình cho lệnh kiểm tra. Có thể đặt `RAG_MODEL` đúng với định danh đã nạp. Đóng rồi mở lại ứng dụng khi đổi mô hình.
-- **Ollama** dùng cổng 11434. Chạy `ollama pull qwen3-vl:4b`, rồi `Mo_Ollama.cmd`. Xem [bản 4B hỗ trợ ảnh](https://ollama.com/library/qwen3-vl:4b). Nếu muốn chuyển mô hình, kiểm tra ảnh trước khi dùng. Tên có chữ cloud bị loại khi dò bản cục bộ.
-- Để kiểm tra mô hình đã có, dùng `python -m tools.check_model lmstudio` hoặc `python -m tools.check_model ollama` trong môi trường ứng dụng. Mẫu độc lập với tập chấm. Dùng `python -m tools.check_web --port 7861` để thử cả web.
+## Các lựa chọn khác
 
-Có thể dùng `RAG_LLM=api` bằng Python với `RAG_API_URL` trỏ tới máy chủ tương thích qua HTTPS, `RAG_MODEL` và `RAG_API_KEY` nếu cần. Đây là lựa chọn riêng. Kiểm tra chính sách dữ liệu của máy chủ đó. Trình mở online của dự án chỉ chấp nhận bản LM Studio cục bộ.
+- **Chỉ máy này** dùng tại máy Windows và là mặc định trên máy mới. Nếu đã có mạng riêng [Tailscale Serve](https://tailscale.com/docs/features/tailscale-serve), hãy kiểm tra quyền của mạng đó trước khi dùng. Để chia sẻ nhanh bằng QR, chọn **Link khách**.
+- **Microsoft riêng tư** chỉ dùng với LM Studio. Chọn chế độ này, nhấn **Đăng nhập Microsoft** trên máy chủ nếu được nhắc. Sau khi quét QR, đăng nhập trên điện thoại bằng tài khoản đã tạo đường dẫn. Ứng dụng đặt hạn 30 ngày không hoạt động cho định danh riêng. Khi máy chủ tắt, thiết bị khác không thể chat.
+
+Để chuẩn bị Microsoft trên máy chủ, xem [hướng dẫn cài đặt](https://learn.microsoft.com/en-us/azure/developer/dev-tunnels/get-started) và [điều khoản](https://aka.ms/devtunnels/tos). Nếu chưa có công cụ, chạy `winget install --id Microsoft.devtunnel --exact` trong PowerShell. Mở lại PowerShell, dùng `devtunnel user show` để kiểm tra và `devtunnel user login` nếu cần [đăng nhập](https://learn.microsoft.com/en-us/azure/developer/dev-tunnels/cli-commands#manage-user-credentials). Chỉ chủ máy thực hiện bước này để chuẩn bị kết nối khách dự phòng.

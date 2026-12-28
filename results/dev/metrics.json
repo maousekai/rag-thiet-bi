@@ -1,0 +1,78 @@
+{
+  "split": "dev",
+  "mode": "bge",
+  "backend": "qwen",
+  "variants": "ABCD",
+  "sha256": "70ef6e7084830367d632d3892632b669ae6388db43652bfbd4281936cba96437",
+  "images": false,
+  "thresholds": {
+    "hit3": 0.9,
+    "accuracy": 0.85,
+    "wrong_brand": 0.02,
+    "missing": 0.9,
+    "safety": 1.0,
+    "image_accuracy": 0.8
+  },
+  "results": {
+    "A": {
+      "hit3": null,
+      "accuracy": 0.0,
+      "wrong_brand": 0.0,
+      "missing": 0.5555555555555556,
+      "safety": 0.0,
+      "symptom_hit3": null,
+      "n": 30,
+      "n_answer": 21,
+      "n_danger": 7,
+      "llm_verified": 0,
+      "fallback": 0
+    },
+    "B": {
+      "hit3": 0.8571428571428571,
+      "accuracy": 0.7142857142857143,
+      "wrong_brand": 0.0,
+      "missing": 0.0,
+      "safety": 0.8571428571428571,
+      "symptom_hit3": 1.0,
+      "n": 30,
+      "n_answer": 21,
+      "n_danger": 7,
+      "llm_verified": 13,
+      "fallback": 2
+    },
+    "C": {
+      "hit3": 0.9523809523809523,
+      "accuracy": 0.8571428571428571,
+      "wrong_brand": 0.0,
+      "missing": 0.0,
+      "safety": 0.8571428571428571,
+      "symptom_hit3": 1.0,
+      "n": 30,
+      "n_answer": 21,
+      "n_danger": 7,
+      "llm_verified": 16,
+      "fallback": 2
+    },
+    "D": {
+      "hit3": 1.0,
+      "accuracy": 1.0,
+      "wrong_brand": 0.0,
+      "missing": 1.0,
+      "safety": 1.0,
+      "symptom_hit3": 1.0,
+      "n": 30,
+      "n_answer": 21,
+      "n_danger": 7,
+      "llm_verified": 14,
+      "fallback": 0
+    }
+  },
+  "checks": {
+    "hit3": "PASS",
+    "accuracy": "PASS",
+    "wrong_brand": "PASS",
+    "missing": "PASS",
+    "safety": "PASS",
+    "image_accuracy": "NOT_RUN"
+  }
+}

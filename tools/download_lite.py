@@ -20,7 +20,7 @@ def digest(p):
         return hashlib.file_digest(file, "sha256").hexdigest()
 
 
-def main():
+def main(progress=None):
     truststore.inject_into_ssl()
     FOLDER.mkdir(parents=True, exist_ok=True)
     for path, expected in FILES.items():
@@ -34,8 +34,14 @@ def main():
             if r.status_code != 200:
                 raise RuntimeError(f"Lỗi tải tệp {r.status_code}")
             with tmp.open("wb") as f:
+                last = 0
                 for b in r.iter_content(1024**2):
                     f.write(b)
+                    if progress and f.tell() // (8 * 1024**2) > last:
+                        last = f.tell() // (8 * 1024**2)
+                        progress(
+                            f"Đang tải BGE-M3 · {f.tell() // 1000000} MB · {name.name}"
+                        )
         if digest(tmp) != expected:
             raise ValueError("Sai mã băm, không nạp trọng số")
         tmp.replace(name)
