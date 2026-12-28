@@ -1,7 +1,7 @@
 # Quét mã để mở chat trên điện thoại
 
 - Status · ready-for-agent
-- Kết quả · Đã kiểm chứng phần mềm, chưa đo bằng camera vật lý.
+- Kết quả · Đã qua kiểm tra phần mềm. Người dùng xác nhận vào và chat được trên điện thoại thật.
 - Owner · Codex, phối hợp với nhóm rà soát giao diện
 - Tệp phụ trách · desktop/, tools/desktop.py, tools/share.py, tools/guest.py, src/web/, tests/test_guest.py, tests/test_guest_ui.py, tests/test_phone_ui.py, docs/online.md.
 - Mục tiêu · Mở phiên khách từ điện thoại có Internet mà không cần cài đặt hay đăng nhập. Dừng chia sẻ ngay trong ứng dụng.

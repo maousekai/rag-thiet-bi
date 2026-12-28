@@ -18,6 +18,12 @@ Máy mới mặc định **Chỉ máy này**. Nhà Mình nhớ cách chia sẻ t
 - **Ngắt link** dừng chia sẻ và chuyển về **Chỉ máy này**. Để đổi QR, chờ ngắt xong rồi chọn lại **Link khách**.
 - **Tắt hệ thống** hoặc đóng cửa sổ Nhà Mình để dừng web và link. LM Studio, mô hình đang bận hoặc dịch vụ có sẵn trên máy có thể vẫn chạy.
 
+### Mở nhanh từ Desktop
+
+Nếu đã có biểu tượng **Nhà Mình** trên Desktop, nhấp đúp để chạy ngay với LM Studio, tìm kiếm nâng cao và lựa chọn chia sẻ đã lưu. Nếu Nhà Mình đang chạy, thao tác này chỉ đưa cửa sổ hiện có ra trước.
+
+Trên máy khác có thể tạo lối tắt tới `NhaMinh.exe` và thêm `--start` sau đường dẫn trong ô **Target**. Muốn chọn cấu hình trước khi chạy, mở trực tiếp tệp EXE. Nếu phiên trước đã bấm **Ngắt link**, hãy chọn lại **Link khách** khi muốn cấp QR mới.
+
 ## Kiểm tra SHA-256
 
 Mở PowerShell tại thư mục chứa EXE và chạy lệnh sau.
