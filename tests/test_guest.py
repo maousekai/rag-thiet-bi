@@ -288,7 +288,10 @@ def test_duong_microsoft_tam_chi_dung_dung_cong_khach():
             code_image(url)
 
 
-def test_chuyen_duong_khi_mang_chan_nhung_khong_doi_link_da_cap(monkeypatch):
+@pytest.mark.parametrize("fault", ["exit", "http", "checksum"])
+def test_chuyen_duong_khi_mang_chan_nhung_khong_doi_link_da_cap(
+    monkeypatch, tmp_path, fault
+):
     import io
     import threading
 
@@ -299,7 +302,22 @@ def test_chuyen_duong_khi_mang_chan_nhung_khong_doi_link_da_cap(monkeypatch):
         markup="Chat", settings={"external": False, "engine": "LM Studio"}
     )
     monkeypatch.setattr(share, "LocalWeb", lambda port: dummy)
-    monkeypatch.setattr(share, "binary", lambda *args: "cloudflared")
+    failed = ["cloudflared"] if fault == "exit" else []
+    if fault == "exit":
+        monkeypatch.setattr(share, "binary", lambda *args: "cloudflared")
+    else:
+        cli = tmp_path / "cloudflared.exe"
+        monkeypatch.setattr(share, "HOME", tmp_path)
+        monkeypatch.setattr(share, "CLI", cli)
+        monkeypatch.setattr(
+            share.requests,
+            "get",
+            lambda *args, **kw: contextlib.nullcontext(
+                SimpleNamespace(status_code=503)
+            ),
+        )
+        if fault == "checksum":
+            cli.write_bytes(b"khong dung ban")
     monkeypatch.setattr(share.online, "binary", lambda: "devtunnel")
     monkeypatch.setattr(share.truststore, "inject_into_ssl", lambda: None)
     stop = threading.Event()
@@ -328,19 +346,24 @@ def test_chuyen_duong_khi_mang_chan_nhung_khong_doi_link_da_cap(monkeypatch):
             closed.append(self.app)
 
     def show(url):
-        assert closed == ["cloudflared"]
+        assert closed == failed
         notices.append(url)
         stop.set()
 
     monkeypatch.setattr(share, "OwnedProcess", Command)
     monkeypatch.setattr(share, "verify", lambda g: bool(g.origin))
+    if fault == "checksum":
+        with pytest.raises(RuntimeError, match="xác thực"):
+            share.host(7861, "LM Studio", stop, show, lambda s: None)
+        assert not cmds and not notices
+        return
     share.host(7861, "LM Studio", stop, show, lambda s: None)
-    assert closed == ["cloudflared", "devtunnel"]
+    assert closed == [*failed, "devtunnel"]
     assert len(notices) == 1
     origin, key = notices[0].split("/#")
     match = MICROSOFT.fullmatch(origin)
     assert match and len(key) == 32
-    command = cmds[1]
+    command = cmds[-1]
     assert command[1:2] == ["host"] and command[2].startswith("-")
     assert command.count("--port-number") == 1
     assert command[command.index("--port-number") + 1] == match["port"]

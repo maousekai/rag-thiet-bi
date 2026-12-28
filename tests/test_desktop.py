@@ -370,3 +370,32 @@ def test_khoi_dong_lai_khong_nap_them_ban_qwen_4b_dang_co(monkeypatch):
         assert os.environ["RAG_MODEL"] == "nha-minh-3333333333"
     finally:
         d.cleanup()
+
+
+def test_chi_co_thinking_thi_chuan_bi_instruct(monkeypatch):
+    from tools import lmstudio
+
+    keys = ["qwen3-vl-4b-thinking"]
+    loads = []
+    target = "qwen3-vl-4b-instruct"
+
+    def fake(*cmd, **opts):
+        if cmd == ("server", "status"):
+            return {"running": True, "port": 1234}
+        if cmd == ("ps",):
+            return []
+        if cmd == ("ls",):
+            return [{"vision": True, "modelKey": key} for key in keys]
+        if cmd[0] == "load":
+            loads.append(cmd[1])
+            return
+        pytest.fail("Không cần gọi thêm dịch vụ")
+
+    monkeypatch.setattr(lmstudio, "cli", fake)
+    monkeypatch.setattr(
+        lmstudio, "import_verified", lambda progress: keys.append(target)
+    )
+    monkeypatch.setenv("RAG_MODEL", "")
+    assert lmstudio.ensure(install=True) == target
+    assert loads == [target]
+    assert keys == ["qwen3-vl-4b-thinking", target]

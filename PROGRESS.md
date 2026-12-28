@@ -11,7 +11,7 @@ Mở [NhaMinh.exe](NhaMinh.exe), chọn **Link khách** rồi **Chạy đầy đ
 
 ## Kiểm chứng
 
-- Bộ chuẩn đạt 10/10. Bộ tự động trên Windows đạt 354/354, gồm kiểm tra cửa sổ WPF bằng QR giả, kiểm tra trình duyệt điện thoại mô phỏng và các trường hợp cảnh báo, xác nhận, mức tự xử lý.
+- Bộ chuẩn đạt 10/10. Bộ tự động trên Windows đạt 357/357, gồm kiểm tra cửa sổ WPF bằng QR giả, kiểm tra trình duyệt điện thoại mô phỏng và các trường hợp cảnh báo, xác nhận, mức tự xử lý.
 - Bản độc lập ở thư mục riêng đã khởi động và dừng máy chủ OCR ở cổng 7860. Cổng 7861 chạy LM Studio. Samsung 4C trả trang 47, ảnh mẫu LG DE cần xác nhận rồi trả trang 31. Kiểm thử web có chuyển bước, báo khẩn và tách hai phiên.
 - [Link khách](.scratch/phat-hanh/03-quet-ma-dien-thoai.md) đã kiểm tra bằng cách đọc địa chỉ từ ảnh QR, gửi câu hỏi và ảnh qua Internet với hai kiểu nhận dạng trình duyệt iPhone và Android. Trên Edge ở 375 px, qua **Continue** của Microsoft rồi nhận đúng trang 47 mà không cần đăng nhập. Đã kiểm tra bố cục 360 × 432 khi diện tích nhập liệu bị thu hẹp. Đây là thử trên máy tính. Chưa có phép đo camera và mạng di động vật lý trong bộ kiểm thử.
 - [Ảnh Internet](docs/anh-thuc-te.md) có 22 mẫu, mỗi lần chạy 66 lượt. Sau sửa, Cân bằng đúng 11/18 mã, yêu cầu chụp lại 4/4 ảnh không mã. Riêng nhóm bảng điều khiển đúng 6/12. Giữ bước xác nhận của người dùng.

@@ -11,4 +11,4 @@
 
 Đã tái hiện trang trống khi đường dẫn có thêm tham số, mô phỏng ảnh QR bị mờ và kiểm tra khả năng gửi tin trên trình duyệt nhúng. Khi Cloudflare trả 530, ứng dụng thử đường khách tạm qua Microsoft. Đã kiểm tra chuyển tiếp trong Edge 375 px và bố cục 360 × 432. Nhấn Continue, không đăng nhập, gửi Samsung 4C được nguồn trang 47. Hai phiên HTTP có chuỗi nhận dạng iPhone và Android đều gửi được tin và ảnh LG DE rồi xác nhận ở trang 31.
 
-Đã thêm phép thử tích hợp `--verify --layout` ngoại tuyến với QR giả. Đọc lại từ ảnh WPF ở lần đầu hiển thị và kích thước nhỏ, xác minh mã biến mất khi ngắt. Bản cũ trượt ngay khung đầu, bản mới qua đủ ba khung. Cơ chế cấp link, xác nhận, thời gian lưu ngữ cảnh và giới hạn được mô tả trong [hướng dẫn](../../docs/online.md).
+Đã thêm phép thử tích hợp `--verify --layout` ngoại tuyến với QR giả. Đọc lại từ ảnh WPF ở lần đầu hiển thị và kích thước nhỏ, xác minh mã biến mất khi ngắt. Bản cũ trượt ngay khung đầu, bản mới qua đủ ba khung. Xem [hướng dẫn truy cập](../../docs/online.md) và [thời gian lưu ngữ cảnh](../../README.md#lịch-sử-và-dữ-liệu).

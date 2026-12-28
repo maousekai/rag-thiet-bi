@@ -9,7 +9,7 @@ import subprocess
 import time
 from pathlib import Path
 
-from src.providers import choose_model
+from src.providers import choose_model, compatible_qwen
 from tools.process import QUIET
 
 REPO = "Qwen/Qwen3-VL-4B-Instruct-GGUF"
@@ -163,14 +163,7 @@ def ensure(install=False, *, identifier="", notify=None, progress=None):
         name = choose_model("lmstudio", loaded, requested)
     except RuntimeError:
         choices = available()
-        if (
-            not requested
-            and install
-            and not any(
-                "qwen3" in m.lower() and "vl" in m.lower() and "4b" in m.lower()
-                for m in choices
-            )
-        ):
+        if not requested and install and not any(map(compatible_qwen, choices)):
             import_verified(progress)
             choices = available()
         name = choose_model("lmstudio", choices, requested)

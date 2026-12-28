@@ -25,6 +25,10 @@ CLI = HOME / f"cloudflared-{VERSION}.exe"
 MISSING = "Chưa mở được link khách. Kiểm tra Internet rồi thử bật lại. Chat trên máy vẫn dùng được."
 
 
+class Unavailable(RuntimeError):
+    """Chưa cấp link. Có thể thử bộ kết nối khác."""
+
+
 def checked(file):
     with file.open("rb") as src:
         return hashlib.file_digest(src, "sha256").hexdigest() == EXPECTED
@@ -42,9 +46,7 @@ def binary(stop, progress):
     temp = CLI.with_suffix(".part")
     with requests.get(URL, stream=True, timeout=(10, 45)) as result:
         if result.status_code != 200:
-            raise RuntimeError(
-                "Chưa tải được bộ kết nối link khách. Hãy kiểm tra mạng."
-            )
+            raise Unavailable("Chưa tải được bộ kết nối link khách. Hãy kiểm tra mạng.")
         with temp.open("wb") as dest:
             for chunk in result.iter_content(1024**2):
                 if stop.is_set():
@@ -128,10 +130,6 @@ def microsoft_command(exe, port):
         "--expiration",
         "1h",
     ]
-
-
-class Unavailable(RuntimeError):
-    """Chưa cấp link. Có thể thử bộ kết nối khác."""
 
 
 def publish(gate, cli, stop, notice, progress, *, microsoft=False, fallback=False):

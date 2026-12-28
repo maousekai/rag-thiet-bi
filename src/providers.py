@@ -21,6 +21,13 @@ LOCAL = {"lmstudio": ("LM Studio", 1234), "ollama": ("Ollama", 11434)}
 MODEL_ID = "so-tay-qwen3-vl-4b"
 
 
+def compatible_qwen(name):
+    name = name.lower()
+    return "qwen3vl4b" in re.sub(r"[^a-z0-9]", "", name) and all(
+        part not in name for part in ("thinking", "mmproj", "cloud")
+    )
+
+
 def choose_model(provider, models, requested):
     models = [
         m for m in models if isinstance(m, str) and m and "cloud" not in m.lower()
@@ -35,13 +42,7 @@ def choose_model(provider, models, requested):
         raise RuntimeError("Chưa thấy mô hình. Hãy chạy ollama pull qwen3-vl:4b.")
     if MODEL_ID in models:
         return MODEL_ID
-    possible = [
-        m
-        for m in models
-        if "qwen3vl4b" in re.sub(r"[^a-z0-9]", "", m.lower())
-        and "thinking" not in m.lower()
-        and "mmproj" not in m.lower()
-    ]
+    possible = [m for m in models if compatible_qwen(m)]
     if len(possible) == 1:
         return possible[0]
     raise RuntimeError(

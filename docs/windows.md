@@ -99,10 +99,16 @@ Set-Location -LiteralPath .\rag-thiet-bi
 
 ### Dựng lại EXE
 
-Từ thư mục gốc của dự án, dùng Python 3.12 x64 và trình biên dịch `csc.exe` của .NET Framework 64 bit. Bỏ qua dòng đầu nếu đã có môi trường `.venv-app`.
+Từ thư mục gốc của dự án, dùng Python 3.12 x64 và trình biên dịch `csc.exe` của .NET Framework 64 bit. Nếu đã có `.venv-app`, bỏ qua bước tạo môi trường. Trên máy không có lệnh `py`, có thể gọi trực tiếp Python 3.12 ở vị trí cài đặt.
 
 ```powershell
-py -3.12 -m venv .venv-app
+if (!(Test-Path -LiteralPath ".\.venv-app\Scripts\python.exe")) {
+    if (Get-Command py -ErrorAction SilentlyContinue) {
+        py -3.12 -m venv .venv-app
+    } else {
+        & "$env:LOCALAPPDATA\Programs\Python\Python312\python.exe" -m venv .venv-app
+    }
+}
 $python = ".\.venv-app\Scripts\python.exe"
 & $python -m pip install -r requirements-app.txt "resvg-py==0.6.0"
 & $python -m tools.build_windows --out .\work\NhaMinh-local.exe
@@ -116,6 +122,8 @@ Bản thử nằm trong `work`. [Công cụ dựng](../tools/build_windows.py) k
 ```
 
 ### Kiểm thử
+
+Để chạy đủ bộ, dùng Windows x64, Python 3.12 và [Node.js](https://nodejs.org/) trên PATH. Thiếu Node.js, pytest bỏ qua 13 ca giao diện và thời gian. Mở EXE để dùng hằng ngày không yêu cầu Node.js. Bài thử dựng cửa sổ với QR giả ở chế độ `--verify --layout` hoàn toàn ngoại tuyến.
 
 ```powershell
 $python = ".\.venv-app\Scripts\python.exe"
