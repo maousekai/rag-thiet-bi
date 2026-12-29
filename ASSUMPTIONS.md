@@ -1,8 +1,16 @@
 # Quyết định triển khai
 
-## Phạm vi
+## Ứng dụng v2
 
-Bản tóm tắt đặt mục tiêu 3 hãng, 10–15 tài liệu, khoảng 50–60 câu và 30 ảnh, giao diện Streamlit. PLAN.md nêu rõ 5 hãng, 100 câu, 40 ảnh và Gradio. Tôi chọn Gradio, 5 hãng và cỡ tập lớn hơn. Kho có 10 PDF khác nhau theo SHA-256, gồm 5 nguồn ban đầu và 5 sách Electrolux bổ sung. Việc có nhiều sách của một hãng giúp thử lọc đúng đời máy nhưng làm phân bố hãng không đều.
+Bản Windows và web chat dùng thêm [19 sách tiếng Việt](docs/tai-lieu-mo-rong.md). Tổng cộng 29 sách của 5 hãng, 93 model. Phạm vi thay đổi theo từng mục, không giả định mọi máy của cùng hãng dùng chung mã. Bộ 10 sách, cấu hình chấm và điểm Kaggle được giữ nguyên.
+
+[Ảnh toàn cảnh](docs/anh-v2.md) cung cấp gợi ý về loại thiết bị, không xác minh nhà sản xuất, model, trạng thái lỗi hay độ an toàn. Hai mô hình huấn luyện thêm phục vụ nhận loại máy và ký tự. Khi không đủ căn cứ, yêu cầu ảnh rõ hơn hoặc nhập tay. Mọi kết quả từ ảnh đều phải qua xác nhận.
+
+GitHub công khai mã nguồn, dữ liệu tra cứu đã xử lý và EXE. Trọng số của bộ nhận ảnh chỉ kèm tệp trên Releases. Tệp cài không mang theo liên kết máy chủ hay tài khoản người phát hành. Gói nộp và Git không chứa PDF, ảnh chụp hay trọng số. Dữ liệu đã xử lý vẫn có trích đoạn tài liệu. Không giả định việc công khai kho cấp quyền tái phân phối tài liệu của hãng.
+
+## Phạm vi bộ đánh giá gốc
+
+Bản tóm tắt đặt mục tiêu 3 hãng, 10–15 tài liệu, khoảng 50–60 câu và 30 ảnh, giao diện Streamlit. PLAN.md nêu rõ 5 hãng, 100 câu, 40 ảnh và Gradio. Tôi chọn Gradio, 5 hãng và cỡ tập lớn hơn. Bộ gốc lấy dữ liệu từ 10 PDF khác nhau theo SHA-256, gồm 5 nguồn ban đầu và 5 sách Electrolux bổ sung. Việc có nhiều sách của một hãng giúp thử lọc đúng đời máy nhưng làm phân bố hãng không đều.
 
 Thư viện chỉ bao phủ máy giặt Samsung, LG, Electrolux và điều hòa Panasonic, Daikin trong [danh mục](data/manifest.csv). Số trang tính từ bìa tệp PDF, kể cả khi số in trên giấy khác hoặc sách có hai ngôn ngữ. Tên sách hiển thị lấy model đại diện của ấn bản. Các model được liệt kê trong danh mục dữ liệu và mục Chọn thiết bị. Giao diện chat chỉ hiện tài liệu khi người dùng mở phần Nguồn.
 

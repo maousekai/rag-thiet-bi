@@ -1,0 +1,4 @@
+# Chỉ cho môi trường huấn luyện ảnh, không cài khi chạy ứng dụng.
+-r requirements-app.txt
+torch==2.9.1
+onnx==1.17.0

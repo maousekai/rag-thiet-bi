@@ -1,4 +1,6 @@
-# Đọc mã trên ảnh công khai
+# Đọc mã trên ảnh công khai · bản trước
+
+Xem [kết quả v2 trên ảnh để riêng](anh-v2.md). Bộ 22 ảnh dưới đây được dùng để phát triển v2.
 
 **Sau khi sửa, Cân bằng đọc đúng 11/18 ảnh có mã, Soát kỹ đúng 8/18 và Nhanh đúng 4/18.** Trên riêng 12 ảnh bảng điều khiển từ bài viết, kết quả vẫn là 6/12, 4/12 và 2/12 theo cùng thứ tự. Các mã đọc đúng thêm đều nằm ở hình minh họa hoặc ảnh ghép.
 

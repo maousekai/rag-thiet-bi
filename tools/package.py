@@ -11,7 +11,21 @@ from src.base import ROOT
 from src.evaluate import fingerprint
 from tools.stage import synthetic_paths
 
+FEATURES = {
+    "src/library/scenes.npz": "55de5fe7e79f04c3ee402aec9a0ca3c59ade55a39fcfdde82955541aec7ae7f8",
+    "src/library/topics.npz": "d006cb34f5b03125af69963ca16b3de4bd068bbec3b66b3115f130e63e7764ac",
+}
 FIXED = [
+    *FEATURES,
+    "src/library/extra_manuals.json",
+    "src/library/followups.json",
+    "src/library/usage.json",
+    "desktop/NOTICE-CLIP.txt",
+    "docs/appliances.csv",
+    "docs/panels.csv",
+    "docs/dialogue-challenges.json",
+    ".scratch/trai-nghiem/01-hoi-thoai-va-anh.md",
+    "requirements-led.txt",
     ".gitattributes",
     ".gitignore",
     "AGENTS.md",
@@ -119,6 +133,10 @@ def inspect_blob(name, content):
         from tools.build_windows import verify_app
 
         verify_app(content)
+        return
+    if name in FEATURES:
+        if hashlib.sha256(content).hexdigest() != FEATURES[name]:
+            raise ValueError("Chỉ cho phép chỉ mục văn bản đã đối chiếu " + name)
         return
     if name.endswith((".jpg", ".png")):
         if not content.startswith((b"\xff\xd8\xff", b"\x89PNG\r\n")):

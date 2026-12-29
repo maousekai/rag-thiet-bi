@@ -1,0 +1,552 @@
+[
+  {
+    "book": "lg",
+    "page": 23,
+    "topic": "Giặt nhanh",
+    "queries": [
+      "giặt nhanh",
+      "đồ bẩn nhẹ",
+      "giặt ít đồ nhanh"
+    ],
+    "answer": "Khi đồ chỉ bẩn nhẹ và cần giặt trong thời gian ngắn, bạn có thể chọn Giặt nhanh.",
+    "verified": 1
+  },
+  {
+    "book": "lg",
+    "page": 24,
+    "topic": "Chỉnh mực nước",
+    "queries": [
+      "mực nước",
+      "tăng lượng nước",
+      "giảm lượng nước",
+      "nước cho đồ dày"
+    ],
+    "answer": "Máy ước lượng lượng nước từ khối lượng đồ. Để chỉnh lại cho đồ dày hoặc mẻ giặt lớn, dùng nút Mực nước trên bảng điều khiển.",
+    "verified": 1
+  },
+  {
+    "book": "lg",
+    "page": 24,
+    "topic": "Giũ thêm",
+    "queries": [
+      "giũ thêm",
+      "xả thêm",
+      "số lần giũ",
+      "thêm lần xả"
+    ],
+    "answer": "Giữ nút Chế độ trong 3 giây rồi kiểm tra số lần giũ trên màn hình.",
+    "verified": 1
+  },
+  {
+    "book": "lg",
+    "page": 25,
+    "topic": "Khóa và mở khóa trẻ em",
+    "queries": [
+      "khóa trẻ em",
+      "mở khóa trẻ em",
+      "mở khóa bàn phím",
+      "khóa bảng điều khiển",
+      "tắt khóa",
+      "child lock",
+      "bật khóa",
+      "mở khóa phím",
+      "tắt cl"
+    ],
+    "answer": "Bật nguồn rồi giữ hai nút Chương trình và Chế độ cùng lúc trong 3 giây. Làm lại thao tác này để đổi trạng thái khóa. Khi mở khóa, màn hình hiện lại thời gian còn lại.",
+    "verified": 1
+  },
+  {
+    "book": "lg",
+    "page": 25,
+    "topic": "Bật tắt âm báo",
+    "queries": [
+      "tắt tiếng bíp",
+      "tắt âm báo",
+      "tắt tiếng máy giặt",
+      "bật âm báo",
+      "âm thanh khi giặt xong"
+    ],
+    "answer": "Nhấn nút Âm báo để bật hoặc tắt tiếng. Bạn có thể thay đổi lựa chọn này khi máy đang bật.",
+    "verified": 1
+  },
+  {
+    "book": "lg",
+    "page": 26,
+    "topic": "Chỉ vắt",
+    "queries": [
+      "chỉ vắt",
+      "vắt riêng",
+      "vắt khô",
+      "vắt mà không giặt",
+      "muốn vắt thôi"
+    ],
+    "answer": "Bật nguồn, nhấn Chế độ một lần để chọn biểu tượng vắt rồi nhấn Khởi động/Tạm dừng.",
+    "verified": 1
+  },
+  {
+    "book": "lg",
+    "page": 26,
+    "topic": "Giũ và vắt",
+    "queries": [
+      "xả và vắt",
+      "giũ và vắt",
+      "xả rồi vắt"
+    ],
+    "answer": "Bật nguồn rồi nhấn Chế độ hai lần. Nếu muốn đổi số lần giũ, giữ Chế độ 3 giây. Nhấn Khởi động/Tạm dừng để chạy.",
+    "verified": 1
+  },
+  {
+    "book": "lg",
+    "page": 26,
+    "topic": "Chỉ giũ",
+    "queries": [
+      "chỉ giũ",
+      "chỉ xả",
+      "xả riêng"
+    ],
+    "answer": "Sau khi bật nguồn, nhấn Chế độ ba lần rồi Khởi động/Tạm dừng. Nếu cần xả hết nước khi kết thúc, chọn tiếp Chỉ vắt.",
+    "verified": 1
+  },
+  {
+    "book": "lg",
+    "page": 26,
+    "topic": "Chỉ giặt",
+    "queries": [
+      "chỉ giặt",
+      "giặt không vắt",
+      "giặt riêng không xả"
+    ],
+    "answer": "Bật nguồn rồi nhấn Chế độ năm lần và nhấn Khởi động/Tạm dừng. Máy giữ nước sau khi kết thúc chế độ này. Chọn Chỉ vắt nếu muốn xả hết nước.",
+    "verified": 1
+  },
+  {
+    "book": "lg",
+    "page": 29,
+    "topic": "Vệ sinh lồng giặt",
+    "queries": [
+      "vệ sinh lồng",
+      "làm sạch lồng",
+      "tự vệ sinh",
+      "làm sạch máy giặt",
+      "rửa lồng",
+      "tub clean",
+      "chạy vệ sinh",
+      "tẩy lồng",
+      "vệ sinh máy giặt"
+    ],
+    "answer": "Lấy hết đồ khỏi lồng. Dùng chất chống cặn theo hướng dẫn của hãng, không đổ chất tẩy vào ngăn cấp. Đóng ngăn và cửa, bật nguồn, chọn chương trình Vệ sinh lồng rồi nhấn Khởi động/Tạm dừng. Khi kết thúc, để lồng khô và chỉ mở cửa nếu có thể giám sát trẻ em.",
+    "verified": 1
+  },
+  {
+    "book": "lg",
+    "page": 28,
+    "topic": "Bao lâu cần vệ sinh lồng",
+    "queries": [
+      "bao lâu vệ sinh",
+      "tần suất vệ sinh",
+      "vệ sinh mấy lần",
+      "định kỳ làm sạch",
+      "bao lâu thì cần vệ sinh lồng"
+    ],
+    "answer": "LG khuyến nghị chạy Vệ sinh lồng mỗi tháng một lần. Khi lồng có mùi ẩm mốc, có thể chạy mỗi tuần một lần trong 3 tuần.",
+    "verified": 1
+  },
+  {
+    "book": "samsung",
+    "page": 28,
+    "topic": "Chỉ vắt",
+    "queries": [
+      "chỉ vắt",
+      "vắt riêng",
+      "vắt khô",
+      "vắt mà không giặt",
+      "muốn vắt thôi"
+    ],
+    "answer": "Nhấn giữ nút Vắt để chọn Chỉ vắt. Nếu cần đổi chế độ vắt, nhấn nút Vắt. Bắt đầu/Tạm dừng dùng để chạy hoặc tạm ngừng.",
+    "verified": 1
+  },
+  {
+    "book": "samsung",
+    "page": 28,
+    "topic": "Chỉ xả",
+    "queries": [
+      "chỉ xả",
+      "chỉ giũ",
+      "xả riêng",
+      "đổi số lần xả"
+    ],
+    "answer": "Nhấn giữ Xả để chọn Chỉ xả. Nhấn nút Xả để thay đổi số lần xả, tối đa 5 lần.",
+    "verified": 1
+  },
+  {
+    "book": "samsung",
+    "page": 28,
+    "topic": "Chỉ giặt",
+    "queries": [
+      "chỉ giặt",
+      "giặt không xả",
+      "giặt không vắt"
+    ],
+    "answer": "Nhấn giữ Giặt để chọn Chỉ giặt. Nhấn nút Giặt nếu muốn đổi thời gian giặt thủ công.",
+    "verified": 1
+  },
+  {
+    "book": "samsung",
+    "page": 31,
+    "topic": "Chọn chương trình giặt",
+    "queries": [
+      "giặt nhanh",
+      "giặt đồ ít bẩn",
+      "đồ mỏng nhẹ",
+      "giặt ga giường",
+      "giặt chăn ga"
+    ],
+    "answer": "Giặt nhanh phù hợp với đồ ít bẩn. Đồ mỏng nhẹ dành cho vải mỏng, tối đa 2 kg. Với Ga giường, hãng khuyên chỉ giặt một tấm mỗi lần và không vượt 3,5 kg.",
+    "verified": 1
+  },
+  {
+    "book": "samsung",
+    "page": 32,
+    "topic": "Bật khóa trẻ em",
+    "queries": [
+      "bật khóa trẻ em",
+      "kích hoạt khóa trẻ em",
+      "khóa nút",
+      "child lock",
+      "khóa bảng điều khiển"
+    ],
+    "answer": "Giữ cùng lúc Mức nước và Giặt khoảng 3 giây. Đèn Khóa trẻ em sẽ nhấp nháy khi tính năng được bật.",
+    "verified": 1
+  },
+  {
+    "book": "samsung",
+    "page": 33,
+    "topic": "Mở khóa trẻ em",
+    "queries": [
+      "tắt khóa trẻ em",
+      "mở khóa trẻ em",
+      "mở khóa phím",
+      "bỏ khóa",
+      "tắt cl",
+      "tắt child lock"
+    ],
+    "answer": "Giữ cùng lúc Mức nước và Giặt khoảng 3 giây đến khi đèn khóa tắt. Tắt nguồn riêng lẻ vẫn giữ chế độ khóa.",
+    "verified": 1
+  },
+  {
+    "book": "samsung",
+    "page": 33,
+    "topic": "Hẹn giờ kết thúc",
+    "queries": [
+      "hẹn giờ",
+      "trì hoãn",
+      "hẹn giặt",
+      "hẹn đến khi giặt xong"
+    ],
+    "answer": "Chọn chương trình, nhấn Hẹn giờ kết thúc đến khoảng thời gian mong muốn rồi nhấn Bắt đầu/Tạm dừng. Đây là khoảng thời gian tính đến lúc giặt xong. Để hủy, tắt máy bằng nút Nguồn.",
+    "verified": 1
+  },
+  {
+    "book": "samsung",
+    "page": 33,
+    "topic": "Bật tắt âm thanh",
+    "queries": [
+      "tắt tiếng bíp",
+      "tắt âm báo",
+      "bật âm báo",
+      "tắt âm thanh",
+      "tắt tiếng máy giặt"
+    ],
+    "answer": "Giữ Xả và Vắt đồng thời 3 giây. Máy giữ thiết lập âm thanh này sau khi bạn bật lại.",
+    "verified": 1
+  },
+  {
+    "book": "samsung",
+    "page": 36,
+    "topic": "Vệ sinh lồng giặt",
+    "queries": [
+      "vệ sinh lồng",
+      "làm sạch lồng",
+      "tự vệ sinh",
+      "làm sạch máy giặt",
+      "vệ sinh máy giặt",
+      "rửa lồng",
+      "tẩy lồng",
+      "bao lâu vệ sinh"
+    ],
+    "answer": "Để lồng trống, nhấn Nguồn. Nhấn Chương trình đến Vệ sinh lồng giặt, sau đó nhấn Bắt đầu/Tạm dừng. Hãng gợi ý làm mỗi 1–2 tháng hoặc khi đèn nhắc sáng.",
+    "verified": 1
+  },
+  {
+    "book": "samsung",
+    "page": 37,
+    "topic": "Đèn nhắc vệ sinh lồng",
+    "queries": [
+      "đèn vệ sinh lồng",
+      "nhắc vệ sinh lồng",
+      "biểu tượng vệ sinh"
+    ],
+    "answer": "Đèn nhắc vệ sinh lồng có thể hiện khi kết thúc chu trình. Bạn có thể thực hiện vệ sinh khi lồng trống. Đây là lời nhắc bảo trì.",
+    "verified": 1
+  },
+  {
+    "book": "panasonic",
+    "page": 12,
+    "topic": "Đổi hướng gió",
+    "queries": [
+      "chỉnh hướng gió",
+      "đảo gió",
+      "cánh đảo",
+      "air swing",
+      "gió lên xuống"
+    ],
+    "answer": "Dùng AIR SWING để thay đổi hướng lên xuống. Không dùng tay ép cánh gió theo chiều này.",
+    "verified": 1
+  },
+  {
+    "book": "panasonic",
+    "page": 12,
+    "topic": "Tốc độ quạt và chạy êm",
+    "queries": [
+      "tốc độ quạt",
+      "chỉnh gió",
+      "chạy êm",
+      "quạt êm",
+      "quiet",
+      "giảm tiếng gió"
+    ],
+    "answer": "Nhấn FAN SPEED/QUIET để chọn tốc độ quạt hoặc QUIET nếu muốn giảm tiếng gió. AUTO tự điều chỉnh theo chế độ chạy.",
+    "verified": 1
+  },
+  {
+    "book": "panasonic",
+    "page": 12,
+    "topic": "Làm lạnh nhanh hoặc ECO",
+    "queries": [
+      "làm lạnh nhanh",
+      "làm mát nhanh",
+      "chế độ eco",
+      "bật eco",
+      "powerful",
+      "tiết kiệm điện"
+    ],
+    "answer": "Dùng POWERFUL/ECO để chuyển lần lượt qua POWERFUL, ECO và trở về chế độ thường. POWERFUL tự kết thúc sau 4 giờ. ECO giúp giảm điện tiêu thụ.",
+    "verified": 1
+  },
+  {
+    "book": "panasonic",
+    "page": 12,
+    "topic": "Bật tắt nanoe-G",
+    "queries": [
+      "nanoe",
+      "lọc không khí",
+      "nanoe g"
+    ],
+    "answer": "Dùng nút nanoe-G để bật hoặc tắt tính năng. Khi bật máy bằng OFF/ON, nanoe-G khởi động tự động.",
+    "verified": 1
+  },
+  {
+    "book": "panasonic",
+    "page": 13,
+    "topic": "Hẹn giờ bật tắt",
+    "queries": [
+      "hẹn giờ",
+      "hẹn bật",
+      "hẹn tắt",
+      "hẹn giờ tắt",
+      "hẹn giờ bật",
+      "hủy hẹn giờ",
+      "timer off",
+      "timer on"
+    ],
+    "answer": "Chọn ON để hẹn bật hoặc OFF để hẹn tắt. Dùng mũi tên chỉnh giờ rồi nhấn SET. Nếu cần hủy, chọn lại khung giờ với ON hoặc OFF rồi nhấn CANCEL.",
+    "verified": 1
+  },
+  {
+    "book": "panasonic",
+    "page": 13,
+    "topic": "Chế độ ngủ",
+    "queries": [
+      "chế độ ngủ",
+      "sleep",
+      "ngủ đêm",
+      "hẹn giờ ngủ"
+    ],
+    "answer": "Nhấn SLEEP để chọn thời lượng từ 0,5 đến 9 giờ. Máy tự điều chỉnh nhiệt độ trong thời gian này. Để hủy, nhấn đến khi hiện 0.0h.",
+    "verified": 1
+  },
+  {
+    "book": "panasonic",
+    "page": 14,
+    "topic": "Các chế độ điều hòa",
+    "queries": [
+      "hút ẩm",
+      "khử ẩm",
+      "dry",
+      "auto",
+      "cool",
+      "trời nồm",
+      "các chế độ"
+    ],
+    "answer": "DRY hút ẩm và chạy quạt chậm. COOL làm lạnh. AUTO chọn chế độ dựa trên nhiệt độ phòng và nhiệt độ đã đặt.",
+    "verified": 1
+  },
+  {
+    "book": "panasonic",
+    "page": 14,
+    "topic": "Nhiệt độ tiết kiệm điện",
+    "queries": [
+      "bao nhiêu độ",
+      "nhiệt độ tiết kiệm",
+      "mấy độ",
+      "để nhiệt độ nào"
+    ],
+    "answer": "Ở chế độ COOL, hướng dẫn khuyến nghị đặt từ 26 đến 28 °C để tiết kiệm điện.",
+    "verified": 1
+  },
+  {
+    "book": "daikin",
+    "page": 46,
+    "topic": "Điều khiển bằng điện thoại",
+    "queries": [
+      "điều khiển bằng điện thoại",
+      "kết nối wifi",
+      "kết nối wi fi",
+      "app daikin",
+      "ứng dụng daikin"
+    ],
+    "answer": "Các dòng trong tài liệu này hỗ trợ ứng dụng DAIKIN Mobile Controller qua mạng LAN không dây. Kiểm tra nhãn SSID & KEY trên thiết bị và giữ thông tin kết nối riêng cho bạn.",
+    "verified": 1
+  },
+  {
+    "book": "daikin",
+    "page": 53,
+    "topic": "Làm lạnh nhanh",
+    "queries": [
+      "làm lạnh nhanh",
+      "làm mát nhanh",
+      "powerful"
+    ],
+    "answer": "Nhấn POWERFUL khi máy đang chạy. Chế độ này kết thúc sau 20 phút rồi máy quay về cài đặt trước đó. Nhấn POWERFUL lần nữa để hủy sớm.",
+    "verified": 1
+  },
+  {
+    "book": "daikin",
+    "page": 54,
+    "topic": "Tránh gió thổi trực tiếp",
+    "queries": [
+      "gió thổi thẳng",
+      "gió thổi vào người",
+      "luồng gió dễ chịu",
+      "comfort",
+      "gió lùa",
+      "tránh gió"
+    ],
+    "answer": "Khi đang dùng COOL hoặc DRY, nhấn COMFORT để hướng gió lên trên. Nhấn lại để hủy. Chế độ này không dùng khi chỉ chạy quạt FAN.",
+    "verified": 1
+  },
+  {
+    "book": "daikin",
+    "page": 56,
+    "topic": "Chống nấm mốc",
+    "queries": [
+      "mold proof",
+      "chống mốc",
+      "chống nấm mốc",
+      "vẫn chạy sau khi tắt"
+    ],
+    "answer": "Nếu đã bật MOLD PROOF, máy có thể tiếp tục làm khô bên trong khoảng 60 phút sau khi dừng làm lạnh hoặc khử ẩm rồi tự ngừng. Kiểm tra xem tính năng này có đang bật không.",
+    "verified": 1
+  },
+  {
+    "book": "daikin",
+    "page": 59,
+    "topic": "Hẹn giờ tắt",
+    "queries": [
+      "hẹn tắt",
+      "hẹn giờ tắt",
+      "off timer",
+      "tự tắt sau",
+      "hẹn giờ",
+      "hủy hẹn giờ"
+    ],
+    "answer": "Nhấn OFF trong cụm TIMER rồi nhấn tiếp đến số giờ muốn chờ. Mỗi lần tăng 1 giờ, tối đa 12 giờ. Đèn TIMER màu cam báo đã đặt. Nhấn CANCEL để hủy.",
+    "verified": 1
+  },
+  {
+    "book": "daikin",
+    "page": 60,
+    "topic": "Hẹn giờ bật",
+    "queries": [
+      "hẹn bật",
+      "hẹn giờ bật",
+      "on timer",
+      "hẹn giờ mở",
+      "tự bật sau"
+    ],
+    "answer": "Dùng ON trong cụm TIMER. Nhấn đến số giờ mong muốn, mỗi lần tăng 1 giờ và tối đa 12 giờ. Nhấn CANCEL để hủy.",
+    "verified": 1
+  },
+  {
+    "book": "electrolux",
+    "page": 7,
+    "topic": "Khóa trẻ em",
+    "queries": [
+      "khóa trẻ em",
+      "child lock",
+      "khóa phím",
+      "mở khóa bàn phím"
+    ],
+    "answer": "Trước khi bấm Start/Pause, giữ Extra Rinse và Easy Iron đến khi hiện biểu tượng khóa trẻ em. Giữ lại hai phím đến khi biểu tượng tắt để mở khóa.",
+    "verified": 1
+  },
+  {
+    "book": "electrolux",
+    "page": 7,
+    "topic": "Xả bổ sung",
+    "queries": [
+      "xả thêm",
+      "xả bổ sung",
+      "giũ thêm",
+      "rinse plus"
+    ],
+    "answer": "Chọn Rinse Plus để thêm một lần xả vào chương trình. Đèn của tùy chọn bật sáng khi được chọn.",
+    "verified": 1
+  },
+  {
+    "book": "electrolux",
+    "page": 8,
+    "topic": "Hủy hẹn giờ kết thúc",
+    "queries": [
+      "hủy hẹn giờ",
+      "hủy trì hoãn"
+    ],
+    "answer": "Nhấn Start/Pause để tạm dừng. Bấm phím trì hoãn đến khi thời gian về 0 rồi nhấn lại Start/Pause.",
+    "verified": 1
+  },
+  {
+    "book": "electrolux",
+    "page": 9,
+    "topic": "Thêm đồ đang giặt",
+    "queries": [
+      "thêm đồ",
+      "thêm quần áo",
+      "bỏ quên quần áo"
+    ],
+    "answer": "Chỉ thêm đồ khi đèn Start/Pause còn sáng ở giai đoạn cho phép. Nhấn Start/Pause, đợi máy dừng hẳn và cửa được mở khóa, thêm đồ, đóng cửa rồi nhấn Start/Pause.",
+    "verified": 1
+  },
+  {
+    "book": "electrolux",
+    "page": 9,
+    "topic": "Tắt âm báo",
+    "queries": [
+      "tắt tiếng bíp",
+      "tắt âm báo",
+      "bật âm báo",
+      "buzzer"
+    ],
+    "answer": "Giữ đồng thời Easy Iron và Soak trong 6 giây để đổi trạng thái tiếng báo. Tiếng cảnh báo hỏng thiết bị vẫn hoạt động.",
+    "verified": 1
+  }
+]

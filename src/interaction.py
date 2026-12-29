@@ -5,8 +5,11 @@ from dataclasses import replace
 
 from .answer import STOP, Assistant, Reply
 from .base import nfc, plain
+from .catalog import ALL_CODES, DEVICE, codes_for, read_request, refine
+from .dialogue import Device
+from .led import focused
 from .panel import compare_scans, omitted_risk, on_screen
-from .retrieve import ALL, EMERGENCY, REJECT, internal_work, leak, parse_query, urgent
+from .retrieve import EMERGENCY, REJECT, internal_work, leak, parse_query, urgent
 from .vision import blink, confirm
 
 
@@ -15,7 +18,7 @@ def normalize_display(text):
 
     def known(match):
         code = (match[1] + match[2]).upper()
-        return code if code in ALL else match[0]
+        return code if code in ALL_CODES else match[0]
 
     return re.sub(r"(?<![\w-])([A-Za-z])[-–]([0-9]{1,2})(?![\w-])", known, text or "")
 
@@ -36,11 +39,25 @@ class Interaction:
     def warning(self, *values):
         text = " ".join(v for v in values if v)
         raw = nfc(text).lower()
+        # Giữ dấu khi phân biệt từ khôi phục với khói thật.
+        raw = re.sub(r"\bkhôi phục\b", "đặt lại", raw)
         clean = plain(raw)
         # Khí dễ cháy được ưu tiên để không khuyên thao tác công tắc.
         if re.search(r"\b(?:ro(?: ri)?|xi|mui)\s+(?:khi(?: gas?)?|gas?)\b", clean):
-            return Reply("emergency", urgent("mùi gas"), danger=1)
-        if msg := urgent(text):
+            return Reply(
+                "emergency",
+                urgent("mùi gas").replace(
+                    "Không chạm vào máy,",
+                    "Đừng dùng điều khiển để bật hay tắt máy. Không chạm vào máy,",
+                ),
+                danger=1,
+            )
+        if re.search(
+            r"\b(?:phich cam|o cam|o dien|day nguon|day dien).{0,20}(?:nong ran|nong bong|nong bat thuong|chay xem)\b",
+            clean,
+        ):
+            return Reply("emergency", EMERGENCY, danger=1)
+        if msg := urgent(raw):
             return Reply("emergency", msg, danger=1)
         if touched(" ".join(clean.split())):
             return Reply("emergency", EMERGENCY, danger=1)
@@ -49,16 +66,37 @@ class Interaction:
             clean,
         ):
             return Reply("emergency", EMERGENCY, danger=1)
-        if leak(text) or internal_work(text):
+        # "Nút nguồn" trên bảng điều khiển khác với "nứt nguồn" sau khi bỏ dấu.
+        if re.search(
+            r"\b(?:cay (?:cua|nap|khoa|chot|bang)|thao (?:chot|khoa|op|cai op|cam bien)|noi tat|pha khoa|mo cua cuong buc|ep (?:nap|cua)|vo hieu hoa cam bien)\b",
+            clean,
+        ):
+            return Reply(
+                "stop",
+                "Đừng cạy cửa, tháo vỏ hay can thiệp vào khóa. Hãy dừng thao tác và liên hệ trung tâm bảo hành.",
+                danger=1,
+            )
+        internal = re.sub(r"\bnút nguồn\b", "phím nguồn", raw)
+        internal = re.sub(
+            r"\btự (?:bật|chạy|khởi động)(?: lại)? sau (?:khi )?mất điện\b",
+            "tự chạy lại khi có điện",
+            internal,
+        )
+        if leak(text) or internal_work(internal):
             return self.assistant.ask(text)
         return None
 
     def caption_warning(self, text, brand="", model=""):
         if not text:
             return None
-        q = parse_query(text, brand or "", model or "")
+        q = read_request(text, brand or "", model or "")
         if q.conflict:
-            q = parse_query(text)
+            q = read_request(text)
+        if q.brand and q.codes:
+            device = refine(Device(q.brand, q.model, kind=q.device))
+            extra = codes_for(device, q.codes)
+            if extra and (extra.danger or extra.status == "ask_model"):
+                return extra
         if (
             q.brand
             and q.codes
@@ -145,7 +183,7 @@ class Interaction:
         cards = [{"book": info[0], "page": info[1]}] if info else []
         return Reply("blink", blink(q.brand), cards=cards)
 
-    def read(self, im, b, text, model="", *, backup=False):
+    def read(self, im, b, text, model="", *, backup=False, enhanced=False):
         if stop := self.warning(text, model) or self.caption_warning(text, b, model):
             return None, stop
         attempts = [self.assistant.llm]
@@ -153,7 +191,14 @@ class Interaction:
             attempts.append(None)
         for index, model_client in enumerate(attempts):
             try:
-                reading = on_screen(im, model_client, b or "", model or "", text or "")
+                reading = on_screen(
+                    im,
+                    model_client,
+                    b or "",
+                    model or "",
+                    text or "",
+                    enhanced=enhanced,
+                )
             except (ValueError, RuntimeError, KeyError, IndexError, OSError, TypeError):
                 continue
             method = "ocr_backup" if index else "rule"
@@ -163,7 +208,25 @@ class Interaction:
                 and reading.status in {"ask_brand", "confirm", "uncertain"}
             ):
                 try:
-                    second = on_screen(im, None, b or "", model or "", text or "")
+                    # Nếu đã xác định được dãy LED, nhờ mô hình đọc độc lập
+                    # đúng vùng đó. Không đưa cả lời nhắn vào lần đối chiếu.
+                    bounds = getattr(reading, "region", [])
+                    if (
+                        enhanced
+                        and bounds
+                        and len(reading.codes) == 1
+                        and getattr(reading, "glyphs", None)
+                    ):
+                        zoom = focused(im, bounds)
+                        second = on_screen(zoom, model_client, b or "", model or "", "")
+                    else:
+                        second = on_screen(
+                            im,
+                            None,
+                            b or "",
+                            model or "",
+                            "" if enhanced else text or "",
+                        )
                     reading, method = compare_scans(reading, second)
                 except (
                     ValueError,
@@ -199,6 +262,22 @@ class Interaction:
                 + ".",
                 danger=1,
             )
+        brand = b or x.brand
+        model = (m or x.model or "").strip().upper()
+        if (
+            x.status in {"confirm", "ask_brand", "uncertain"}
+            and brand
+            and values
+            and all(re.fullmatch("[A-Z0-9]{2,3}", s) for s in values)
+        ):
+            q = read_request(" ".join("mã " + s for s in values), brand, model)
+            if q.conflict or (
+                getattr(x, "device", "") and x.device != DEVICE.get(brand)
+            ):
+                return Reply("not_found", REJECT)
+            result = codes_for(refine(Device(brand, q.model)), values)
+            if result:
+                return result
         return self.guided(
             lambda a: confirm(
                 x,

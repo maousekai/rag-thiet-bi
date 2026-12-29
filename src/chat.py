@@ -7,15 +7,47 @@ import secrets
 import threading
 import time
 from collections import OrderedDict
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, replace
+from dataclasses import field as dc_field
 from io import BytesIO
 
 from PIL import Image, ImageOps
 
+from .advice import clarify, denied_example, partial_model, remote_stop, wait_for_model
 from .answer import Assistant, Reply
-from .base import BOOKS, BRANDS, ROOT, plain
+from .base import BRANDS, ROOT, plain
+from .catalog import (
+    ALL_CODES,
+    BOOKS,
+    DEVICE,
+    EXTRA,
+    FORMS,
+    MODELS,
+    codes_for,
+    continue_card,
+    device_line,
+    possible,
+    read_request,
+    refine,
+)
+from .dialogue import (
+    Device,
+    cabinet,
+    clean,
+    follow_words,
+    general,
+    identity,
+    needs_model,
+    new_machine,
+    question_for,
+    requests_copy,
+    spoken,
+    topic,
+    update_device,
+)
+from .guides import BY_BOOK, bare, guide, render_guide, suggestions
 from .interaction import Interaction, normalize_display
-from .retrieve import parse_query
+from .retrieve import REJECT, symptom_hint
 from .vision import Reading
 
 EXPIRED = "Lượt tra cứu đã hết hạn. Hãy gửi lại câu hỏi hoặc ảnh để đối chiếu từ đầu."
@@ -68,6 +100,7 @@ class Context:
     question: str = ""
     reading: Reading | None = None
     action: str = "lookup"
+    device: Device = dc_field(default_factory=Device)
 
 
 def reference(book, page, model):
@@ -123,7 +156,7 @@ def decode_image(encoded):
                 image.paste(rgba, mask=rgba.getchannel("A"))
             else:
                 image = image.convert("RGB")
-            image.thumbnail((1280, 1280))
+            image.thumbnail((1920, 1920))
             image.info.clear()
             return image
     except (binascii.Error, OSError, Image.DecompressionBombError, SyntaxError):
@@ -165,20 +198,31 @@ class Chat:
                 self.history.popitem(last=False)
             return self.history.get(token)
 
-    def _save(self, reply, question="", reading=None, action="lookup"):
+    def _save(
+        self, reply, question="", reading=None, action="lookup", device=None, keep=None
+    ):
         token = secrets.token_urlsafe(24)
         with self.lock:
             while len(self.history) >= self.limit:
                 self.history.popitem(last=False)
-            # Câu hỏi cũ chỉ cần cho lượt bổ sung hãng.
-            self.history[token] = Context(
-                self.clock(),
-                reply,
-                question if reply.status == "ask_brand" else "",
-                reading,
-                action,
-            )
-        return display(reply, token, reading)
+            if keep is not None:
+                self.history[token] = replace(keep, created=self.clock())
+            else:
+                if device is None:
+                    card = reply.cards[0] if reply.cards else {}
+                    device = refine(Device(card.get("brand", ""), reply.model))
+                self.history[token] = Context(
+                    self.clock(),
+                    reply,
+                    question_for(question, reply),
+                    reading,
+                    action,
+                    device,
+                )
+        result = display(reply, token, reading)
+        if device:
+            result["suggestions"] = suggestions(reply, device)
+        return result
 
     def turn(self, data):
         if not isinstance(data, dict):
@@ -186,7 +230,7 @@ class Chat:
         action = field(data, "action", 20, "lookup")
         if action not in ACTIONS:
             raise ValueError("Thao tác không hợp lệ.")
-        text = normalize_display(field(data, "text", 1200))
+        text = spoken(normalize_display(field(data, "text", 1200)))
         brand = field(data, "brand", 40)
         model = field(data, "model", 60).upper()
         codes = field(data, "codes", 100)
@@ -207,7 +251,7 @@ class Chat:
             raise ValueError("Hãy chọn một hãng được hỗ trợ.")
         if (prev and prev.reply.danger) or data.get("afterDanger") is True:
             if prev and prev.reply.status in {"emergency", "stop"}:
-                return self._save(prev.reply)
+                return self._save(remote_stop(prev.reply, text))
             return self._save(
                 Reply(
                     "stop",
@@ -218,25 +262,140 @@ class Chat:
         if action in {"photo", "sample", "confirm", "blink", "yes", "no"} and (
             risk := ui.caption_warning(text, brand, model)
         ):
-            return self._save(risk)
+            return self._save(risk, text, device=refine(Device(brand, model)))
         normalized = " ".join(re.findall(r"[a-z0-9]+", plain(text)))
         if action in {"yes", "no"} and text:
             if normalized in YES | NO:
                 action = "yes" if normalized in YES else "no"
             else:
                 action = "lookup"
-        if action == "lookup":
-            if normalized in GREETINGS:
-                return self._save(Reply("help", HELP))
-            if normalized in {"cam on", "cam on ban", "thanks", "thank you"}:
+        if (
+            action == "lookup"
+            and prev
+            and prev.reading
+            and prev.reading.status == "retake"
+            and prev.reading.brand
+            and not (model or brand)
+            and re.fullmatch(
+                r"(?:dung|phai|chuan)(?: roi)?(?: a| ban| nhe)?", normalized
+            )
+        ):
+            text = " ".join(filter(None, [prev.reading.brand, prev.reading.model]))
+            normalized = clean(text)
+        q = read_request(text, brand, model)
+        # Nhắn thêm tên hãng sau khi gửi ảnh chỉ bổ sung biểu mẫu.
+        if (
+            action == "lookup"
+            and prev
+            and prev.reading
+            and prev.reading.status in {"confirm", "ask_brand", "uncertain"}
+            and not q.conflict
+            and (
+                identity(text, q)
+                or normalized
+                in {"dung", "dung roi", "xac nhan", "ok", "uh", "roi", "dung vay"}
+            )
+        ):
+            old = prev.reading
+            who = q.brand or old.brand
+            current = q.model or (old.model if who == old.brand else "")
+            if who and getattr(old, "device", "") and DEVICE[who] != old.device:
                 return self._save(
                     Reply(
-                        "help",
-                        "Rất vui được hỗ trợ bạn. Nếu cần tra máy khác, hãy gửi hãng và mã hiển thị trên máy.",
+                        "not_found",
+                        "Hãng vừa nhập chưa khớp loại máy trên ảnh. Hãy kiểm tra lại hoặc gửi ảnh mới.",
                     )
                 )
+            prompt = "Bạn kiểm tra các ký hiệu trên máy, sửa mã nếu cần rồi bấm Xác nhận và tra cứu nhé."
+            reading = replace(
+                old,
+                brand=who,
+                model=current,
+                message=prompt,
+                status="confirm" if who and old.codes else old.status,
+            )
+            return self._save(
+                Reply("pending", prompt), reading=reading, device=prev.device
+            )
+        if action == "lookup":
+            neutral = not q.codes and not topic(text)
+            if (
+                prev
+                and prev.reply.status in {"ask_model", "ask_brand", "not_found"}
+                and not (q.codes or q.model)
+                and needs_model(normalized)
+            ):
+                req = "Bạn xem dòng Model, Model No. hoặc Mã sản phẩm trên tem ở thân máy, phiếu mua hàng hay phiếu bảo hành. Đừng di chuyển hoặc tháo máy. Bạn có thể chụp tem sau khi che số sê-ri và mã QR."
+                if prev.reply.status == "ask_model":
+                    req = "Mình vẫn cần đúng model để tra an toàn. " + req
+                return self._save(
+                    Reply("ask_model", req),
+                    prev.question,
+                    action=prev.action,
+                    device=prev.device,
+                )
+            if (
+                prev
+                and prev.reply.status == "ask_model"
+                and (cabinet(text) or "nap" in normalized)
+                and not q.codes
+                and not q.model
+                and not new_machine(text)
+            ):
+                return self._save(
+                    replace(
+                        prev.reply,
+                        text="Kiểu cửa giúp thu hẹp phạm vi. Mình vẫn cần đúng tên model trên tem máy vì hướng xử lý có thể khác nhau. Trong lúc chờ, bạn tạm dừng thao tác nhé.",
+                    ),
+                    prev.question,
+                    device=update_device(prev.device, q, text, possible),
+                )
+            if neutral and not q.conflict:
+                msg = general(normalized)
+                if normalized in GREETINGS or msg:
+                    return self._save(Reply("help", msg or HELP), keep=prev)
+                if re.fullmatch(
+                    r"(?:da |ok )?(?:cam on|cam on ban|cam on nhieu|thanks|thank you|thank|cam on nhe|cam on ban nhe|cam on nha|cam on ban nha|cam on a|cam on ban nhieu)",
+                    normalized,
+                ):
+                    info = (
+                        (
+                            " Nếu cần hỏi thêm về "
+                            + device_line(prev.device)
+                            + ", bạn cứ nhắn tiếp nhé."
+                        )
+                        if prev and prev.device.brand
+                        else " Bạn cứ nhắn khi cần tra cứu thêm nhé."
+                    )
+                    return self._save(
+                        Reply("help", "Rất vui vì giúp được bạn." + info), keep=prev
+                    )
             if normalized in YES | NO and prev and prev.reply.status == "answer":
                 action = "yes" if normalized in YES else "no"
+            elif prev and prev.reply.cards and neutral and not q.conflict:
+                same = (
+                    (not q.brand or q.brand == prev.device.brand)
+                    and (not q.model or q.model == prev.device.model)
+                    and (not q.device or q.device == prev.device.kind)
+                )
+                if same:
+                    follow = follow_words(prev.reply, normalized, BOOKS)
+                    if isinstance(follow, Reply):
+                        return self._save(
+                            follow,
+                            prev.question,
+                            action=prev.action,
+                            device=prev.device,
+                        )
+                    if follow in {"next", "solved", "handoff"}:
+                        action = "yes" if follow == "solved" else "no"
+                        if follow == "handoff":
+                            prev = replace(
+                                prev,
+                                reply=replace(
+                                    prev.reply, completed=len(prev.reply.steps)
+                                ),
+                            )
         if action in {"yes", "no", "confirm"} and not prev:
             return display(Reply("expired", EXPIRED), "")
         if action in {"yes", "no"}:
@@ -256,8 +415,12 @@ class Chat:
                         "Thiết bị đã thay đổi. Hãy hỏi lại kèm hãng và mã đang hiện trên máy.",
                     )
                 )
-            reply = ui.advance(prev.reply, action == "yes", text, model, codes)
-            payload = self._save(reply)
+            reply = (
+                continue_card(prev.reply, action == "yes")
+                if prev.reply.method == "edition"
+                else ui.advance(prev.reply, action == "yes", text, model, codes)
+            )
+            payload = self._save(reply, device=prev.device)
             if reply.status == "answer" and reply.completed > prev.reply.completed:
                 # Lượt trước đã hiển thị các bước cũ. Chỉ hiện thao tác vừa đến lượt.
                 lines = payload["text"].splitlines()
@@ -276,15 +439,69 @@ class Chat:
                     payload["text"] = "\n".join([title, *lines[start:]])
             return payload
         if action == "confirm":
-            return self._save(ui.commit(prev.reading, brand, model, codes, text))
+            answer = ui.commit(prev.reading, brand, model, codes, text)
+            current = (
+                refine(
+                    Device(
+                        brand or getattr(prev.reading, "brand", ""),
+                        model or getattr(prev.reading, "model", ""),
+                    )
+                )
+                if prev.reading
+                else Device()
+            )
+            return self._save(
+                wait_for_model(answer, current),
+                " ".join("mã " + k for k in re.split(r"[,;/]", codes) if k.strip()),
+                device=current,
+            )
         if action in {"photo", "sample"}:
             if action == "sample":
                 with Image.open(ROOT / "examples/panel.png") as source:
                     image = source.copy()
             else:
                 image = decode_image(data.get("image"))
-            reading, reply = ui.read(image, brand, text, model, backup=True)
-            return self._save(reply, reading=reading)
+            stated_device = refine(
+                update_device(
+                    prev.device if prev and action == "photo" else Device(),
+                    q,
+                    text,
+                    possible,
+                )
+            )
+            reading, reply = ui.read(
+                image,
+                stated_device.brand or brand,
+                text,
+                stated_device.model or model,
+                backup=True,
+                enhanced=action == "photo",
+            )
+            if (
+                reading
+                and reading.status not in {"conflict", "blink"}
+                and not stated_device.model
+            ):
+                stated_device = replace(
+                    stated_device,
+                    kind=getattr(reading, "device", "") or stated_device.kind,
+                    form=stated_device.form or getattr(reading, "form", ""),
+                )
+            if reading and reading.status == "conflict":
+                stated_device = Device()
+            detail = ""
+            if (
+                reading
+                and reading.status == "retake"
+                and not getattr(reading, "unsupported", False)
+                and topic(text)
+            ):
+                detail = text
+                prompt = reading.message.split("\nBạn cũng có thể")[0]
+                prompt += f"\nMình đã ghi nhận tình trạng {topic(text)}. Bạn xác nhận hãng hoặc nhắn tên trên tem để mình tra tiếp nhé."
+                reply = replace(reply, text=prompt)
+                reading = replace(reading, message=prompt)
+            return self._save(reply, detail, reading=reading, device=stated_device)
         if action == "blink":
             if prev and prev.reading and prev.reading.status == "blink":
                 model = model or prev.reading.model
@@ -292,35 +509,210 @@ class Chat:
             return self._save(
                 ui.blink(brand, text, model), (text + " đèn nháy").strip()
             )
-        if prev and prev.reply.status == "ask_brand" and prev.question:
-            # Chỉ nối khi người dùng đang trả lời câu hỏi về hãng, không gán lại mã cho máy mới.
-            q = parse_query(text, brand, model)
+        device = update_device(prev.device if prev else Device(), q, text, possible)
+        if q.device and q.brand and q.device != DEVICE[q.brand] and not q.model:
+            return self._save(
+                Reply(
+                    "not_found",
+                    f"Mình chưa có tài liệu cho {q.device} {q.brand}. Bạn kiểm tra tên model trên tem hoặc hỏi hãng giúp mình nhé.",
+                ),
+                text,
+            )
+        if (
+            q.conflict
+            or (device.brand and device.kind and DEVICE[device.brand] != device.kind)
+            or (
+                device.model in MODELS
+                and device.form
+                and device.form != FORMS[MODELS[device.model]]
+            )
+        ):
+            failure = Reply("not_found", REJECT)
             if (
-                q.brand
-                and not q.conflict
+                prev
                 and not q.codes
-                and (
-                    not text
-                    or normalized
-                    in {
-                        q.brand.lower(),
-                        f"hang {q.brand.lower()}",
-                        f"may {q.brand.lower()}",
-                        f"cua {q.brand.lower()}",
-                        f"may cua {q.brand.lower()}",
-                        f"la {q.brand.lower()}",
-                        q.model.lower(),
-                        "sam sung",
-                        "ss",
-                        "pana",
-                    }
-                )
+                and not q.model
+                and prev.reply.status == "not_found"
+                and prev.question
+                and not question_for(text, failure)
             ):
-                text, brand, model, action = (
-                    prev.question,
-                    q.brand,
-                    q.model,
-                    prev.action,
+                return self._save(prev.reply, keep=prev)
+            return self._save(failure, text)
+        device = refine(device)
+        if (
+            prev
+            and prev.question
+            and (device.brand or device.form)
+            and requests_copy(text, q)
+            and (
+                prev.reply.status
+                in {"ask_brand", "ask_model", "not_found", "blink", "pending"}
+                or q.model
+                or cabinet(text)
+            )
+            and (not prev.device.brand or prev.device.brand == device.brand or q.model)
+        ):
+            text, action = prev.question, prev.action
+            if action == "blink" and device.model:
+                text = "đèn TIMER nhấp nháy"
+                action = "lookup"
+            q = read_request(text, device.brand, device.model)
+            if q.conflict:
+                return self._save(Reply("not_found", REJECT), text, device=device)
+        if (
+            q.codes
+            and q.codes[0] not in ALL_CODES
+            and (remaining := partial_model(text, q))
+        ):
+            return self._save(
+                Reply(
+                    "ask_model" if device.brand else "ask_brand",
+                    "Đó có thể là một phần tên máy. Bạn gửi hãng và đầy đủ dòng model trên tem giúp mình nhé.",
+                ),
+                remaining,
+                device=device,
+            )
+        if identity(text, q) and (device.brand or device.form or q.device):
+            if not device.brand:
+                return self._save(
+                    Reply(
+                        "ask_brand",
+                        "Máy của bạn thuộc hãng nào? Nếu tiện, bạn có thể gửi ảnh toàn máy.",
+                    ),
+                    device=device,
                 )
-        reply = (ui.pages if action == "pages" else ui.lookup)(text, brand, model)
-        return self._save(reply, text, action=action)
+            return self._save(
+                Reply(
+                    "ask_detail",
+                    f"Mình đang tra cho {device_line(device)}. Máy đang hiện mã gì, có biểu hiện gì lạ hay bạn muốn hỏi cách sử dụng?",
+                ),
+                device=device,
+            )
+        key = topic(text) if not q.codes and action == "lookup" else ""
+        lookup_text = key or re.sub(
+            r"\bcủa\s+hãng\b", "hãng", text, flags=re.IGNORECASE
+        )
+        reply = codes_for(device, q.codes)
+        if (
+            device.model
+            and tuple(q.codes) == ("CL",)
+            and (
+                not reply
+                or reply.status == "not_found"
+                or (
+                    reply.status == "answer"
+                    and not reply.danger
+                    and reply.cards[0].get("info")
+                )
+            )
+        ):
+            # CL có thể nằm ngay trong câu hỏi cách dùng sau khi máy tự xả.
+            item = next(
+                (
+                    row
+                    for row in BY_BOOK[MODELS[device.model]]
+                    if bare(text, device) in row["phrases"]
+                ),
+                None,
+            )
+            if item:
+                reply = render_guide(item, device)
+        blinks = (
+            not device.model
+            and re.search(
+                r"\bden\b.*\b(nhay|chop)\b|\b(nhay|chop)\b.*\bden\b", plain(text)
+            )
+            and "power" not in plain(text)
+        )
+        if (
+            not q.codes
+            and blinks
+            and device.brand == "Panasonic"
+            and "timer" in clean(text)
+            and re.search(r"\b(?:dung|ngung|khong chay|ngat)\b", clean(text))
+        ):
+            return self._save(
+                Reply(
+                    "ask_model",
+                    "Mình hiểu đèn TIMER đang nhấp nháy. Các dòng Panasonic có cách dò mã khác nhau. Bạn cho mình tên model trên tem hoặc mô tả các nút trên điều khiển nhé.",
+                ),
+                text,
+                device=device,
+            )
+        if not q.codes and action in {"lookup", "pages"} and not blinks:
+            prior = prev.reply if prev and device == prev.device else None
+            reply = guide(
+                text,
+                device,
+                prior=prior,
+                llm=ui.assistant.llm,
+                index=ui.assistant.retriever.index,
+                symptom=key,
+            )
+        if (
+            reply is None
+            and not q.codes
+            and device.brand
+            and (device.form or device.model in EXTRA)
+        ):
+            hints = sorted(
+                c
+                for c in (symptom_hint(lookup_text) or set())
+                if possible(c, device.brand)
+            )
+            if hints:
+                for candidate in hints:
+                    match = codes_for(device, [candidate], symptom=True)
+                    if match and match.status != "not_found":
+                        reply = match
+                        break
+        if reply is None:
+            reply = (ui.pages if action == "pages" else ui.lookup)(
+                lookup_text, device.brand, device.model
+            )
+        if (
+            not q.codes
+            and reply.status == "answer"
+            and reply.cards
+            and (
+                (device.form and FORMS[reply.book] != device.form)
+                or (reply.code and not symptom_hint(lookup_text) and not key)
+            )
+        ):
+            reply = Reply(
+                "ask_detail",
+                "Mình chưa đủ căn cứ để gắn một mã lỗi. Máy đang hiện ký hiệu gì? Nếu không có ký hiệu, bạn mô tả điều xảy ra ngay trước và sau khi máy dừng nhé.",
+                model=device.model,
+            )
+        if reply.cards and not q.codes and reply.status == "answer":
+            reply = replace(
+                reply, cards=[dict(d, by_symptom=True) for d in reply.cards]
+            )
+        if (
+            not reply.danger
+            and reply.status in {"not_found", "ask_brand", "answer"}
+            and denied_example(text, q)
+        ):
+            return self._save(
+                Reply(
+                    "ask_detail",
+                    f"Mình hiểu, máy không báo {q.codes[0]}. Bạn chép nguyên văn thông báo trên màn hình hoặc mô tả hiện tượng giúp mình nhé.",
+                    model=device.model,
+                ),
+                device=device,
+            )
+        if reply.status == "ask_brand" and "phần " not in reply.text:
+            if q.codes:
+                msg = f"Bạn thấy {', '.join(q.codes)} trên thiết bị gì, hãng nào vậy?"
+            elif key:
+                msg = f"Mình hiểu là {key}. Bạn cho mình biết hãng và tên máy nếu có để mình tìm đúng hướng dẫn nhé."
+            else:
+                msg = "Bạn dùng thiết bị gì, của hãng nào? Bạn có thể nhắn tên trên tem hoặc gửi ảnh toàn máy."
+            reply = replace(reply, text=msg)
+        reply = clarify(
+            reply,
+            device,
+            text,
+            prior=prev.reply if prev and prev.device == device else None,
+        )
+        return self._save(reply, text, action=action, device=device)

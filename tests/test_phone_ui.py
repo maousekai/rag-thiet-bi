@@ -130,3 +130,78 @@ assert.equal(page.style["--view-top"], "0px");
 assert.ok(!page.classList.contains("compact"));
 assert.ok(!page.classList.contains("tight"));
 """)
+
+
+def crop(check):
+    phone(
+        """
+const elements = [];
+context.Image = class {
+  naturalWidth = 1000; naturalHeight = 500;
+  async decode() {}
+};
+context.URL = {createObjectURL: () => "blob:anh-thu", revokeObjectURL() {}};
+context.document.createElement = tag => {
+  const n = node();
+  elements.push(n);
+  if (tag !== "canvas") return n;
+  n.clientWidth = 250;
+  n.getBoundingClientRect = () => ({left: 10, top: 20, width: 250, height: 125});
+  n.getContext = () => ({
+    fillRect() {}, strokeRect() {},
+    drawImage(image, ...args) { n.pixels = args; }
+  });
+  n.toDataURL = type => "data:" + type + ";base64," +
+    Buffer.from(JSON.stringify(n.pixels)).toString("base64");
+  return n;
+};
+const click = {preventDefault() {}, stopPropagation() {}};
+const pick = label => elements.find(n => n.textContent === label).events.click(click);
+get("dialog").close = () => { get("dialog").open = false; };
+load();
+const ui = get("#nha");
+ui.events.paste({...click, clipboardData: {files: [{type:"image/jpeg", size: 80000}]}});
+await new Promise(setImmediate);
+ui.events.click({target: {closest: () => ({dataset: {act: "crop"}})}});
+await new Promise(setImmediate);
+const area = elements.find(n => n.className === "crop-image");
+assert.ok(area);
+function point(name, x, y, id = 1) {
+  area.events[name]({...click, button:0, pointerId:id, clientX:x, clientY:y});
+}
+function key(name, shiftKey = false) {
+  area.events.keydown({...click, key:name, shiftKey});
+}
+function sent() {
+  assert.equal(calls.length, 1);
+  assert.equal(calls[0].action, "photo");
+  return JSON.parse(Buffer.from(calls[0].image, "base64").toString("utf8"));
+}
+"""
+        + check
+    )
+
+
+def test_khoanh_ma_tren_dien_thoai_chi_gui_vung_da_chon():
+    crop("""
+point("pointerdown", 35, 30);
+point("pointermove", 135, 80);
+point("pointermove", 255, 140, 2);
+point("pointerup", 135, 80);
+point("pointermove", 255, 140);
+pick("Dùng vùng này");
+assert.equal(calls.length, 0);
+await submit("Đọc mã giúp mình");
+assert.deepEqual(sent(), [100, 40, 400, 200, 0, 0, 400, 200]);
+""")
+
+
+def test_khoanh_ma_giu_anh_goc_khi_huy_va_chua_tu_gui():
+    crop("""
+key("ArrowLeft");
+key("ArrowDown", true);
+pick("Hủy");
+assert.equal(calls.length, 0);
+await submit("");
+assert.deepEqual(sent(), [0, 0, 1000, 500]);
+""")

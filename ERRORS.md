@@ -2,6 +2,9 @@
 
 | Hiện tượng | Nguyên nhân hoặc bằng chứng | Cách xử lý và kết quả |
 | --- | --- | --- |
+| Nhận mã lạ từ hàng model dưới màn hình | Vùng cắt tự động trùng với chữ in trên tem dù ảnh nguyên khung đã có model và mã phù hợp. | Kiểm tra mã trong đúng sách khi OCR đọc rõ duy nhất một mã cùng model. Vẫn yêu cầu xác nhận. Đã thử lại LG T2512VBTB, DE, trang 31 qua web và EXE. |
+| Khách chờ quá lâu khi máy chủ từ chối ảnh lớn | Kết nối trên Windows có lúc đóng trước khi trả đủ nội dung ngắn. | Gửi chung tiêu đề và nội dung trả lời. Kiểm tra lại 60 lần và chạy các ca khách. |
+| Gợi nhầm mã từ ảnh không có lỗi | 1/4 ảnh đối chứng cận cảnh ở phép đo v2 bị gợi ý mã. Một số ảnh thật còn nhầm chữ O với 0. | Đối chiếu trước khi xác nhận. Dùng **Khoanh mã** hoặc nhập bằng tay. Cần thêm ảnh mới, xem [giới hạn](docs/anh-v2.md). |
 | Mất mã trong lớp chữ PDF | Electrolux vẽ mã bằng hình LED. Panasonic xếp hai bảng cạnh nhau. | Xem bản render 200 và 400 DPI, tách hai nửa bảng, so mã, trang và ý nghĩa. [Chi tiết nguồn](docs/nguon.md). |
 | Sai đời máy dù cùng hãng | Một số sách Electrolux dùng E10, E20, sách khác dùng E11, E21. URL EWF8025DGWA dẫn tới bìa EWF7525DGWA. | Lọc nguồn theo model, ghi chú chênh lệch bìa. Hỏi lại khi ảnh và model ghim khác nhau. |
 | Nhầm ký tự trên màn hình | 1, I, 0 và O gần giống nhau. Có mã LG IE thường được gõ 1E. | Chỉ chuẩn hóa sau khi biết hãng và tìm được cách hiểu duy nhất. Yêu cầu người dùng kiểm tra. Điểm đọc ảnh đo trước xác nhận. |

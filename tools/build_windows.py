@@ -21,6 +21,11 @@ PY_SHA = "4acbed6dd1c744b0376e3b1cf57ce906f9dc9e95e68824584c8099a63025a3c3"
 PIP_NAME = "pip-25.0.1-py3-none-any.whl"
 PIP_SHA = "c46efd13b6aa8279f33f2864459c8ce587ea6a1a59ee20de055868d8f7688f7f"
 PIP_URL = "https://pypi.org/pypi/pip/25.0.1/json"
+VISION = {
+    "segments.onnx": "2003e15e60e9cb06c6a246e37e5211406e32a12cd1e9ff835b96a75b544a74f8",
+    "appliance.npz": "dc1dc08e74adbe429e93c0f959df3c234025a60ec970f780b29805416a3cb8be",
+    "vision_model_quantized.onnx": "583fd1110a514667812fee7d684952aaf82a99b959760c8d7dca7e0ab9839299",
+}
 BUNDLE = [
     *[
         "src/" + f + ".py"
@@ -30,6 +35,15 @@ BUNDLE = [
             "answer",
             "base",
             "chat",
+            "advice",
+            "catalog",
+            "dialogue",
+            "guides",
+            "usage_intent",
+            "semantic",
+            "eyes",
+            "scene",
+            "led",
             "index",
             "interaction",
             "llm",
@@ -51,6 +65,7 @@ BUNDLE = [
             "lmstudio",
             "online",
             "download_lite",
+            "download_scene",
             "download_qwen",
         )
     ],
@@ -78,6 +93,12 @@ BUNDLE = [
             "guest.js",
         )
     ],
+    "src/library/extra_manuals.json",
+    "src/library/usage.json",
+    "src/library/followups.json",
+    "src/library/scenes.npz",
+    "src/library/topics.npz",
+    "desktop/NOTICE-CLIP.txt",
     "examples/panel.png",
     "desktop/requirements-win64.lock",
     "desktop/requirements-gguf.lock",
@@ -117,7 +138,7 @@ def checked_resource(name, url, digest):
 
 def source_bytes(name):
     data = (ROOT / name).read_bytes()
-    if name.endswith(".png"):
+    if name.endswith((".png", ".npz")):
         return data
     return data.replace(b"\r\n", b"\n")
 
@@ -199,7 +220,26 @@ def icons():
         )
 
 
-def build(target):
+def vision_files():
+    result = {}
+    for name, digest in VISION.items():
+        source = ROOT / "work/scene" / name
+        if (
+            not source.is_file()
+            or source.is_symlink()
+            or hashlib.sha256(source.read_bytes()).hexdigest() != digest
+        ):
+            raise ValueError("Thiếu hoặc sai tệp mô hình đã kiểm tra " + name)
+        result[name] = source
+    manifest = BUILD / "vision.id"
+    manifest.write_text(json.dumps(VISION, sort_keys=True), encoding="ascii")
+    result["vision.id"] = manifest
+    return result
+
+
+def build(target, vision=False):
+    if vision and target.resolve() == (ROOT / "NhaMinh.exe").resolve():
+        raise ValueError("Đặt bản có trọng số ở ngoài kho mã bằng --out.")
     BUILD.mkdir(parents=True, exist_ok=True)
     icons()
     runtime = checked_resource(PY_ZIP, PY_URL, PY_SHA)
@@ -225,7 +265,9 @@ def build(target):
         "runtime.id": BUILD / "runtime.id",
         "window.xaml": FOLDER / "Window.xaml",
     }
-    exe = BUILD / "NhaMinh.exe"
+    if vision:
+        resources.update(vision_files())
+    exe = BUILD / ("NhaMinh-Vision.exe" if vision else "NhaMinh.exe")
     command = [
         str(SDK / "csc.exe"),
         "/nologo",
@@ -243,8 +285,8 @@ def build(target):
     ]
     subprocess.run(command, check=True, cwd=BUILD)
     blob = exe.read_bytes()
-    for key in ("python.zip", "pip.whl", "source.zip", "runtime.id", "window.xaml"):
-        if resources[key].read_bytes() not in blob:
+    for key, resource in resources.items():
+        if resource.read_bytes() not in blob:
             raise ValueError(f"Ứng dụng thiếu tài nguyên {key}")
     if target.resolve() != exe.resolve():
         target.parent.mkdir(parents=True, exist_ok=True)
@@ -263,4 +305,10 @@ def build(target):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--out", type=Path, default=ROOT / "NhaMinh.exe")
-    build(parser.parse_args().out)
+    parser.add_argument(
+        "--vision",
+        action="store_true",
+        help="Thêm bộ nhận ảnh vào EXE riêng, ngoài gói nộp",
+    )
+    args = parser.parse_args()
+    build(args.out, args.vision)

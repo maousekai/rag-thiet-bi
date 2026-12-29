@@ -18,6 +18,7 @@ const symbols = {
   ghost:
     '<path stroke-dasharray="3.15 3.4" d="M12 3a9 9 0 1 1-4.2 17L3 21l1.2-4.6A9 9 0 0 1 12 3z"/><path d="M8 12h8"/>',
   plus: '<path d="M5 12h14M12 5v14"/>',
+  crop: '<path d="M6 2v14a2 2 0 0 0 2 2h14M2 6h14a2 2 0 0 1 2 2v14M12 12l9-9"/>',
   image:
     '<rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.6" cy="8.6" r="1.8"/><path d="m21 16-5-5-9.5 10"/>',
   sliders:
@@ -373,6 +374,242 @@ function quick(box, text, fn, ico = "", cls = "chip") {
   box.append(b);
   return b;
 }
+
+function imageData(canvas) {
+  for (const quality of [0.94, 0.88, 0.8, 0.72]) {
+    const data = canvas.toDataURL("image/jpeg", quality);
+    if (data.length <= 5530000 && data.startsWith("data:image/jpeg;base64,"))
+      return data;
+  }
+  throw new Error("Ảnh sau khi thu nhỏ còn quá lớn.");
+}
+function useSuggestion(text) {
+  if (attachment || box.value.trim()) {
+    message(
+      "Bạn còn tin nhắn đang soạn. Hãy gửi hoặc xóa trước khi chọn gợi ý.",
+    );
+    box.focus();
+    return;
+  }
+  send("lookup", text);
+}
+function cropAgain(bar, scan) {
+  const previous = last(
+    current?.rows?.filter((r) => r.role === "user" && r.photo),
+  );
+  const data = photos.get(previous?.id);
+  if (!data || previous.sample) return;
+  quick(
+    bar,
+    "Khoanh mã",
+    () => {
+      if (attachment)
+        return message("Hãy gửi hoặc gỡ ảnh đang soạn trước nhé.");
+      cropImage(data, scan);
+    },
+    "crop",
+  );
+}
+async function cropImage(data, scan = {}) {
+  if (!data || busy) return;
+  const img = new Image();
+  img.src = data;
+  try {
+    await img.decode();
+  } catch {
+    message("Không mở được ảnh này. Hãy chọn lại ảnh.");
+    return;
+  }
+  if (busy) return;
+  modal("Khoanh vùng hiển thị");
+  tip(
+    "Kéo một khung quanh phần đang sáng. Bạn có thể kéo lại để thay đổi vùng chọn.",
+  );
+  const holder = el("div", "crop-view");
+  const canvas = el("canvas", "crop-image");
+  canvas.width = img.naturalWidth;
+  canvas.height = img.naturalHeight;
+  canvas.tabIndex = 0;
+  canvas.setAttribute("role", "group");
+  canvas.setAttribute(
+    "aria-label",
+    "Chọn vùng mã. Dùng phím mũi tên để di chuyển, giữ Shift để đổi kích thước.",
+  );
+  holder.append(canvas);
+  const out = el("div", "crop-result");
+  const previewCanvas = el("canvas");
+  previewCanvas.setAttribute("aria-label", "Xem trước vùng đã chọn");
+  const details = el("div", "crop-info");
+  const measure = el("small", "muted");
+  details.append(el("strong", "", "Ảnh sẽ gửi"), measure);
+  out.append(previewCanvas, details);
+  content.append(holder, out);
+  const ctx = canvas.getContext("2d");
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  function bounds(x, y, w, h) {
+    w = clamp(w, 0.03, 1);
+    h = clamp(h, 0.03, 1);
+    return [clamp(x, 0, 1 - w), clamp(y, 0, 1 - h), w, h];
+  }
+  function defaults() {
+    if (scan.region?.length === 4) {
+      const [x, y, right, bottom] = scan.region.map((n) => n / 1000);
+      return bounds(x, y, right - x, bottom - y);
+    }
+    if (scan.scene === "washer_front") return [0.12, 0.055, 0.76, 0.22];
+    if (scan.scene === "remote") return [0.23, 0.1, 0.54, 0.37];
+    return [0.18, 0.29, 0.64, 0.42];
+  }
+  let rect = defaults(),
+    drag = null;
+  function pixels() {
+    const [x, y, w, h] = rect;
+    const W = canvas.width,
+      H = canvas.height;
+    return [
+      Math.round(x * W),
+      Math.round(y * H),
+      Math.max(1, Math.round(w * W)),
+      Math.max(1, Math.round(h * H)),
+    ];
+  }
+  function draw() {
+    const [x, y, w, h] = pixels();
+    const W = canvas.width,
+      H = canvas.height;
+    const bar = Math.max(1, W / Math.max(50, canvas.clientWidth));
+    ctx.drawImage(img, 0, 0);
+    ctx.fillStyle = "rgba(8,11,24,.57)";
+    ctx.fillRect(0, 0, W, H);
+    ctx.drawImage(img, x, y, w, h, x, y, w, h);
+    ctx.strokeStyle = "#fff";
+    ctx.lineWidth = bar * 1.5;
+    ctx.strokeRect(x, y, w, h);
+    ctx.fillStyle = "#76f6ce";
+    for (const px of [x, x + w])
+      for (const py of [y, y + h]) {
+        ctx.fillRect(px - 3.5 * bar, py - 3.5 * bar, 7 * bar, 7 * bar);
+      }
+    const scale = Math.min(1, 340 / w, 160 / h);
+    previewCanvas.width = Math.max(1, Math.round(w * scale));
+    previewCanvas.height = Math.max(1, Math.round(h * scale));
+    previewCanvas
+      .getContext("2d")
+      .drawImage(
+        img,
+        x,
+        y,
+        w,
+        h,
+        0,
+        0,
+        previewCanvas.width,
+        previewCanvas.height,
+      );
+    measure.textContent = w + " × " + h + " px";
+  }
+  function point(e) {
+    const r = canvas.getBoundingClientRect();
+    return [
+      clamp((e.clientX - r.left) / r.width, 0, 1),
+      clamp((e.clientY - r.top) / r.height, 0, 1),
+    ];
+  }
+  canvas.addEventListener("pointerdown", (e) => {
+    if (drag || e.button !== 0) return;
+    e.preventDefault();
+    const [x, y] = point(e);
+    const [left, top, w, h] = rect;
+    const padX = Math.min(0.065, w * 0.25),
+      padY = Math.min(0.09, h * 0.25);
+    const edgeX = [left, left + w].find((n) => Math.abs(n - x) < padX);
+    const edgeY = [top, top + h].find((n) => Math.abs(n - y) < padY);
+    const corner = edgeX !== undefined && edgeY !== undefined;
+    const move = !corner && x > left && x < left + w && y > top && y < top + h;
+    drag = {
+      id: e.pointerId,
+      rect,
+      move,
+      x: corner ? (edgeX === left ? left + w : left) : x,
+      y: corner ? (edgeY === top ? top + h : top) : y,
+    };
+    canvas.setPointerCapture?.(e.pointerId);
+  });
+  canvas.addEventListener("pointermove", (e) => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const [x, y] = point(e);
+    const [left, top, w, h] = drag.rect;
+    const dx = x - drag.x,
+      dy = y - drag.y;
+    rect = drag.move
+      ? bounds(left + dx, top + dy, w, h)
+      : bounds(
+          Math.min(x, drag.x),
+          Math.min(y, drag.y),
+          Math.abs(dx),
+          Math.abs(dy),
+        );
+    draw();
+  });
+  for (const event of ["pointerup", "pointercancel", "lostpointercapture"])
+    canvas.addEventListener(event, (e) => {
+      if (drag && e.pointerId === drag.id) drag = null;
+    });
+  canvas.addEventListener("keydown", (e) => {
+    if (!["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(e.key))
+      return;
+    e.preventDefault();
+    const dx =
+      e.key === "ArrowLeft" ? -0.02 : e.key === "ArrowRight" ? 0.02 : 0;
+    const dy = e.key === "ArrowUp" ? -0.02 : e.key === "ArrowDown" ? 0.02 : 0;
+    const [x, y, w, h] = rect;
+    rect = e.shiftKey
+      ? bounds(x, y, w + dx, h + dy)
+      : bounds(x + dx, y + dy, w, h);
+    draw();
+  });
+  function size(factor) {
+    const [x, y, w, h] = rect;
+    rect = bounds(
+      x + (w * (1 - factor)) / 2,
+      y + (h * (1 - factor)) / 2,
+      w * factor,
+      h * factor,
+    );
+    draw();
+  }
+  const controls = el("div", "rowline crop-controls");
+  quick(controls, "Thu hẹp", () => size(0.75));
+  quick(controls, "Mở rộng", () => size(1.3));
+  quick(controls, "Đặt lại", () => {
+    rect = defaults();
+    draw();
+  });
+  content.append(controls);
+  actions("Dùng vùng này", () => {
+    const [x, y, w, h] = pixels();
+    if (w < 20 || h < 16)
+      return message(
+        "Vùng này quá nhỏ. Hãy mở rộng khung hoặc chọn ảnh gần hơn.",
+      );
+    const selection = el("canvas");
+    selection.width = w;
+    selection.height = h;
+    selection.getContext("2d").drawImage(img, x, y, w, h, 0, 0, w, h);
+    try {
+      const result = imageData(selection);
+      closeDialog();
+      preview(result);
+      if (!phone.matches) box.focus();
+      message("Đã đính kèm vùng chọn. Bấm gửi khi bạn sẵn sàng.");
+    } catch {
+      message("Hãy chọn một vùng khác hoặc chụp lại gần hơn.");
+    }
+  });
+  draw();
+  canvas.focus({ preventScroll: true });
+}
+
 function addReader(host, scan) {
   const panel = el("div", "photo-form");
   const brand = selector(brands, "Hãng trên máy", "Chọn hãng", scan.brand);
@@ -387,7 +624,9 @@ function addReader(host, scan) {
   const hints = el("div", "rowline wide");
   for (const opt of scan.options) {
     quick(hints, opt, () => {
-      codes.value = [...new Set([...scan.codes, opt])].join(", ");
+      codes.value = scan.alternatives
+        ? opt
+        : [...new Set([...scan.codes, opt])].join(", ");
       codes.focus();
     });
   }
@@ -424,6 +663,7 @@ function addReader(host, scan) {
     "check",
     "solid",
   );
+  cropAgain(bar, scan);
   quick(bar, "Chọn ảnh khác", () => $(".photo-input").click(), "image");
   panel.append(bar);
   host.append(panel);
@@ -503,7 +743,12 @@ function addAnswer(host, r, active) {
         el("span", "", s.replace(/^\d+\. /, "")),
       );
       ans.append(step);
-    } else if (section && r.status === "answer") {
+    } else if (
+      section &&
+      ["answer", "guide"].includes(r.status) &&
+      s.length < 90 &&
+      s.includes(" · ")
+    ) {
       ans.append(el("h3", "", s));
     } else if (
       [
@@ -536,7 +781,7 @@ function addAnswer(host, r, active) {
         "small",
         "",
         r.method === "photo_checked"
-          ? "AI và OCR đọc cùng mã. Bạn vẫn cần xác nhận trên máy."
+          ? "Hai lần đọc cho cùng mã. Bạn vẫn cần xác nhận trên máy."
           : "Đã đối chiếu thêm bằng tra cứu từ khóa.",
       ),
     );
@@ -614,9 +859,37 @@ function addAnswer(host, r, active) {
       ["confirm", "ask_brand", "uncertain"].includes(r.reading.status)
     )
       addReader(host, r.reading);
-    else if (r.reading?.status === "retake" || r.reading?.status === "conflict")
+    else if (
+      r.reading?.status === "retake" ||
+      r.reading?.status === "conflict"
+    ) {
+      if (r.reading.status === "retake") cropAgain(actions, r.reading);
       quick(actions, "Chọn lại ảnh", () => $(".photo-input").click(), "image");
-    else if (r.status === "expired" || r.status === "error")
+      if (
+        r.reading.status === "retake" &&
+        r.reading.device &&
+        !r.reading.unsupported
+      ) {
+        if (r.reading.brand) {
+          const label = [r.reading.brand, r.reading.model]
+            .filter(Boolean)
+            .join(" ");
+          quick(
+            actions,
+            "Đúng là " + label,
+            () => useSuggestion(label),
+            "check",
+          );
+        } else {
+          const which =
+            r.reading.device === "máy giặt"
+              ? ["LG", "Samsung", "Electrolux"]
+              : ["Daikin", "Panasonic"];
+          for (const label of which)
+            quick(actions, label, () => useSuggestion(label));
+        }
+      }
+    } else if (r.status === "expired" || r.status === "error")
       quick(
         actions,
         "Nhập lại câu hỏi",
@@ -628,6 +901,10 @@ function addAnswer(host, r, active) {
         },
         "edit",
       );
+    if (!warn)
+      for (const hint of (r.suggestions || []).slice(0, r.can_follow ? 2 : 3)) {
+        quick(actions, hint, () => useSuggestion(hint));
+      }
     if (actions.childElementCount) host.append(actions);
   }
   const tools = el("div", "tools");
@@ -830,7 +1107,7 @@ async function putImage(file) {
     const canvas = el("canvas");
     const scale = Math.min(
       1,
-      1280 / Math.max(image.naturalWidth, image.naturalHeight),
+      1920 / Math.max(image.naturalWidth, image.naturalHeight),
     );
     canvas.width = Math.max(1, Math.round(image.naturalWidth * scale));
     canvas.height = Math.max(1, Math.round(image.naturalHeight * scale));
@@ -838,7 +1115,7 @@ async function putImage(file) {
     ctx.fillStyle = "#fff";
     ctx.fillRect(0, 0, canvas.width, canvas.height);
     ctx.drawImage(image, 0, 0, canvas.width, canvas.height);
-    preview(canvas.toDataURL("image/jpeg", 0.94));
+    preview(imageData(canvas));
     if (!phone.matches) box.focus();
   } catch {
     message("Không đọc được ảnh. Hãy chọn ảnh khác.");
@@ -1301,13 +1578,13 @@ function help() {
     ],
     [
       "image",
-      "Gửi ảnh màn hình",
-      "Che số sê-ri và thông tin cá nhân. Chụp chính diện, kiểm tra lại mã rồi mới xác nhận. Có thể dán ảnh bằng Ctrl + V.",
+      "Chụp cả máy hoặc khoanh mã",
+      "Ảnh toàn máy giúp nhận biết loại thiết bị. Dùng Khoanh mã để chọn màn hình hoặc chụp gần. Che số sê-ri và thông tin cá nhân. Kiểm tra mã trước khi xác nhận.",
     ],
     [
       "ref",
       "Xem hướng dẫn",
-      "Dùng menu trên cùng để tìm cách sử dụng. Mở Nguồn dưới câu trả lời để đến đúng trang PDF.",
+      "Hỏi cách sử dụng ngay trong chat. Bạn có thể hỏi tiếp “vì sao?”, “nhắc lại bước trước” hoặc mở Nguồn để xem trang hướng dẫn.",
     ],
     [
       "alert",
@@ -1420,6 +1697,9 @@ root.addEventListener("click", (evt) => {
       break;
     case "image":
       $(".photo-input").click();
+      break;
+    case "crop":
+      cropImage(attachment);
       break;
     case "remove":
       preview(null);

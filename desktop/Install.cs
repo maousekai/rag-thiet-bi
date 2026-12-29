@@ -53,13 +53,44 @@ namespace NhaMinh {
                 }
             }
         }
+
+        // Tài nguyên tùy chọn của bản cá nhân. Bản trong Git không có trọng số.
+        public static string PrepareVision(string root) {
+            var assembly=Assembly.GetExecutingAssembly();
+            using (var stamp=assembly.GetManifestResourceStream("vision.id")) {
+                if(stamp==null) return "";
+                string key=Hash(stamp).Substring(0,16);
+                string folder=Piece(root,"work/scene/"+key);
+                Directory.CreateDirectory(folder);
+                if ((File.GetAttributes(folder)&FileAttributes.ReparsePoint)!=0)
+                    throw new SetupException("Thư mục nhận diện ảnh không hợp lệ.");
+                foreach (var name in new[]{"vision_model_quantized.onnx","segments.onnx","appliance.npz"}) {
+                    string dest=Piece(folder,name);
+                    string digest=Hash(Read(name));
+                    if(!File.Exists(dest)) {
+                        string stage=dest+".tmp-"+Guid.NewGuid().ToString("N");
+                        try {
+                            using(var s=Read(name))
+                            using(var f=File.Open(stage,FileMode.CreateNew,FileAccess.Write))s.CopyTo(f);
+                            if (Digest(stage)!=digest) throw new SetupException("Dữ liệu ảnh chưa trọn vẹn.");
+                            File.Move(stage,dest);
+                        } finally {
+                            if(File.Exists(stage)) File.Delete(stage);
+                        }
+                    }
+                    if ((File.GetAttributes(dest)&FileAttributes.ReparsePoint)!=0 || Digest(dest)!=digest)
+                        throw new SetupException("Bộ nhận diện ảnh đã bị thay đổi. Hãy kiểm tra thư mục "+folder);
+                }
+                return key;
+            }
+        }
         public static bool Matches(string folder) {
             if (String.IsNullOrEmpty(folder) || !Directory.Exists(folder)) return false;
             using(var zip=new ZipArchive(Read("source.zip"), ZipArchiveMode.Read)) {
                 foreach(var e in zip.Entries) {
                     string path=Piece(folder,e.FullName);
                     if (!File.Exists(path) || (File.GetAttributes(path)&FileAttributes.ReparsePoint)!=0) return false;
-                    if (e.FullName.EndsWith(".png")) {
+                    if (e.FullName.EndsWith(".png") || e.FullName.EndsWith(".npz")) {
                         if (Digest(path)!=Hash(e.Open())) return false;
                     } else {
                         var text=File.ReadAllText(path,Encoding.UTF8).Replace("\r\n","\n");
@@ -76,6 +107,7 @@ namespace NhaMinh {
         public readonly string Root;
         public readonly string UserData;
         private readonly string cache;
+        private string sceneKey="";
         public string Python { get {return Path.Combine(cache,"python.exe");} }
         public bool Configured {get{return File.Exists(Path.Combine(Root,"work","online.json"));}}
         private string ShareFile {get{return Path.Combine(Root,"work","sharing-mode.txt");}}
@@ -129,6 +161,7 @@ namespace NhaMinh {
             }
             if(!Assets.Matches(Root)) throw new SetupException("Dữ liệu chạy đã thay đổi. Hãy tải lại bản mới hoặc mở ở thư mục trống.");
             Directory.CreateDirectory(Path.Combine(Root,"work"));
+            sceneKey=Assets.PrepareVision(Root);
             if (!Directory.Exists(cache)) {
                 string staging=NewFolder(cache);
                 Assets.Extract("python.zip",staging);
@@ -159,6 +192,8 @@ namespace NhaMinh {
             si.StandardErrorEncoding=Encoding.UTF8;
             si.RedirectStandardInput=true;
             foreach(var name in new []{"PYTHONHOME","PYTHONPATH","RAG_API_URL","RAG_API_KEY","RAG_LLM","RAG_INDEX","RAG_PORT","RAG_VIEW","RAG_MODEL"}) si.EnvironmentVariables.Remove(name);
+            si.EnvironmentVariables.Remove("RAG_SCENE_KEY");
+            if (sceneKey.Length>0) si.EnvironmentVariables["RAG_SCENE_KEY"]=sceneKey;
             si.EnvironmentVariables["GRADIO_ANALYTICS_ENABLED"]="False";
             si.EnvironmentVariables["ANONYMIZED_TELEMETRY"]="False";
             si.EnvironmentVariables["PYTHONUTF8"]="1";

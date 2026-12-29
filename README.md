@@ -2,13 +2,15 @@
 
 # Nhà Mình · Trợ lý thiết bị gia dụng
 
-Nhập mã lỗi, mô tả hiện tượng hoặc gửi ảnh bảng điều khiển bằng điện thoại. Nhà Mình trả lời bằng tiếng Việt, hướng dẫn từng bước và dẫn đến trang sách của hãng trong mục **Nguồn**.
+[**Tải Nhà Mình v2 cho Windows x64**](https://github.com/maousekai/rag-thiet-bi/releases/download/v2.0.0/NhaMinh-v2.exe) · [Thông tin phát hành và SHA-256](https://github.com/maousekai/rag-thiet-bi/releases/tag/v2.0.0) · [Hướng dẫn mở lần đầu](docs/windows.md)
+
+Nhập mã lỗi, kể hiện tượng, hỏi cách dùng hoặc gửi ảnh cả máy. Nhà Mình trả lời bằng tiếng Việt, hướng dẫn từng bước và dẫn đến trang sách của hãng trong mục **Nguồn**.
 
 ## Mở web và chia sẻ bằng mã QR
 
 **Máy mới** cần có Internet. Trước khi mở, hãy [kiểm tra EXE chưa ký số và thiết lập LM Studio](docs/windows.md).
 
-1. **Trên máy Windows**, nhấp đúp [NhaMinh.exe](NhaMinh.exe).
+1. **Trên máy Windows**, mở **NhaMinh-v2.exe** tải ở trên. Bản này kèm bộ nhận loại máy và đọc màn hình. Tệp [NhaMinh.exe](NhaMinh.exe) trong mã nguồn và ZIP nộp bài không kèm trọng số.
 2. Giữ **LM Studio · Qwen 4B** và **Tìm kiếm nâng cao**. Muốn dùng trên điện thoại, chọn **Link khách**. Nếu chỉ dùng tại chỗ, chọn **Chỉ máy này**. Nhấn **Chạy đầy đủ**.
 3. **Trên máy tính**, chat mở trong Edge. Nếu đã đóng thẻ, nhấn **Mở chat trong Edge**.
 4. **Trên điện thoại hoặc máy khác**, quét mã QR hoặc mở đường dẫn lấy từ **Sao chép link**. Link khách dùng được qua 4G, không cần cùng Wi-Fi hay tài khoản. Nếu cửa sổ ghi **Link khách · Microsoft**, lần đầu có thể cần nhấn **Continue**.
@@ -19,6 +21,8 @@ Nhập mã lỗi, mô tả hiện tượng hoặc gửi ảnh bảng điều khi
 ## Thử một câu hỏi
 
 - Gõ “Máy giặt báo 4C”, chọn **Samsung** rồi mở **Nguồn · trang 47**. Nếu đã thử bước đầu mà máy vẫn báo lỗi, nhấn **Chưa hết**.
+- Gõ tiếp “Mình mở vòi rồi mà vẫn chưa hết” để chuyển bước. Có thể hỏi “Vì sao lại bị vậy?” hoặc nhờ nhắc lại bước vừa làm.
+- Gửi ảnh chụp cả máy để xác định kiểu cửa hoặc loại máy. Khi mã quá nhỏ, chọn **Khoanh mã** trên ảnh trước khi gửi hoặc chụp gần màn hình. Ảnh toàn cảnh không đủ để kết luận máy hỏng.
 - Trong trò chuyện mới, chọn **Thử ảnh mẫu**. Đối chiếu hãng **LG**, model **T2512VBTB** và mã **DE** trước khi xác nhận. Với ảnh của bạn, che số sê-ri, mã QR trên tem và thông tin cá nhân.
 - Chọn **Thiết bị của tôi** để lưu máy hay dùng. Mở **Trợ lý thiết bị → Tìm cách sử dụng** khi cần tìm một mục trong sách, chẳng hạn cách vệ sinh lồng giặt.
 
@@ -30,8 +34,8 @@ Trong **Cài đặt**, chọn mức xử lý, chế độ sáng tối, màu nh�
 
 | Mức xử lý | Câu hỏi | Ảnh |
 | --- | --- | --- |
-| Nhanh | Tra mã và từ khóa bằng BM25 | Đọc chữ trên máy bằng OCR |
-| Cân bằng | Tra cứu theo cấu hình đã cài, dùng mô hình chọn nguồn nếu có | Dùng mô hình thị giác nếu có, OCR dự phòng |
+| Nhanh | Tra mã và từ khóa bằng BM25 | Đọc chữ tại chỗ, dùng thêm bộ nhận ảnh nếu có |
+| Cân bằng | Tra cứu theo cấu hình đã cài, dùng mô hình chọn nguồn nếu có | Kết hợp nhận loại máy, đọc ký tự và mô hình thị giác khi cần |
 | Soát kỹ | Đối chiếu thêm với kết quả tìm theo từ khóa | So sánh mô hình thị giác với OCR nếu có cả hai, yêu cầu kiểm tra lại khi mã khác nhau |
 
 Mọi mức đều ưu tiên cảnh báo và chờ xác nhận mã đọc từ ảnh. Mở **Cài đặt → Thông tin ứng dụng** để xem máy đang chạy chế độ nào và có dùng BGE-M3 hay không.
@@ -48,7 +52,7 @@ Nếu chưa mở được chat, đọc thông báo trong cửa sổ Nhà Mình. 
 
 ## Phạm vi và tài liệu
 
-Hỗ trợ **máy giặt Samsung, LG, Electrolux** và **điều hòa Panasonic, Daikin** thuộc [36 model đã đối chiếu](data/manifest.csv). Dữ liệu gồm 10 sách, 131 mã hoặc trạng thái, 152 bản ghi theo ấn bản, 29 thẻ triệu chứng và 278 đoạn văn. Số trang tính từ bìa tệp PDF.
+Hỗ trợ **máy giặt Samsung, LG, Electrolux** và **điều hòa Panasonic, Daikin** thuộc **93 model**. [Bộ gốc](data/manifest.csv) và [thư viện bổ sung](docs/tai-lieu-mo-rong.md) có 29 sách, 153 cặp hãng và mã, 597 dòng mã theo sách và 469 mục hướng dẫn. Mỗi dòng máy có phạm vi hỗ trợ riêng. Số trang tính từ bìa tệp PDF.
 
 - [Chọn cách chạy trên Windows](docs/windows.md#chọn-cách-chạy-khác) · [Chạy từ mã nguồn, kiểm thử và dựng EXE](docs/windows.md#dành-cho-người-phát-triển).
 - [Nguồn dữ liệu](docs/nguon.md) · [Giả định](ASSUMPTIONS.md) · [Quyết định an toàn](docs/adr/0001-an-toan.md) · [Rà soát mã](docs/danh-gia-ma.md).
@@ -58,6 +62,8 @@ Hỗ trợ **máy giặt Samsung, LG, Electrolux** và **điều hòa Panasonic,
 
 [Cấu hình D](docs/danh-gia.md) đạt **6/6 ngưỡng** trên Kaggle. Đúng 49/49 câu có nguồn, xử lý đúng 21/21 câu thiếu thông tin hoặc ngoài tài liệu và cảnh báo đủ 21/21 câu nguy hiểm. Đọc đúng 39/40 mã trên ảnh tổng hợp. Xem [báo cáo](results/report.md) hoặc tải [bảng đối chiếu HTML](results/dashboard.html) về mở trong trình duyệt.
 
-**Ảnh trên Internet cho kết quả thấp hơn.** Với 22 ảnh từ các trang công khai, bản Windows ở mức Cân bằng đọc đúng 11/18 ảnh có mã và yêu cầu chụp lại cả 4 ảnh không có mã. Riêng 12 ảnh bảng điều khiển, đúng 6/12. Xem [nguồn và kết quả từng lần thử](docs/anh-thuc-te.md). Luôn đối chiếu mã trước khi xác nhận.
+**Thử v2 trên ảnh khác tập phát triển.** Ở mức Cân bằng, ứng dụng nhận đúng 10/10 kiểu cửa máy giặt, 3/3 điều hòa và loại đúng 4/4 ảnh đối chứng. Đọc trọn mã ở 14/20 ảnh bảng điều khiển thật, so với 10/20 ở bản cũ. Một trong bốn ảnh không có mã bị gợi ý nhầm. Luôn kiểm tra trước khi xác nhận. [Xem phép đo, dữ liệu và giới hạn](docs/anh-v2.md).
+
+**Hội thoại v2.** Trong 46 hội thoại thử nghiệm, 99/100 lượt có đúng trang được yêu cầu và 23/23 tình huống cần dừng đã được chặn. Đây là các kịch bản phát triển có chủ đích. Kết quả Kaggle ở trên chỉ áp dụng cho bộ gốc.
 
 Các phép đo A–D dùng [notebook riêng](kaggle/kernel/run.ipynb) và [cấu hình Kaggle](kaggle/kernel/kernel-metadata.json). Chỉ điều chỉnh trên 30 câu dev. Giữ riêng 70 câu test và 40 ảnh tổng hợp cho phép đo cuối theo bản đã khóa.

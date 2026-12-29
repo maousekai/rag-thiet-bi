@@ -1,0 +1,236 @@
+[
+  {
+    "book": "ftkb25zvmv",
+    "page": 44,
+    "topic": "Máy có chế độ sưởi không",
+    "queries": [
+      "bật sưởi",
+      "máy có heat không",
+      "nút sưởi ở đâu",
+      "chuyển sang hơi nóng",
+      "muốn sưởi"
+    ],
+    "answer": "Nút MODE của dòng này chỉ có DRY để khử ẩm, COOL để làm lạnh và FAN để chạy quạt. Máy không có chế độ sưởi HEAT.",
+    "verified": 1
+  },
+  {
+    "book": "ftkb25zvmv",
+    "page": 51,
+    "topic": "Hủy chế độ chống nấm mốc tự động",
+    "queries": [
+      "hủy mold tự động",
+      "không muốn tự chạy chống mốc",
+      "bỏ tự chống mốc sau khi tắt máy"
+    ],
+    "answer": "Khi chế độ chống nấm mốc tự động đang bật, giữ MOLD thêm 2 giây. Thả tay khi biểu tượng MOLD biến mất.",
+    "verified": 1
+  },
+  {
+    "book": "ftkb25zvmv",
+    "page": 52,
+    "topic": "Dừng lần chống nấm mốc đang chạy",
+    "queries": [
+      "dừng mold đang chạy",
+      "tắt quạt chống mốc bây giờ",
+      "ngừng chu trình làm khô ngay"
+    ],
+    "answer": "Nếu máy đang chạy MOLD PROOF và bạn muốn dừng ngay chu trình này, nhấn ON/OFF trên điều khiển hai lần.",
+    "verified": 1
+  },
+  {
+    "book": "ftkb25zvmv",
+    "page": 52,
+    "topic": "Sau khi hẹn giờ tắt, máy có tự chống nấm mốc không",
+    "queries": [
+      "hẹn tắt có tự làm khô không",
+      "hẹn tắt mà mold không chạy",
+      "mold chạy bao lâu sau khi tắt máy"
+    ],
+    "answer": "Máy không chạy MOLD PROOF khi tắt bằng OFF TIMER. Khi tự chống nấm mốc sau khi dừng COOL hoặc DRY, quạt làm khô bên trong khoảng 60 phút.",
+    "verified": 1
+  },
+  {
+    "book": "fthf25xvmv",
+    "page": 51,
+    "topic": "Hủy chế độ chống nấm mốc tự động",
+    "queries": [
+      "hủy mold tự động",
+      "không muốn tự chạy chống mốc",
+      "bỏ tự chống mốc sau khi tắt máy"
+    ],
+    "answer": "Khi chế độ chống nấm mốc tự động đang bật, giữ MOLD thêm 2 giây. Thả tay khi biểu tượng MOLD biến mất.",
+    "verified": 1
+  },
+  {
+    "book": "fthf25xvmv",
+    "page": 52,
+    "topic": "Dừng lần chống nấm mốc đang chạy",
+    "queries": [
+      "dừng mold đang chạy",
+      "tắt quạt chống mốc bây giờ",
+      "ngừng chu trình làm khô ngay"
+    ],
+    "answer": "Nếu máy đang chạy MOLD PROOF và bạn muốn dừng ngay chu trình này, nhấn ON/OFF trên điều khiển hai lần.",
+    "verified": 1
+  },
+  {
+    "book": "fthf25xvmv",
+    "page": 52,
+    "topic": "Sau khi hẹn giờ tắt, máy có tự chống nấm mốc không",
+    "queries": [
+      "hẹn tắt có tự làm khô không",
+      "hẹn tắt mà mold không chạy",
+      "mold chạy bao lâu sau khi tắt máy"
+    ],
+    "answer": "Máy không chạy MOLD PROOF khi tắt bằng OFF TIMER. Khi tự chống nấm mốc sau khi dừng COOL hoặc DRY, quạt làm khô bên trong khoảng 60 phút.",
+    "verified": 1
+  },
+  {
+    "book": "ewf9025dqwb",
+    "page": 45,
+    "topic": "Khi nào thả phím lúc mở khóa trẻ em",
+    "queries": [
+      "bao giờ buông tay",
+      "giữ đến lúc nào",
+      "khi nào thả nút"
+    ],
+    "answer": "Khi mở khóa, giữ đồng thời Nhiệt Độ và Vắt đến khi màn hình hiện unL và máy phát âm báo rồi thả tay. Sách không quy định số giây.",
+    "verified": 1
+  },
+  {
+    "book": "ewf9025dqwb",
+    "page": 44,
+    "topic": "Hủy hẹn giờ sau khi đã bắt đầu",
+    "queries": [
+      "có hủy hẹn được không",
+      "bỏ lịch vừa hẹn"
+    ],
+    "answer": "Có. Nhấn Start/Pause để tạm dừng, nhấn Trì Hoãn nhiều lần đến khi hiện 0 rồi nhấn lại Start/Pause.",
+    "verified": 1
+  },
+  {
+    "book": "ewf9023p5wc",
+    "page": 20,
+    "topic": "Hủy lịch sau khi đã nhấn Bắt đầu",
+    "queries": [
+      "đang đếm ngược có hủy hẹn được không",
+      "sao không giảm được về 0"
+    ],
+    "answer": "Có thể hủy. Nhấn Bắt đầu/Tạm dừng để tạm dừng rồi dùng Mở/Tắt để tắt máy và bật lại. Sau khi đã bắt đầu, máy không cho giảm mốc hẹn về 0 bằng phím chỉnh giờ.",
+    "verified": 1
+  },
+  {
+    "book": "ewf9023p5wc",
+    "page": 20,
+    "topic": "Khi nào thả phím Hơi nước",
+    "queries": [
+      "khi nào thả tay",
+      "mấy giây là mở được"
+    ],
+    "answer": "Để mở khóa, giữ Hơi nước đến khi biểu tượng ổ khóa tắt rồi thả tay. Mốc khoảng 3 giây trong sách là lúc bật khóa.",
+    "verified": 1
+  },
+  {
+    "book": "ewf1142r9sc",
+    "page": 36,
+    "topic": "Xóa thời gian hoàn thành",
+    "queries": [
+      "có hủy hẹn giờ không",
+      "đặt nhầm giờ thì bỏ sao"
+    ],
+    "answer": "Có. Trong Menu, chọn Thời gian hoàn thành rồi nhấn phím bên trái nhiều lần đến khi hiện OFF.",
+    "verified": 1
+  },
+  {
+    "book": "ewf1142r9sc",
+    "page": 37,
+    "topic": "Khi nào thả phím OK khi mở khóa",
+    "queries": [
+      "giữ ok mấy giây",
+      "bao giờ nhả nút"
+    ],
+    "answer": "Giữ phím OK bên phải trong 3 giây theo đồng hồ đếm ngược. Khi mở khóa thành công, biểu tượng khóa trẻ em sẽ tắt.",
+    "verified": 1
+  },
+  {
+    "book": "ww90tp44dshsv",
+    "page": 119,
+    "topic": "Thêm đồ trên máy không có cửa phụ",
+    "queries": [
+      "có nhét thêm được không",
+      "quên đồ muốn thêm",
+      "thêm đồ khi không có cửa phụ"
+    ],
+    "answer": "Nếu máy hỗ trợ thêm đồ qua cửa chính, giữ Bắt đầu/Tạm dừng rồi chờ lồng dừng và cửa tự mở khóa. Nước trên 50 °C hoặc mực nước cao có thể khiến cửa không mở. Đừng cố kéo. Sau khi thêm đồ, đóng cửa rồi giữ lại Bắt đầu/Tạm dừng.",
+    "verified": 1
+  },
+  {
+    "book": "ww90tp54dshsv",
+    "page": 118,
+    "topic": "Nước nóng hoặc mực nước cao khi muốn thêm đồ",
+    "queries": [
+      "nước vẫn nóng có mở được không",
+      "đang 60 độ",
+      "bao giờ mở được cửa phụ"
+    ],
+    "answer": "Đừng cố mở cửa khi nước còn nóng. Trên 50 °C, cả cửa chính lẫn cửa AddWash đều bị khóa. Mực nước cao cũng có thể giữ cửa chính khóa. Hãy chờ máy tự nhả khóa.",
+    "verified": 1
+  },
+  {
+    "book": "ww90tp54dshsv",
+    "page": 117,
+    "topic": "Có bọt cao ở cửa AddWash",
+    "queries": [
+      "bọt tới cửa phụ rồi",
+      "kéo phần dưới cửa con được không"
+    ],
+    "answer": "Khi bọt đã dâng tới cửa AddWash, đừng mở cửa. Không kéo mép dưới làm tay cầm vì có thể kẹt ngón tay.",
+    "verified": 1
+  },
+  {
+    "book": "wa12t5360bysv",
+    "page": 30,
+    "topic": "Mở nắp làm máy tự xả và hiện CL",
+    "queries": [
+      "CL đang sáng có gỡ khóa được không",
+      "mở nắp tự xả hết nước",
+      "đang xả mà muốn tắt khóa"
+    ],
+    "answer": "Khi khóa trẻ em đang bật, nếu nắp mở 30 giây và trong lồng còn nước, máy có thể tự xả để bảo vệ trẻ. Để trẻ tránh xa máy. Không thể dừng quá trình xả hoặc tắt khóa khi màn hình còn hiện CL.",
+    "verified": 1
+  },
+  {
+    "book": "wa12t5360bysv",
+    "page": 30,
+    "topic": "Mở khóa sau khi máy xả xong",
+    "queries": [
+      "hết CL rồi bấm gì",
+      "xả xong rồi gỡ khóa sao"
+    ],
+    "answer": "Khi máy đã xả xong và không còn hiện CL, bật máy nếu cần. Giữ đồng thời Thời gian giặt và Xả trong 3 giây đến khi đèn khóa tắt. Tắt máy đơn thuần vẫn giữ khóa.",
+    "verified": 1
+  },
+  {
+    "book": "wa10cg5745bdsv",
+    "page": 79,
+    "topic": "Máy xả xong vẫn còn chế độ CL",
+    "queries": [
+      "xả xong vẫn CL",
+      "chỉ nút nguồn dùng được",
+      "hủy chế độ CL sau khi xả"
+    ],
+    "answer": "Giữ trẻ xa máy và chờ máy xả xong. Nếu sau đó máy vẫn ở chế độ CL và chỉ nút Nguồn hoạt động, dùng nút Nguồn tắt rồi bật lại máy để thoát chế độ CL.",
+    "verified": 1
+  },
+  {
+    "book": "wa10cg5745bdsv",
+    "page": 80,
+    "topic": "Tắt khóa trẻ em sau khi thoát CL",
+    "queries": [
+      "hết chữ CL rồi vẫn khóa",
+      "khi nào buông hai phím"
+    ],
+    "answer": "Khi máy đã thoát chế độ CL, giữ đồng thời Mức Nước và Giặt khoảng 3 giây đến khi đèn khóa trẻ em tắt. Không cố mở nắp.",
+    "verified": 1
+  }
+]

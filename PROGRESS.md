@@ -1,15 +1,22 @@
-# Tiến độ · 28/12/2026
+# Tiến độ · 29/12/2026
 
 ## Sử dụng
 
-Mở [NhaMinh.exe](NhaMinh.exe), chọn **Link khách** rồi **Chạy đầy đủ**. Máy mới khởi đầu ở **Chỉ máy này**. Chọn [hướng dẫn điện thoại](docs/online.md) để xem cách quét, đổi mã và dừng truy cập. Máy Windows mới cần [thiết lập](docs/windows.md) trước khi chạy LM Studio.
+Tải [NhaMinh-v2.exe](https://github.com/maousekai/rag-thiet-bi/releases/download/v2.0.0/NhaMinh-v2.exe) từ [Releases](https://github.com/maousekai/rag-thiet-bi/releases/tag/v2.0.0). Mở ứng dụng, chọn **Link khách** rồi **Chạy đầy đủ**. Máy mới khởi đầu ở **Chỉ máy này**. Chọn [hướng dẫn điện thoại](docs/online.md) để xem cách quét, đổi mã và dừng truy cập. Máy Windows mới cần [thiết lập](docs/windows.md) trước khi chạy LM Studio.
 
 - Web chat hỗ trợ sáng tối, chỉnh hiệu ứng, ba mức xử lý, xác nhận ảnh, nguồn thu gọn và lịch sử tùy chọn. Kết quả nhanh có thời gian chờ hiển thị mặc định 2,3 giây. Cảnh báo nguy hiểm bỏ qua thời gian chờ thêm.
-- Dữ liệu đã đối chiếu theo 10 ấn bản, 5 hãng, 36 model, 131 mã hoặc trạng thái, 152 bản ghi theo ấn bản, 29 thẻ triệu chứng và 278 đoạn văn. Xem [phạm vi và giả định](ASSUMPTIONS.md).
-- [Công việc phát hành](.scratch/phat-hanh/02-ung-dung-windows.md) dùng một EXE cho LM Studio, OCR, Qwen trực tiếp và Ollama. Các tệp dòng lệnh nằm trong `tools/cli`. EXE chưa ký số. Có SHA-256 và bản kê thành phần ở [desktop/checksums.json](desktop/checksums.json).
+- Ứng dụng hỗ trợ 29 sách, 5 hãng, 93 model, 153 cặp hãng và mã, 597 dòng mã theo ấn bản và 469 mục hướng dẫn. [Thư viện bổ sung](docs/tai-lieu-mo-rong.md) tách khỏi bộ 10 sách gốc. Xem [phạm vi và giả định](ASSUMPTIONS.md).
+- [Công việc phát hành](.scratch/phat-hanh/02-ung-dung-windows.md) dùng một EXE cho LM Studio, OCR, Qwen trực tiếp và Ollama. Các tệp dòng lệnh nằm trong `tools/cli`. EXE chưa ký số. Bản chứa trọng số trên Releases có SHA-256 tại [hướng dẫn Windows](docs/windows.md#kiểm-tra-sha-256). Bản gọn trong Git dùng [desktop/checksums.json](desktop/checksums.json).
 - Bản LM Studio dùng Qwen3-VL-4B Q4 và BGE-M3 Q8, chạy trên máy Windows. Mô hình trực tiếp có thể dùng GGUF. Kiểm thử Ollama thật ở máy phát triển là `NOT_RUN` vì chưa có máy chủ Ollama. Giao tiếp Ollama đã thử với máy chủ mô phỏng.
 
-## Kiểm chứng
+## Kiểm chứng v2
+
+- [Ảnh và hội thoại](docs/anh-v2.md) · Đúng loại 17/17 ảnh toàn cảnh có cả đối chứng. Đọc trọn 14/20 mã thật và gợi nhầm 1/4 ảnh âm tính. Tất cả 44 ảnh đều dừng ở bước xác nhận hoặc yêu cầu bổ sung. Xem giới hạn và dữ liệu phát triển trong báo cáo.
+- Hội thoại · Đúng 99/100 trang và chặn 23/23 lượt cần dừng trong 143 lượt thử. Kiểm tra theo danh mục đạt 10.181/10.181. Giữ nguyên bản khóa và đối soát bằng chứng thành công.
+- Windows · 500/500 ca tự động, có cả thao tác khoanh ảnh và hủy vùng chọn mô phỏng trên màn hình cảm ứng. Mở bản EXE chứa bộ nhận ảnh ở thư mục riêng, kiểm tra mã băm sau giải nén, thử OCR, xác nhận mã LG DE, nhận diện máy giặt cửa trước và tắt web thành công. Kiểm tra trên Edge với LM Studio, BGE-M3, ảnh mẫu, theo dõi bước vừa thử và khung 390 × 844. Gửi ảnh thật qua giao diện máy chủ. Thử chọn tệp tự động trong Edge bị chặn do tiện ích không có quyền đọc tệp. Không đổi quyền trình duyệt.
+- Đường khách thử trong máy với tên miền mô phỏng và web thật. Gửi 4C, chuyển bước, nhận máy cửa trên, chặn yêu cầu sau ngắt. Kiểm tra v2 qua 4G trên máy thật là `NOT_RUN`. Lần xác nhận trực tiếp bên dưới thuộc bản trước.
+
+## Kiểm chứng bản trước ngày 28/12/2026
 
 - Bộ chuẩn đạt 10/10. Bộ tự động trên Windows đạt 357/357, gồm kiểm tra cửa sổ WPF bằng QR giả, kiểm tra trình duyệt điện thoại mô phỏng và các trường hợp cảnh báo, xác nhận, mức tự xử lý.
 - Bản độc lập ở thư mục riêng đã khởi động và dừng máy chủ OCR ở cổng 7860. Cổng 7861 chạy LM Studio. Samsung 4C trả trang 47, ảnh mẫu LG DE cần xác nhận rồi trả trang 31. Kiểm thử web có chuyển bước, báo khẩn và tách hai phiên.

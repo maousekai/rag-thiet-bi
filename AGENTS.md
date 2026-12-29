@@ -22,6 +22,12 @@
 - Kiểm tra bằng `python -m pytest -q tests/test_desktop.py tests/test_guest.py tests/test_guest_ui.py tests/test_phone_ui.py tests/test_timing.py`. Bài thử Windows dùng QR giả, đọc ảnh render của cửa sổ. Ghi rõ đâu là thử mô phỏng và đâu là quét trực tiếp bằng điện thoại.
 - Khi kết quả đã khóa, dùng `python -m tools.import_evidence` để đối soát. Không huấn luyện hoặc sửa đáp án theo test. Ghi riêng thử nghiệm ảnh Internet và giới hạn của bản Windows.
 
+## Ảnh và hội thoại v2
+
+- Đọc [phép đo và giới hạn](docs/anh-v2.md) trước khi sửa nhận ảnh. Giữ 44 ảnh đã đo ngoài tập phát triển. Dùng ảnh mới có quyền sử dụng để đánh giá lần sau. Đừng đưa ảnh khách vào huấn luyện.
+- Thư viện của bản chat nằm ở `src/library`. Khi đổi nội dung hướng dẫn, kiểm tra lại chỉ mục bằng `tools.guide_vectors`, chạy `python -m tools.check_catalog --all-queries` và `python -m tools.check_dialogue`. Kiểm tra câu hỏi nối tiếp qua web.
+- Bản Git và gói nộp chỉ chứa EXE gọn. Bản Releases chứa bộ nhận ảnh có mã băm riêng. Khi phát hành theo yêu cầu, kiểm tra thành phần, quyền truy cập kho, SHA-256 sau tải lại và chế độ mặc định trên máy trống. Không đưa thư mục làm việc vào bộ cài.
+
 ## Agent skills
 
 ### Issue tracker

@@ -12,7 +12,8 @@ os.environ.setdefault("GRADIO_ANALYTICS_ENABLED", "False")
 import gradio as gr
 
 from .answer import Assistant
-from .base import BOOKS, BRANDS, ROOT
+from .base import BRANDS, ROOT
+from .catalog import BOOKS
 from .chat import Chat
 from .providers import NAMES, connect
 

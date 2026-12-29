@@ -4,25 +4,111 @@ from dataclasses import replace
 
 from PIL import ImageOps
 
-from .base import MODELS
-from .retrieve import ALL, CODES, parse_query, resolve
+from .catalog import ALL_CODES as ALL
+from .catalog import BOOKS, CODE_BOOK, DEVICE, MODELS, possible, read_request
+from .eyes import APPLIANCE, enrich, evidence
+from .led import focused
+from .retrieve import resolve
 from .vision import RETAKE, Reading, assess, local_ocr
 
 
-def on_screen(image, llm, selected, model, caption):
+def on_screen(image, llm, selected, model, caption, *, enhanced=False):
     if image is None:
         return Reading("retake", RETAKE)
-    q = parse_query(caption, selected, model)
-    if not q.books:
+    q = read_request(caption, selected, model)
+    if q.conflict or (q.device and q.brand and DEVICE[q.brand] != q.device):
         return Reading(
             "conflict",
             "Loại máy, hãng hoặc model đang chọn chưa khớp. Hãy kiểm tra lại tem máy.",
         )
     pic = ImageOps.exif_transpose(image).convert("RGB")
-    pic.thumbnail((1280, 1280))
-    raw = llm.see(pic) if llm else local_ocr(pic)
+    scene, raw, region, glyphs = evidence(pic, llm) if enhanced else ("", None, [], [])
+    trusted = raw is not None
+    if not trusted:
+        if region:
+            pic = focused(pic, region)
+            if 0 < max(pic.size) < 300:
+                factor = min(4, round(400 / max(pic.size)))
+                pic = pic.resize((pic.width * factor, pic.height * factor))
+        pic.thumbnail((1280, 1280))
+        raw = llm.see(pic) if llm else local_ocr(pic)
+    if scene == "other":
+        return enrich(Reading("retake", RETAKE), "other", [], [])
+    visual = APPLIANCE.get(scene, "")
+    stated = q.device or DEVICE.get(q.brand, "")
+    if (visual and stated and visual != stated) or (trusted and raw.get("conflict")):
+        return Reading(
+            "conflict",
+            "Ảnh và thông tin thiết bị chưa khớp. Bạn kiểm tra lại hãng và loại máy, rồi chụp riêng một thiết bị nhé.",
+        )
+    if (
+        visual
+        and trusted
+        and not q.brand
+        and not q.model
+        and not raw.get("model")
+        and raw.get("brand") in DEVICE
+        and DEVICE[raw["brand"]] != visual
+    ):
+        photo = enrich(Reading("retake", RETAKE), scene, [], [])
+        name = raw["brand"]
+        return replace(
+            photo,
+            unsupported=True,
+            message=photo.message.split(".")[0]
+            + f". Mình thấy chữ {name} nhưng hiện chưa có tài liệu cho {visual} {name}. Bạn kiểm tra lại tên hãng và model trên tem nhé.",
+        )
+    scan = interpret(raw, q, llm and not trusted)
+    if visual and scan.brand and DEVICE[scan.brand] != visual:
+        return Reading(
+            "conflict",
+            "Tên hãng trên ảnh chưa khớp với loại máy nhận được. Hãy kiểm tra tem thiết bị.",
+        )
+    if enhanced:
+        supplied = (
+            q.codes
+            if q.codes
+            and (
+                not isinstance(raw, dict) or not set(q.codes) <= set(assess(raw).codes)
+            )
+            else ()
+        )
+        photo = enrich(scan, scene, region, glyphs, typed=supplied)
+        if trusted and scan.status == "retake":
+            if raw.get("extended"):
+                full = raw["extended"]
+                return replace(
+                    photo,
+                    message=f"Mình thấy dòng mã {full}. Tài liệu hiện có chưa đủ để giải thích toàn bộ mã kèm phần sau dấu gạch ngang. Bạn giữ nguyên cả dãy khi báo cho hãng nhé.",
+                )
+            if raw.get("numeric"):
+                return replace(
+                    photo,
+                    message="Mình thấy một dãy số. Đây có thể là thời gian hoặc nhiệt độ. Bạn có thể khoanh vùng mã đang sáng hoặc kể hiện tượng của máy nhé.",
+                )
+        return photo
+    return scan
+
+
+def interpret(raw, q, llm):
     if not isinstance(raw, dict):
         return Reading("retake", RETAKE)
+    model = str(raw.get("model") or "").upper().strip()
+    if model.endswith("/SV") and model[:-3] in MODELS:
+        model = model[:-3]
+        raw = {**raw, "model": model}
+    if model in MODELS:
+        model_brand = BOOKS[MODELS[model]]["brand"]
+        if (
+            raw.get("brand")
+            and str(raw["brand"]).lower() in {b.lower() for b in DEVICE}
+            and str(raw["brand"]).lower() != model_brand.lower()
+        ):
+            return Reading(
+                "conflict",
+                "Model và tên hãng đọc được chưa khớp. Hãy đối chiếu trên tem máy.",
+            )
+        raw = {**raw, "brand": model_brand}
     # Dùng cùng cách tách mã với assess, kể cả khi ảnh mờ hoặc có nhiều ô.
     fields = raw.get("code")
     if isinstance(fields, list):
@@ -32,7 +118,7 @@ def on_screen(image, llm, selected, model, caption):
     scan = assess({**raw, "code": items}, q.brand)
     if scan.status == "conflict" or raw.get("quality") == "other":
         return scan
-    if q.device and scan.brand and not replace(q, brand=scan.brand).books:
+    if q.device and scan.brand and DEVICE[scan.brand] != q.device:
         return Reading(
             "conflict",
             "Hãng đọc từ ảnh chưa khớp với loại máy bạn mô tả. Hãy kiểm tra lại tem máy.",
@@ -43,7 +129,11 @@ def on_screen(image, llm, selected, model, caption):
             "Model đọc từ ảnh chưa khớp với thiết bị bạn chọn. Hãy kiểm tra lại tem hoặc bỏ chọn thiết bị rồi chụp lại.",
         )
     # So sánh với thiết bị người dùng chọn trước khi loại model ngoài danh mục.
-    if scan.model not in MODELS or (llm and raw.get("quality") == "uncertain"):
+    if (
+        q.model
+        or scan.model not in MODELS
+        or (llm and raw.get("quality") == "uncertain")
+    ):
         scan = replace(scan, model=q.model)
     if llm and scan.status == "retake" and not scan.model:
         scan = replace(scan, brand=q.brand)
@@ -72,7 +162,7 @@ def on_screen(image, llm, selected, model, caption):
         and not q.brand
         and scan.brand
         and visible
-        and not any(resolve(code, scan.brand) in CODES[scan.brand] for code in visible)
+        and not any(possible(code, scan.brand) for code in visible)
     ):
         scan = assess({"code": visible})
 
@@ -116,28 +206,55 @@ def compare_scans(first, second):
         ), "rule"
     if first.codes and second.codes:
         if set(first.codes) != set(second.codes):
+            if (
+                getattr(first, "glyphs", [])
+                and len(first.codes) == len(second.codes) == 1
+            ):
+                a, b = first.codes[0], second.codes[0]
+                if a.translate(str.maketrans("IO", "10")) == b.translate(
+                    str.maketrans("IO", "10")
+                ):
+                    note = f"Hai lần đọc cho “{a}” và “{b}”. Chữ I và số 1 hoặc chữ O và số 0 có cùng nét trên màn hình bảy đoạn. Hãy kiểm tra lại ký tự và hãng trước khi xác nhận."
+                    return replace(first, message=note), "same_segments"
+                note = f"Một lần đọc thấy “{a}”, lần kia thấy “{b}”. Bạn chọn đúng mã đang thấy trên máy, hoặc khoanh lại vùng hiển thị nếu chưa rõ nhé."
+                return replace(
+                    first,
+                    status="uncertain",
+                    codes=[],
+                    options=[a, b],
+                    alternatives=True,
+                    message=note,
+                ), "review"
             return Reading(
                 "conflict",
-                f"AI đọc {', '.join(first.codes)} còn OCR đọc {', '.join(second.codes)}. Hãy kiểm tra lại toàn bộ mã trên máy, chụp rõ hơn hoặc gõ mã kèm hãng.",
+                f"Lần đầu thấy {', '.join(first.codes)}, lần đối chiếu thấy {', '.join(second.codes)}. Hãy kiểm tra lại toàn bộ mã trên máy, chụp rõ hơn hoặc gõ mã kèm hãng.",
             ), "rule"
         # Đọc trùng mã không đủ để chọn hộ hãng khi đã yêu cầu xem tem.
         if first.status == "ask_brand":
             return first, "photo_checked"
         return replace(first, model=first.model or second.model), "photo_checked"
     return replace(
-        first, message="Chưa đối chiếu được bằng OCR. " + first.message
+        first, message="Lần đọc thứ hai chưa đủ rõ. " + first.message
     ), "rule"
 
 
 def omitted_risk(reading, values, brand, docs):
-    if not reading or len(reading.codes) < 2:
+    if not reading:
+        return False
+    shown = (
+        reading.options if getattr(reading, "alternatives", False) else reading.codes
+    )
+    if not shown or not values or not brand:
         return False
     original = reading.brand or brand
+    book = MODELS.get(reading.model)
     risk = {
         d["code"]
-        for d in docs
-        if d["kind"] == "code" and d["brand"] == original and d["danger"]
+        for d in CODE_BOOK.values()
+        if d["danger"]
+        and (not original or d["brand"] == original)
+        and (not book or d["book"] == book)
     }
-    observed = {resolve(code, original) for code in reading.codes}
+    observed = {resolve(code, original) for code in shown}
     confirmed = {resolve(code, brand) for code in values}
     return bool((observed & risk) - (confirmed if original == brand else set()))

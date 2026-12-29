@@ -288,6 +288,9 @@ class Handler(BaseHTTPRequestHandler):
     server_version = "NhaMinh"
     sys_version = ""
     protocol_version = "HTTP/1.0"
+    # Gửi chung tiêu đề và nội dung ngắn trước khi đóng kết nối, kể cả
+    # khi từ chối ảnh vượt dung lượng trên Windows.
+    wbufsize = 16_384
 
     def log_message(self, *args):
         return

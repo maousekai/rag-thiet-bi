@@ -170,6 +170,15 @@ class Desktop:
                     "Không tải được BGE-M3. Kiểm tra mạng hoặc bỏ chọn tìm kiếm nâng cao."
                 ) from None
             self.check()
+            from tools import download_scene
+
+            try:
+                download_scene.prepare(progress=self.note)
+            except (requests.RequestException, ValueError, OSError, RuntimeError):
+                self.note(
+                    "Chưa tải được bộ nhận diện toàn máy. Bạn vẫn có thể tra mã hoặc gửi ảnh cận cảnh."
+                )
+            self.check()
         if self.mode == "gguf":
             import truststore
 
