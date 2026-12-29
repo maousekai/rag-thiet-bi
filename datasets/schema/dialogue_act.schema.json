@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nhaminh.local/schemas/dialogue_act.schema.json",
+  "title": "Bilingual Dialogue Act and Intent Sample",
+  "description": "Standardized multi-turn dialogue act sample for EN/VI/Code-mixed follow-up understanding.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "split",
+    "lang",
+    "intent",
+    "text",
+    "source_type",
+    "license"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^ACT-[0-9]{4}$"
+    },
+    "split": {
+      "type": "string",
+      "enum": ["train", "dev", "eval_v3"]
+    },
+    "lang": {
+      "type": "string",
+      "enum": ["vi", "en", "mixed"]
+    },
+    "intent": {
+      "type": "string",
+      "enum": [
+        "next",
+        "repeat",
+        "why",
+        "risk",
+        "solved",
+        "handoff",
+        "source",
+        "all",
+        "device_identity",
+        "greeting",
+        "usage_guide",
+        "new_issue"
+      ]
+    },
+    "device_type": {
+      "type": "string",
+      "enum": ["", "washing_machine", "air_conditioner"]
+    },
+    "brand": {
+      "type": "string",
+      "enum": ["", "Samsung", "LG", "Electrolux", "Panasonic", "Daikin"]
+    },
+    "text": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 400
+    },
+    "source_type": {
+      "type": "string",
+      "enum": [
+        "curated_bilingual",
+        "amazon_appliances",
+        "myfixit_public",
+        "dialogue_challenges_derived"
+      ]
+    },
+    "license": {
+      "type": "string",
+      "minLength": 2
+    }
+  }
+}

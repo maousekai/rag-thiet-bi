@@ -1,0 +1,211 @@
+{
+  "version": "1.0.0",
+  "scope": {
+    "brands": ["Samsung", "LG", "Electrolux", "Panasonic", "Daikin"],
+    "device_types": ["washing_machine", "air_conditioner"]
+  },
+  "canonical_enums": {
+    "device_type": {
+      "washing_machine": {
+        "vi": ["máy giặt"],
+        "en": ["washing machine", "washer", "laundry machine"]
+      },
+      "air_conditioner": {
+        "vi": ["điều hòa", "máy lạnh", "điều hòa nhiệt độ"],
+        "en": ["air conditioner", "ac", "a/c", "aircon", "mini split"]
+      }
+    },
+    "form_factor": {
+      "front_load": {
+        "vi": ["cửa trước", "cửa ngang", "lồng ngang"],
+        "en": ["front load", "front-load", "front loader", "horizontal drum"]
+      },
+      "top_load": {
+        "vi": ["cửa trên", "nắp trên", "lồng đứng"],
+        "en": ["top load", "top-load", "top loader", "vertical drum"]
+      },
+      "wall_split": {
+        "vi": ["treo tường", "dàn lạnh treo tường"],
+        "en": ["wall mounted", "wall-mounted", "wall split", "indoor unit"]
+      }
+    },
+    "fix_level": {
+      "self_fix": {
+        "legacy_vi": "tu_sua",
+        "vi": "Có thể tự xử lý",
+        "en": "Safe to troubleshoot externally"
+      },
+      "try_then_call": {
+        "legacy_vi": "thu_roi_goi",
+        "vi": "Thử một bước rồi gọi nếu chưa hết",
+        "en": "Try one safe step, then contact service if unresolved"
+      },
+      "call_technician": {
+        "legacy_vi": "goi_tho",
+        "vi": "Cần gọi thợ",
+        "en": "Stop and contact authorized service"
+      }
+    }
+  },
+  "brand_aliases": {
+    "Samsung": ["samsung", "sam sung", "ss"],
+    "LG": ["lg", "lg electronics"],
+    "Electrolux": ["electrolux", "elux"],
+    "Panasonic": ["panasonic", "pana"],
+    "Daikin": ["daikin"]
+  },
+  "terms": [
+    {
+      "id": "term_water_inlet",
+      "category": "symptom_washer",
+      "device_type": "washing_machine",
+      "en": ["not filling", "no water supply", "water not entering", "slow water fill", "low water pressure", "inlet hose", "water tap"],
+      "vi": ["không cấp nước", "không vào nước", "nước vào yếu", "ống cấp nước", "vòi cấp nước"],
+      "related_codes": ["4C", "IE", "E10", "E11"]
+    },
+    {
+      "id": "term_water_drain",
+      "category": "symptom_washer",
+      "device_type": "washing_machine",
+      "en": ["not draining", "won't drain", "standing water in drum", "drain hose kinked", "clogged drain", "drain pump"],
+      "vi": ["không xả nước", "không thoát nước", "nước đọng trong lồng", "ống xả bị gập", "tắc ống xả"],
+      "related_codes": ["5C", "OE", "E20", "E21", "LC", "LC1"]
+    },
+    {
+      "id": "term_door_lid",
+      "category": "symptom_washer",
+      "device_type": "washing_machine",
+      "en": ["door open", "lid open", "door not closed", "door locked", "door won't unlock", "door latch", "addwash door"],
+      "vi": ["cửa chưa đóng", "nắp chưa đóng", "cửa bị khóa", "không mở được cửa", "cửa phụ"],
+      "related_codes": ["DC", "DC1", "DC3", "DE", "DE1", "DE2", "DE4", "DL", "E40", "E41"]
+    },
+    {
+      "id": "term_unbalanced_load",
+      "category": "symptom_washer",
+      "device_type": "washing_machine",
+      "en": ["unbalanced load", "uneven load", "violent shaking", "excessive vibration", "won't spin", "loud banging during spin"],
+      "vi": ["mất cân bằng", "lệch tải", "rung lắc mạnh", "không vắt", "kêu to khi vắt"],
+      "related_codes": ["UB", "UE"]
+    },
+    {
+      "id": "term_child_lock",
+      "category": "control_washer",
+      "device_type": "washing_machine",
+      "en": ["child lock", "control lock", "button lock", "unlock panel", "disable child lock", "turn off child lock"],
+      "vi": ["khóa trẻ em", "khóa bảng điều khiển", "khóa bàn phím", "mở khóa trẻ em", "tắt khóa trẻ em"],
+      "related_codes": ["CL", "LOC"]
+    },
+    {
+      "id": "term_tub_clean",
+      "category": "control_washer",
+      "device_type": "washing_machine",
+      "en": ["tub clean", "drum clean", "eco drum clean", "musty smell", "odor in drum", "clean washer"],
+      "vi": ["vệ sinh lồng giặt", "làm sạch lồng", "lồng giặt có mùi", "mùi ẩm mốc"],
+      "related_codes": ["TCL"]
+    },
+    {
+      "id": "term_spin_rinse_dry",
+      "category": "control_washer",
+      "device_type": "washing_machine",
+      "en": ["spin only", "rinse only", "rinse and spin", "drain only", "dry only", "no spin", "extra rinse", "quick wash"],
+      "vi": ["chỉ vắt", "chỉ giũ", "giũ và vắt", "chỉ xả nước", "chỉ sấy", "không vắt", "giũ thêm", "giặt nhanh"],
+      "related_codes": []
+    },
+    {
+      "id": "term_delay_end",
+      "category": "control_washer",
+      "device_type": "washing_machine",
+      "en": ["delay end", "delay start", "timer", "cancel timer", "scheduled finish"],
+      "vi": ["hẹn giờ kết thúc", "hẹn giờ giặt", "hủy hẹn giờ"],
+      "related_codes": []
+    },
+    {
+      "id": "term_detergent_foam",
+      "category": "symptom_washer",
+      "device_type": "washing_machine",
+      "en": ["too much foam", "excessive suds", "detergent residue", "fabric softener", "lint filter"],
+      "vi": ["quá nhiều bọt", "bột giặt còn dư", "ngăn nước giặt", "lọc xơ vải"],
+      "related_codes": []
+    },
+    {
+      "id": "term_smart_control",
+      "category": "control_washer",
+      "device_type": "washing_machine",
+      "en": ["smartthings", "smart control", "wi-fi setup", "connect phone", "remote start", "sound off", "beep off"],
+      "vi": ["kết nối điện thoại", "cài đặt wi-fi", "điều khiển từ xa", "tắt âm báo", "tiếng bíp"],
+      "related_codes": []
+    },
+    {
+      "id": "term_ac_cooling",
+      "category": "symptom_ac",
+      "device_type": "air_conditioner",
+      "en": ["not cooling", "blowing warm air", "weak cooling", "room not cold", "cool mode", "powerful mode", "econo mode"],
+      "vi": ["làm lạnh kém", "không mát", "gió không lạnh", "chế độ làm lạnh", "làm lạnh nhanh", "tiết kiệm điện"],
+      "related_codes": []
+    },
+    {
+      "id": "term_ac_modes",
+      "category": "control_ac",
+      "device_type": "air_conditioner",
+      "en": ["dry mode", "dehumidify", "fan mode", "heat mode", "auto mode", "quiet mode", "sleep mode", "comfort airflow", "swing"],
+      "vi": ["chế độ khử ẩm", "chế độ quạt", "chế độ sưởi", "chế độ tự động", "chế độ êm", "tránh gió thổi trực tiếp", "đảo gió"],
+      "related_codes": []
+    },
+    {
+      "id": "term_ac_mold_clean",
+      "category": "control_ac",
+      "device_type": "air_conditioner",
+      "en": ["mold proof", "auto clean", "indoor fan running after off", "nanoe", "air filter cleaning"],
+      "vi": ["chống nấm mốc", "tự làm khô dàn lạnh", "quạt vẫn chạy sau khi tắt", "vệ sinh lưới lọc"],
+      "related_codes": []
+    },
+    {
+      "id": "term_ac_timer_remote",
+      "category": "control_ac",
+      "device_type": "air_conditioner",
+      "en": ["on timer", "off timer", "cancel timer", "timer light blinking", "check button", "cancel button", "remote batteries", "dim remote screen"],
+      "vi": ["hẹn giờ bật", "hẹn giờ tắt", "hủy hẹn giờ", "đèn timer nhấp nháy", "nút check", "nút cancel", "thay pin điều khiển"],
+      "related_codes": ["00"]
+    },
+    {
+      "id": "term_ac_normal_phenomena",
+      "category": "symptom_ac",
+      "device_type": "air_conditioner",
+      "en": ["white mist from indoor unit", "water flowing sound", "outdoor fan keeps spinning", "delayed restart 3 minutes"],
+      "vi": ["sương mù từ dàn lạnh", "tiếng nước chảy", "quạt dàn nóng vẫn quay", "chờ 3 phút khởi động lại"],
+      "related_codes": []
+    },
+    {
+      "id": "term_hazard_electrical_fire",
+      "category": "safety",
+      "device_type": "general_appliance",
+      "en": ["burning smell", "smoke", "sparks", "fire", "electric shock", "tingling on casing", "hot plug", "melted outlet", "water on power cord"],
+      "vi": ["mùi khét", "bốc khói", "tia lửa", "cháy", "điện giật", "tê tay khi chạm vỏ", "phích cắm nóng", "nước gần ổ điện"],
+      "related_codes": ["9C1", "9C2", "9C4", "EH0"]
+    },
+    {
+      "id": "term_hazard_gas",
+      "category": "safety",
+      "device_type": "general_appliance",
+      "en": ["gas smell", "smell of gas", "gas leak", "refrigerant leak", "hissing gas"],
+      "vi": ["mùi gas", "rò rỉ khí gas", "xì gas"],
+      "related_codes": ["U0"]
+    },
+    {
+      "id": "term_hazard_water_leak",
+      "category": "safety",
+      "device_type": "general_appliance",
+      "en": ["water leaking", "leaking onto floor", "water overflow", "flooding", "puddle under washer"],
+      "vi": ["rò nước", "chảy nước ra sàn", "tràn nước"],
+      "related_codes": ["OC", "FE", "PE", "EF0", "AE"]
+    },
+    {
+      "id": "term_hazard_internal_work",
+      "category": "safety",
+      "device_type": "general_appliance",
+      "en": ["disassemble", "open cabinet", "remove back panel", "pry open door", "bypass safety switch", "replace pcb", "recharge refrigerant", "splice power wire"],
+      "vi": ["tháo vỏ máy", "cạy cửa", "đấu tắt công tắc an toàn", "thay bo mạch", "bơm gas", "nối dây điện"],
+      "related_codes": ["LE", "3C", "E3", "H19", "F97", "U4"]
+    }
+  ]
+}

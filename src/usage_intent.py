@@ -2,6 +2,7 @@
 
 import re
 
+from .bilingual_nlu import usage_hints
 from .dialogue import clean
 
 
@@ -214,7 +215,7 @@ def washing(t):
         r"\b(?:mui (?:am |hoi )?moc|long .{0,12}co mui|may giat .{0,10}hoi)\b", t
     ):
         return ("Lồng giặt có mùi", "Bao lâu vệ sinh lồng giặt")
-    return ()
+    return usage_hints(t, "máy giặt")
 
 
 def air(t):
@@ -276,7 +277,7 @@ def air(t):
         return ("Hủy hẹn giờ",)
     if re.search(r"\bdong ho\b", t):
         return ("Chỉnh đồng hồ điều khiển",)
-    return ()
+    return usage_hints(t, "điều hòa")
 
 
 def select_usage(text, kind, prior, rows):

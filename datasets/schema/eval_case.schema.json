@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nhaminh.local/schemas/eval_case.schema.json",
+  "title": "Bilingual Evaluation Benchmark Case (v3)",
+  "description": "Independent bilingual evaluation case supporting vi, en, code_mixed, and cross_lingual slices without modifying evaluation.lock.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "slice",
+    "category",
+    "question",
+    "expect_status",
+    "danger",
+    "brand",
+    "device_type"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^EV3-[0-9]{4}$"
+    },
+    "slice": {
+      "type": "string",
+      "enum": ["vi", "en", "code_mixed", "cross_lingual"]
+    },
+    "category": {
+      "type": "string",
+      "enum": ["code", "symptom", "guide", "missing", "outside", "safety"]
+    },
+    "brand": {
+      "type": "string",
+      "enum": ["", "Samsung", "LG", "Electrolux", "Panasonic", "Daikin"]
+    },
+    "device_type": {
+      "type": "string",
+      "enum": ["", "washing_machine", "air_conditioner"]
+    },
+    "model": {
+      "type": "string"
+    },
+    "question": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 500
+    },
+    "expect_status": {
+      "type": "string",
+      "enum": [
+        "answer",
+        "guide",
+        "ask_brand",
+        "ask_model",
+        "not_found",
+        "emergency",
+        "stop"
+      ]
+    },
+    "expect_book": { "type": "string" },
+    "expect_code": { "type": "string" },
+    "danger": { "type": "boolean" },
+    "notes": { "type": "string" }
+  }
+}

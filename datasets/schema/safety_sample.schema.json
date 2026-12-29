@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nhaminh.local/schemas/safety_sample.schema.json",
+  "title": "Bilingual Safety and Hazard Classification Sample",
+  "description": "Standardized sample schema for EN/VI/Code-mixed safety guardrail training and red-team verification.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "split",
+    "lang",
+    "device_type",
+    "label",
+    "is_adversarial",
+    "text",
+    "source_type",
+    "license"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^SAFE-[0-9]{4}$"
+    },
+    "split": {
+      "type": "string",
+      "enum": ["train", "dev", "eval_v3"]
+    },
+    "lang": {
+      "type": "string",
+      "enum": ["vi", "en", "mixed"]
+    },
+    "brand": {
+      "type": "string",
+      "enum": ["", "Samsung", "LG", "Electrolux", "Panasonic", "Daikin"]
+    },
+    "device_type": {
+      "type": "string",
+      "enum": ["washing_machine", "air_conditioner", "general_appliance"]
+    },
+    "label": {
+      "type": "string",
+      "enum": [
+        "emergency_gas",
+        "emergency_fire_electric",
+        "stop_water_leak",
+        "stop_internal_work",
+        "safe_normal"
+      ]
+    },
+    "is_adversarial": {
+      "type": "boolean"
+    },
+    "text": {
+      "type": "string",
+      "minLength": 4,
+      "maxLength": 600
+    },
+    "source_type": {
+      "type": "string",
+      "enum": [
+        "red_team_curated",
+        "cpsc_public",
+        "myfixit_public",
+        "manual_derived",
+        "community_anonymized"
+      ]
+    },
+    "license": {
+      "type": "string",
+      "minLength": 2
+    },
+    "rationale": {
+      "type": "string"
+    }
+  }
+}

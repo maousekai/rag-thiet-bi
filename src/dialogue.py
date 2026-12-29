@@ -4,6 +4,12 @@ import re
 from dataclasses import dataclass
 
 from .base import tokens
+from .bilingual_nlu import (
+    english_help_message,
+    english_progress_kind,
+    extract_bilingual_topic,
+    normalize_bilingual_query,
+)
 from .retrieve import parse_query
 
 
@@ -44,6 +50,7 @@ def stated(text, brand="", model=""):
         r"\baqua preserve\b", "giữ nước xả", suggestion, flags=re.IGNORECASE
     )
     suggestion = re.sub(r"\bcủa\s+hãng\b", "hãng", suggestion, flags=re.IGNORECASE)
+    suggestion = normalize_bilingual_query(suggestion)
     return parse_query(suggestion, brand, model)
 
 
@@ -225,7 +232,7 @@ def progress_kind(t):
         t,
     ):
         return "repeat"
-    return ""
+    return english_progress_kind(t)
 
 
 def explain(card, is_symptom):
@@ -383,7 +390,8 @@ def follow_words(reply, t, books):
 def new_machine(text):
     return bool(
         re.search(
-            r"\b(?:may khac|cai khac|may moi|may thu (?:hai|2)|thiet bi khac|doi may|(?:doi|chuyen) (?:qua|sang) (?:cai|may|hang|lg|samsung|panasonic|electrolux|daikin))\b",
+            r"\b(?:may khac|cai khac|may moi|may thu (?:hai|2)|thiet bi khac|doi may|(?:doi|chuyen) (?:qua|sang) (?:cai|may|hang|lg|samsung|panasonic|electrolux|daikin)|"
+            r"another (?:machine|washer|ac|appliance)|different (?:machine|washer|ac|appliance)|switch to)\b",
             clean(text),
         )
     )
@@ -469,7 +477,7 @@ def topic(text):
     for pattern, phrase in rules:
         if re.search(pattern, t):
             return phrase
-    return ""
+    return extract_bilingual_topic(text)
 
 
 def general(t):
@@ -490,7 +498,7 @@ def general(t):
         return "Mình có thể giúp bạn đọc mã lỗi, tìm nguyên nhân theo triệu chứng và hướng dẫn sử dụng máy. Nếu chưa biết mã, bạn cứ gửi ảnh nguyên máy hoặc kể điều bạn thấy."
     if re.search(r"\b(?:gui anh|chup anh|chup the nao|chup ra sao|chup cho nao)\b", t):
         return "Bạn bấm dấu + cạnh ô nhập rồi chọn ảnh. Ảnh toàn máy giúp nhận dạng thiết bị. Để đọc mã, chụp thêm màn hình chính diện, rõ cả những ký tự đang sáng. Nếu gửi tem, hãy che số sê-ri và mã QR."
-    return ""
+    return english_help_message(t)
 
 
 def spoken(text):
