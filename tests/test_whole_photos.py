@@ -219,3 +219,47 @@ def test_de_nguoi_dung_chon_khi_hai_cach_doc_khac_nhau(monkeypatch):
         {"action": "confirm", "previous": ans["turn"], "brand": "LG", "codes": "IE"}
     )
     assert ans2["danger"] and not ans2["can_follow"] and not ans2["refs"]
+
+
+def test_mot_anh_co_ten_thiet_bi_truoc_khi_biet_hang_va_ma_may(see):
+    bot = see("washer_front")
+    a = bot.turn({"action": "photo", "image": photo(), "text": "Đây là máy gì ạ?"})
+    assert a["reading"]["name"] == "Máy giặt cửa trước"
+    assert "chụp gần" not in a["text"].lower() and "chưa đọc" not in a["text"].lower()
+    assert not a["reading"]["codes"] and not a["model"] and not a["refs"]
+    b = bot.turn({"text": "Mình không biết model", "previous": a["turn"]})
+    assert "cửa trước" in b["text"] and "hãng" in b["text"]
+    assert "model" not in b["text"].lower()
+    c = bot.turn({"text": "LG", "previous": b["turn"]})
+    assert c["status"] == "ask_detail" and "cửa trước" in c["text"]
+
+
+def test_chon_ten_thiet_bi_khong_can_hang_va_doi_kieu_cua():
+    bot = Chat(Assistant())
+    first = bot.turn({"text": "máy giặt này là loại nào", "appliance": "washer_top"})
+    assert "cửa trên" in first["text"] and not first["refs"]
+    answer = bot.turn({"text": "Samsung báo 4C", "previous": first["turn"]})
+    assert answer["refs"] and answer["refs"][0]["page"] == 47
+    conflict = bot.turn({"text": "4C", "brand": "Samsung", "appliance": "ac"})
+    assert not conflict["refs"] and not conflict["can_follow"]
+    with pytest.raises(ValueError):
+        bot.turn({"text": "4C", "appliance": "lạ"})
+
+
+def test_chon_sai_ten_thiet_bi_roi_gui_anh(see):
+    bot = see("washer_front")
+    for wrong in ("ac", "washer_top"):
+        r = bot.turn({"action": "photo", "appliance": wrong, "image": photo()})
+        assert r["reading"]["status"] == "conflict" and not r["refs"]
+        assert "cửa trước" in r["text"] and not r["can_follow"]
+    assert bot.turn({"text": "có mùi khét", "appliance": "ac", "brand": "LG"})["danger"]
+
+
+def test_he_thong_web_dung_cung_ten_thiet_bi():
+    from src.app import settings
+
+    conf = settings("bm25", "none")
+    assert conf["appliances"]["washer_top"] == "Máy giặt cửa trên"
+    assert conf["kinds"]["Samsung"] == "washer"
+    assert conf["kinds"]["Daikin"] == "ac"
+    assert set(conf["forms"]) == {m for items in conf["models"].values() for m in items}

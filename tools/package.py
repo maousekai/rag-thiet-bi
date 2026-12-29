@@ -18,10 +18,13 @@ FEATURES = {
 FIXED = [
     *FEATURES,
     "src/library/extra_manuals.json",
+    "src/library/devices.json",
     "src/library/followups.json",
     "src/library/usage.json",
     "desktop/NOTICE-CLIP.txt",
     "docs/appliances.csv",
+    "docs/devices-v21.csv",
+    ".scratch/trai-nghiem/02-ten-thiet-bi.md",
     "docs/panels.csv",
     "docs/dialogue-challenges.json",
     ".scratch/trai-nghiem/01-hoi-thoai-va-anh.md",

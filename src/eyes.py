@@ -9,6 +9,7 @@ from .base import BRANDS
 from .catalog import ALL_CODES, BOOKS, CODE_BOOK, MODELS, possible
 from .led import display_signals
 from .llm import decode
+from .products import on_label, verified_book
 from .scene import SCENES, identify
 from .vision import Reading, _engine
 
@@ -41,6 +42,8 @@ HINTS = {
 @dataclass
 class Photo(Reading):
     scene: str = ""
+    name: str = ""
+    product: str = ""
     region: list = field(default_factory=list)
     device: str = ""
     form: str = ""
@@ -59,6 +62,8 @@ def inspect_text(image):
         return {}
     array = np.asarray(image.convert("RGB"))[:, :, ::-1].copy()
     result, _ = _engine()(array, use_cls=False)
+    detected = on_label((s, float(score)) for _, s, score in result or [])
+    printed = next(iter(detected)) if len(detected) == 1 else ""
     fields = [
         (re.sub("[^A-Z0-9-]", "", s.upper()), float(score))
         for _, s, score in result or []
@@ -88,6 +93,8 @@ def inspect_text(image):
         for m in MODELS
         if c > 0.76 and re.sub("-", "", m) in s.replace("-", "")
     }
+    if printed and not verified_book(printed):
+        models.clear()
     if len(models) == 1:
         brands.add(BOOKS[MODELS[next(iter(models))]]["brand"])
     return {
@@ -99,7 +106,8 @@ def inspect_text(image):
             )
         ),
         "extended": extra,
-        "conflict": len(brands) > 1 or len(models) > 1,
+        "conflict": len(brands) > 1 or len(models) > 1 or len(detected) > 1,
+        "product": printed if not verified_book(printed) else "",
     }
 
 
@@ -159,6 +167,8 @@ def evidence(image, llm):
     ):
         visual = {}
     raw = {**visual, "quality": "clear", "code": [s.text for s in lights]}
+    if visual.get("product"):
+        return scene, {**raw, "code": []}, [], []
     if visual.get("extended"):
         return scene, {**raw, "code": []}, [], []
     if numeric:
@@ -196,16 +206,20 @@ def enrich(scan, scene, region, glyphs, *, typed=()):
         txt = f"Mình thấy {name} trong ảnh."
         if predicted:
             txt += f" Bạn kiểm tra giúp mình có đúng là {predicted} không nhé."
-        txt += (
-            "\n"
-            + ("Mình chưa đọc được mã lỗi. " if scene != "tag" else "")
-            + HINTS[scene]
-        )
         if device:
+            if not predicted:
+                txt += (
+                    " Bạn biết hãng máy không? Nếu chưa rõ, cứ mô tả điều bạn muốn hỏi."
+                )
+            elif not scan.model:
+                txt += " Bạn có thể hỏi tiếp mà chưa cần mã máy."
+            if scene == "remote":
+                txt += " Nếu máy nháy đèn, bạn cho biết đèn nào đang nháy nhé."
+        else:
             txt += (
-                "\nBạn cũng có thể nhắn hãng và mô tả hiện tượng, chẳng hạn “nước vẫn còn trong lồng”."
-                if device == "máy giặt"
-                else "\nBạn cũng có thể nhắn hãng và điều bạn muốn hỏi."
+                "\n"
+                + ("Mình chưa đọc được mã lỗi. " if scene != "tag" else "")
+                + HINTS[scene]
             )
         data["message"] = txt
     elif scan.status == "retake" and scene == "other":
@@ -227,7 +241,7 @@ def enrich(scan, scene, region, glyphs, *, typed=()):
         if glyphs and glyphs != scan.codes and len(glyphs) == len(scan.codes):
             msg += " Trên màn hình bảy đoạn, chữ I và số 1 hoặc chữ O và số 0 có thể trông giống nhau."
         data["message"] = msg + (
-            " Hãy kiểm tra hãng, model và mã trước khi xác nhận."
+            " Bạn kiểm tra hãng và mã hiển thị trước khi xác nhận nhé."
             if scan.brand
             else " Bạn chọn hãng rồi xác nhận mã giúp mình nhé."
         )
@@ -237,6 +251,7 @@ def enrich(scan, scene, region, glyphs, *, typed=()):
     return Photo(
         **data,
         scene=scene,
+        name=SCENES[scene].capitalize() if device else "",
         device=device,
         form=FORM.get(scene, ""),
         region=region,

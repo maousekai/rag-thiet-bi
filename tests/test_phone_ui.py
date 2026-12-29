@@ -205,3 +205,46 @@ assert.equal(calls.length, 0);
 await submit("");
 assert.deepEqual(sent(), [0, 0, 1000, 500]);
 """)
+
+
+def test_dien_thoai_chon_ten_khong_biet_ma_va_mo_dung_pdf():
+    phone(r"""
+const elements = [];
+context.Option=class {constructor(label,value){this.label=label;this.value=value;}};
+context.URL=URL;
+context.document.createElement = tag => {
+  const n=node(); elements.push(n); n.tag=tag;
+  n.options=[]; n.add=opt=>n.options.push(opt);
+  n.setAttribute=(k,v)=>n[k]=v;
+  n.showModal=()=>n.open=true;
+  return n;
+};
+const click = {preventDefault() {}, stopPropagation() {}};
+const pick = label => elements.filter(n => n.textContent === label && n.tag==="button").pop().events.click(click);
+const tap = act=> get("#nha").events.click({target:{closest:()=>({dataset:{act}})}});
+get("dialog").close=()=>{get("dialog").open=false;};
+get("#nha").dataset.catalog=JSON.stringify({
+ models:{Samsung:["W1","W2"],Panasonic:["A1"]},forms:{W1:"top",W2:"front",A1:""},
+ appliances:{washer_front:"Máy giặt cửa trước",washer_top:"Máy giặt cửa trên",ac:"Điều hòa treo tường"},
+ kinds:{Samsung:"washer",Panasonic:"ac"},
+ products:[{scene:"washer_top",brand:"Samsung",model:"W1",title:"Máy giặt Samsung",manual_url:"https://www.samsung.com/a.pdf",pages:40,trouble:18,lookup:"W1"}]
+});
+load(); tap("choose");
+const choose=elements.find(n=>n["aria-label"]==="Tên thiết bị");
+choose.value="washer_top";choose.onchange();
+const makers=elements.find(n=>n["aria-label"]==="Hãng");
+assert.deepEqual(makers.options.map(o=>o.value),["","Samsung"]);
+pick("Sử dụng");
+await submit("Máy giặt này là loại nào");
+assert.equal(calls[0].appliance,"washer_top");
+assert.equal(calls[0].brand,"");
+assert.equal(calls[0].model,"");
+tap("choose"); pick("Tìm ảnh và hướng dẫn");
+const link=elements.find(n=>n.tag==="a"&&n.href?.endsWith("#page=18"));
+assert.equal(link.href,"https://www.samsung.com/a.pdf#page=18");
+assert.match(link.rel,/noreferrer/);
+pick("Chọn máy này");
+await submit("Máy không xả nước");
+assert.equal(calls[1].model,"W1");
+assert.equal(calls[1].brand,"Samsung");
+""")

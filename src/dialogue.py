@@ -526,6 +526,8 @@ def spoken(text):
 
 def question_for(text, reply):
     """Giữ thông tin tối thiểu để hỏi bổ sung. Không lưu câu không liên quan."""
+    if reply.status == "product":
+        return " ".join("mã " + code for code in stated(text).codes)
     if reply.status == "pending":
         return topic(text)
     if reply.status in {"ask_brand", "ask_model", "blink"}:

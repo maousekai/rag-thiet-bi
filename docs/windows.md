@@ -2,11 +2,15 @@
 
 Máy chạy ứng dụng cần Windows 10 hoặc 11 x64, .NET Framework 4.8, một thư mục có quyền ghi và Internet cho lần cài đầu. Người dùng điện thoại chỉ cần [mở link hoặc quét mã QR](online.md).
 
+## Nếu đã có Nhà Mình
+
+Khi sẵn sàng đổi phiên, nhấn **Tắt hệ thống** trước khi mở bản mới. Mã QR cũ sẽ hết hiệu lực. Trong trang chat mới, kiểm tra có nút **Nhận diện từ ảnh** và **+ → Tìm ảnh và hướng dẫn**. Xem [cách chụp khi chưa biết mã máy](anh-v21.md).
+
 ## Lần đầu trên máy mới
 
-1. Tải [NhaMinh-v2.exe](https://github.com/maousekai/rag-thiet-bi/releases/download/v2.0.0/NhaMinh-v2.exe) từ [bản phát hành v2.0.0](https://github.com/maousekai/rag-thiet-bi/releases/tag/v2.0.0). Chỉ cần tải một tệp. **EXE chưa ký số**, hãy [đối chiếu SHA-256](#kiểm-tra-sha-256) trước khi mở. Giữ nguyên các tính năng bảo vệ của Windows.
+1. Tải [NhaMinh-v2.1.exe](https://github.com/maousekai/rag-thiet-bi/releases/download/v2.1.0/NhaMinh-v2.1.exe) từ [bản phát hành v2.1.0](https://github.com/maousekai/rag-thiet-bi/releases/tag/v2.1.0). Chỉ cần tải một tệp. **EXE chưa ký số**, hãy [đối chiếu SHA-256](#kiểm-tra-sha-256) trước khi mở. Giữ nguyên các tính năng bảo vệ của Windows.
 2. Để dùng bản đầy đủ, cài [LM Studio](https://lmstudio.ai/download), mở một lần và hoàn tất thiết lập. Nếu chỉ cần tra mã trên máy, có thể bỏ qua bước này và chọn **Gọn nhẹ · OCR**.
-3. Nhấp đúp **NhaMinh-v2.exe**. Chọn **LM Studio · Qwen 4B** và bật **Tìm kiếm nâng cao**. Muốn cho người khác vào, chọn **Link khách**. Chọn **Chỉ máy này** nếu muốn giữ web trong máy.
+3. Nhấp đúp **NhaMinh-v2.1.exe**. Chọn **LM Studio · Qwen 4B** và bật **Tìm kiếm nâng cao**. Muốn cho người khác vào, chọn **Link khách**. Chọn **Chỉ máy này** nếu muốn giữ web trong máy.
 4. Nhấn **Chạy đầy đủ**. Lần đầu cần đợi tải các thành phần còn thiếu và tạo chỉ mục. Khi chat mở trong Edge, vào **Cài đặt → Thông tin ứng dụng** để kiểm tra có **LM Studio** và **BGE-M3 Q8 và BM25**.
 5. Khi chia sẻ, đợi mã QR xuất hiện trong **Nhà Mình**. Nhấn vào mã để phóng to hoặc **Lưu ảnh QR**. Điện thoại có thể quét mã hoặc mở đường dẫn lấy từ **Sao chép link**. Địa chỉ `127.0.0.1` trong Edge chỉ dùng trên máy chủ. Xem [hướng dẫn điện thoại](online.md).
 
@@ -22,17 +26,17 @@ Máy mới mặc định **Chỉ máy này**. Nhà Mình nhớ cách chia sẻ t
 
 Nếu đã có biểu tượng **Nhà Mình** trên Desktop, nhấp đúp để chạy ngay với LM Studio, tìm kiếm nâng cao và lựa chọn chia sẻ đã lưu. Nếu Nhà Mình đang chạy, thao tác này chỉ đưa cửa sổ hiện có ra trước.
 
-Trên máy khác có thể tạo lối tắt tới `NhaMinh-v2.exe` và thêm `--start` sau đường dẫn trong ô **Target**. Muốn chọn cấu hình trước khi chạy, mở trực tiếp tệp EXE. Nếu phiên trước đã bấm **Ngắt link**, hãy chọn lại **Link khách** khi muốn cấp QR mới.
+Trên máy khác có thể tạo lối tắt tới `NhaMinh-v2.1.exe` và thêm `--start` sau đường dẫn trong ô **Target**. Muốn chọn cấu hình trước khi chạy, mở trực tiếp tệp EXE. Nếu phiên trước đã bấm **Ngắt link**, hãy chọn lại **Link khách** khi muốn cấp QR mới.
 
 ## Kiểm tra SHA-256
 
-Mở PowerShell tại thư mục đã tải. Với **NhaMinh-v2.exe** (104.156.672 byte, có bộ nhận ảnh), chạy lệnh dưới đây. Kết quả phải khớp đủ 64 ký tự trong [ghi chú phát hành](https://github.com/maousekai/rag-thiet-bi/releases/tag/v2.0.0).
+Mở PowerShell tại thư mục đã tải. Với **NhaMinh-v2.1.exe** (104.203.776 byte, có bộ nhận ảnh), chạy lệnh dưới đây. Kết quả phải khớp đủ 64 ký tự trong [ghi chú phát hành](https://github.com/maousekai/rag-thiet-bi/releases/tag/v2.1.0).
 
 ```powershell
-Get-FileHash -LiteralPath .\NhaMinh-v2.exe -Algorithm SHA256
+Get-FileHash -LiteralPath .\NhaMinh-v2.1.exe -Algorithm SHA256
 ```
 
-SHA-256 của bản v2.0.0 là `fc371665c7d6327c724e94371144cc3ae2589caa90d8578564070cfada1a9e90`. Nếu khác, dừng lại và kiểm tra nguồn tải. Mã băm cho biết tệp có khớp bản công bố hay không. Tệp chưa có chữ ký số để xác thực nhà phát hành.
+SHA-256 của bản v2.1.0 là `b2722ce9aaa7397ed81cd0bdbaf90914f378313e95797f13890fbb760f0d06ad`. Nếu khác, dừng lại và kiểm tra nguồn tải. Mã băm cho biết tệp có khớp bản công bố hay không. Tệp chưa có chữ ký số để xác thực nhà phát hành.
 
 **Bản nguồn và ZIP nộp bài** chứa [NhaMinh.exe](../NhaMinh.exe) nhỏ hơn. Bản này có mã băm riêng tại `exe_sha256` trong [desktop/checksums.json](../desktop/checksums.json), không dùng để đối chiếu tệp từ Releases. Khi bật tìm kiếm nâng cao, ứng dụng có thể tải CLIP nếu thiếu. Chỉ tải CLIP sẽ thiếu hai mô hình đã huấn luyện. Muốn có đủ khả năng nhận ảnh v2, dùng bản từ Releases.
 
@@ -87,11 +91,11 @@ Nếu cần báo sự cố, ghi cách chạy, cổng, tên mô hình và thông 
 
 ### Tự chạy và lưu QR một lần
 
-Chạy một lần với **Link khách** rồi đóng cửa sổ Nhà Mình để giữ lựa chọn đó. Mở PowerShell tại thư mục chứa EXE. Dùng `.\NhaMinh-v2.exe --start` để chạy ngay hoặc thêm `--save-qr` để lưu mã khách đầu tiên của phiên.
+Chạy một lần với **Link khách** rồi đóng cửa sổ Nhà Mình để giữ lựa chọn đó. Mở PowerShell tại thư mục chứa EXE. Dùng `.\NhaMinh-v2.1.exe --start` để chạy ngay hoặc thêm `--save-qr` để lưu mã khách đầu tiên của phiên.
 
 ```powershell
 $png = Join-Path $env:LOCALAPPDATA ("Nha-Minh-QR-" + (Get-Date -Format "yyyyMMdd-HHmmss") + ".png")
-.\NhaMinh-v2.exe --start --save-qr "$png"
+.\NhaMinh-v2.1.exe --start --save-qr "$png"
 ```
 
 Lệnh chỉ tạo **tệp PNG mới** tại thư mục có sẵn. Chọn **Chỉ máy này** hoặc **Microsoft riêng tư** thì không xuất ảnh. Nếu ứng dụng đang mở, lệnh chỉ hiện lại cửa sổ cũ. Ảnh đã lưu còn trên máy sau khi ngắt link, nhưng mã đã hết hiệu lực.
@@ -129,10 +133,10 @@ Bản thử nằm trong `work`. [Công cụ dựng](../tools/build_windows.py) k
 & $python -c "from tools.build_windows import ROOT, verify_app; verify_app((ROOT / 'NhaMinh.exe').read_bytes())"
 ```
 
-[Cách chuẩn bị ba tệp nhận ảnh](anh-v2.md#dựng-lại-bộ-nhận-ảnh) dùng cho bản phát hành. Đặt các tệp vào `work/scene` theo mã băm trong `tools/build_windows.py`, sau đó chạy lệnh dưới đây. Đặt bản có trọng số ngoài Git và ZIP nộp bài.
+[Cách chuẩn bị ba tệp nhận ảnh](anh-v21.md#tái-tạo-và-cập-nhật) dùng cho bản phát hành. Đặt các tệp vào `work/scene` theo mã băm trong `tools/build_windows.py`, sau đó chạy lệnh dưới đây. Đặt bản có trọng số ngoài Git và ZIP nộp bài.
 
 ```powershell
-& $python -m tools.build_windows --vision --out .\work\NhaMinh-v2.exe
+& $python -m tools.build_windows --vision --out .\work\NhaMinh-v2.1.exe
 ```
 
 ### Kiểm thử

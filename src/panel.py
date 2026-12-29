@@ -8,7 +8,9 @@ from .catalog import ALL_CODES as ALL
 from .catalog import BOOKS, CODE_BOOK, DEVICE, MODELS, possible, read_request
 from .eyes import APPLIANCE, enrich, evidence
 from .led import focused
+from .products import PRODUCTS
 from .retrieve import resolve
+from .scene import SCENES
 from .vision import RETAKE, Reading, assess, local_ocr
 
 
@@ -40,6 +42,36 @@ def on_screen(image, llm, selected, model, caption, *, enhanced=False):
         return Reading(
             "conflict",
             "Ảnh và thông tin thiết bị chưa khớp. Bạn kiểm tra lại hãng và loại máy, rồi chụp riêng một thiết bị nhé.",
+        )
+    if trusted and raw.get("product") in PRODUCTS:
+        product = PRODUCTS[raw["product"]]
+        expected = product["scene"]
+        if (
+            (
+                visual
+                and (
+                    visual != APPLIANCE[expected]
+                    or scene in ("washer_top", "washer_front")
+                    and expected != scene
+                )
+            )
+            or (q.brand and q.brand != product["brand"])
+            or (stated and stated != APPLIANCE[expected])
+            or (raw.get("brand") and raw["brand"] != product["brand"])
+            or q.model
+        ):
+            return Reading(
+                "conflict",
+                "Mã máy trên tem chưa khớp với thông tin khác. Hãy kiểm tra lại thiết bị.",
+            )
+        photo = enrich(Reading("retake", RETAKE), scene, [], [])
+        return replace(
+            photo,
+            product=product["model"],
+            unsupported=True,
+            name=SCENES[expected].capitalize(),
+            device=APPLIANCE[expected],
+            message=f"Mình đọc được mã {product['model']}. Bạn đối chiếu trên tem trước khi mở tài liệu nhé.",
         )
     if (
         visual
