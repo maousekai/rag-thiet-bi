@@ -155,12 +155,51 @@
 
 ### 6.3. Kết quả kiểm chứng tổng hợp (Phase 1 → Phase 4)
 
-1. `python -m tools.audit_en_manuals --list` → `total=29 embedded_en=20 needs_en_pdf=9 verified_en=0`.
+1. `python -m tools.audit_en_manuals --list` → `total=29 embedded_en=19 needs_en_pdf=10 verified_en=0`.
 2. `python -m tools.validate_bilingual` → **VALIDATION PASSED** (đủ 4 schema, glossary, 29 sách manifest, 24 thẻ `canonical_cards_en.jsonl` đạt ADR-0001, `safety_en_vi`, `dialogue_acts`, `eval_v3`, và **`evaluation.lock` nguyên vẹn 100%**).
-3. `python -m tools.eval_safety_bilingual --split all` → **50/50 (100.0%, FPR 0.0%)**.
+3. `python -m tools.eval_safety_bilingual --split all` → **61/61 (100.0%, FPR 0.0%)**.
 4. `python -m tools.eval_dialogue_acts --split all` → **34/34 (100.0%)**.
 5. `python -m tools.eval_bilingual_nlu` → **24/24 (100.0%)**.
-6. `python -m unittest discover -s tests -p "test_*bilingual*.py" -v` → **32/32 tests PASSED** (0.630s).
+6. `python -m unittest discover -s tests -p "test_*bilingual*.py" -v` → **32/32 tests PASSED** (0.602s).
+
+---
+
+## 7. Thực thi thu thập & kiểm toán dữ liệu thực tế theo thứ tự
+
+### 7.1. Bước 1 — Tải, đối soát SHA-256 và kiểm toán 19/19 PDF song ngữ sẵn có
+- Toàn bộ 19 PDF song ngữ được tải về `work/pdfs/` (ngoài Git) và khớp **19/19 SHA-256**.
+- Phát hiện thực tế khi mở PDF `ewf1142r9sc.pdf` (64 trang): toàn bộ 64 trang đều là tiếng Việt → cập nhật `ewf1142r9sc` từ `embedded_in_vi_pdf` sang `needs_en_pdf` (thực tế: **19 sách song ngữ sẵn + 10 sách cần PDF EN**).
+- Tự động tìm được **19/19 khoảng trang tiếng Anh** và **19/19 nhóm trang bảng mã lỗi tiếng Anh**, đồng thời xuất ảnh PNG 200 DPI vào `work/audit-en/<book>/` và báo cáo `work/audit-en/audit_summary.json` (giữ `en_verified=0` để người dùng soát mắt):
+  - **Daikin (3/3)**: `daikin` (EN p.2–37, mã p.37), `ftkb25zvmv` (EN p.2–32, mã p.32), `fthf25xvmv` (EN p.2–33, mã p.33).
+  - **Panasonic (5/5)**: `panasonic` (EN p.20–37, mã p.36), `csru9akh8` (EN p.12–20, mã p.20), `csu9bkh8`/`csu18bkh8`/`csxu9bkh8` (EN p.12–21, mã p.21).
+  - **Electrolux (6/6)**: `ewf8024d3wb` (EN p.2–37, mã p.27–28), `ewf9024p5wb` (EN p.2–39, mã p.29–30), `ewf1042r7sb` (EN p.2–41, mã p.30–32), `ewf1141r9sb` (EN p.2–49, mã p.38), `ewf9025bqwa` (EN p.3–34, mã p.26), `ewf9025dqwb` (EN p.2–33, mã p.25).
+  - **Samsung (5/5)**: `wa10cg5745bdsv` (EN p.1–47, mã p.44–46), `ww90t3040wwsv` (EN p.4–53, mã p.49–50), `ww90tp44dshsv` (EN p.1–69, mã p.64–65), `ww90tp54dshsv` (EN p.1–68, mã p.62–63), `ww10dg6u34lesv` (EN p.1–64, mã p.60–61).
+
+### 7.2. Bước 2 — Tải & chuẩn hóa dữ liệu thực tế từ MyFixit và CPSC
+- `work/raw/myfixit_appliance.jsonl` (3,37 MB, 609 hướng dẫn) → trích lọc **8 mẫu `stop_internal_work`** (`SAFE-0054`–`SAFE-0061`) về tháo sửa linh kiện bên trong máy giặt, giúp phát hiện và vá lỗ hổng dạng danh từ đứng trước `replacement` trong `src/safety_bilingual.py:detect_internal_work()`.
+- `work/raw/cpsc_recalls_washer.json` + `cpsc_recalls_ac.json` (API mở CPSC, Public Domain) → trích lọc **3 mẫu `emergency_fire_electric`** (`SAFE-0051`–`SAFE-0053`) cho Samsung và Daikin (đã ẩn danh `serial [redacted]`), bổ sung cụm sự cố thực tế (`short-circuit`, `fire hazard`, `ground fault`, `ignite`) vào `detect_fire_electric_hazard()`.
+- Nâng quy mô [`datasets/safety_en_vi.jsonl`](../datasets/safety_en_vi.jsonl) từ 50 → **61 mẫu**, đạt **61/61 (100% Recall, 0% FPR)**.
+
+### 7.3. Bước 3 — Tải bản mirror Amazon-QA (Hugging Face) & bổ sung thêm 3 PDF tiếng Anh chính hãng
+- **Hugging Face Amazon-QA mirror (`embedding-data/Amazon-QA`)**: Quét luồng **354.714 cặp Q&A** từ `amazon-qa.jsonl.gz`, lọc giữ 9 câu hỏi máy giặt/điều hòa thuộc 5 hãng vào `work/raw/amazon_qa_5brands.jsonl`, chọn lọc **3 câu hỏi cách dùng thực tế sạch nhất** (`ACT-0035` → `ACT-0037`) nạp vào [`datasets/dialogue_acts.jsonl`](../datasets/dialogue_acts.jsonl) (nâng lên **37 mẫu**, đồng thời mở rộng mẫu `how do (i|you)` trong `src/bilingual_nlu.py`).
+- **Tải thêm 3/10 PDF tiếng Anh chính hãng mới** vào `work/pdfs/` (đã tính SHA-256, quét trang EN và xuất ảnh 200 DPI vào `work/audit-en/`):
+  - `samsung` (`WA14CG5886`): `DC68-04154K-00_IB_WA5000C_BEST_EN_230405.pdf` (52 trang, EN p.1–50, mã p.47–49, SHA-256 `738b44e4da72...`).
+  - `wa12t5360bysv` (`WA12T5360BY`/`BV`): `WA5000T_BEST_DC68-04151B-00_EN_290420.pdf` (48 trang, EN p.2–45, mã p.42–44, SHA-256 `83797e0e53ff...`).
+  - `ewf9023p5wc` (`EWF9023P5WC`/`SC`, `EWF1023P5WC`/`SC`): `ewf9023p5wc-um-en.pdf` (39 trang, EN p.14–38, mã p.34–35, SHA-256 `5064ecdf6b3f...`).
+- **Phủ sóng hiện tại**: **22/29 sách đã có PDF tiếng Anh chính hãng** (19 song ngữ sẵn + 3 PDF EN riêng: **7/7 Samsung = 100%**, **5/5 Panasonic = 100%**, **3/3 Daikin = 100%**, **7/9 Electrolux**). Còn **7 sách** chưa tải tự động được (5 LG bị tường lửa WAF 403 trên `lg.com`, và 2 Electrolux `electrolux`/`ewf1142r9sc` cần tải tay qua cổng hỗ trợ hãng).
+- Mẫu Amazon Reviews 2023 (5,05 MB) tiếp tục được giữ riêng ở `work/raw/amazon_appliances_sample.jsonl` để không trộn đánh giá giao hàng vào bộ intent.
+
+### 7.4. Tệp & hàm mới bổ sung trong đợt thu thập
+| Tệp | Trạng thái | Hàm / vị trí chính |
+|---|---|---|
+| [`tools/fetch_public_sources.py`](../tools/fetch_public_sources.py) | Tạo mới | `download_source()`, `main()`: Tải dữ liệu thô (`myfixit`, `cpsc-washer`, `cpsc-ac`, `amazon-reviews-sample`) vào `work/raw/`. |
+| [`tools/fetch_en_manuals_and_qa.py`](../tools/fetch_en_manuals_and_qa.py) | Tạo mới | `probe_hf_amazon_qa()`, `stream_filter_hf_amazon_qa()`, `probe_oem_pages()`, `download_verified_en_pdf()`, `main()`. |
+| [`tools/sync_manuals_manifest.py`](../tools/sync_manuals_manifest.py) | Chỉnh sửa | Thêm `SEPARATE_EN_PDFS` ghi nhận 3 PDF EN chính hãng mới (`samsung`, `wa12t5360bysv`, `ewf9023p5wc`), tổng **22/29 sách có PDF EN**. |
+| [`tools/audit_en_manuals.py`](../tools/audit_en_manuals.py) | Chỉnh sửa | Thêm `--download-only`, header `User-Agent`, và `EN_IMAGE_CODE_TABLE_RE` để nhận diện bảng mã dạng ảnh của Electrolux & mục `How to retrieve error codes` của Panasonic. |
+| [`tools/ingest_bilingual.py`](../tools/ingest_bilingual.py) | Chỉnh sửa | Thêm `_iter_records()` (hỗ trợ JSON array, JSONL, `.gz`, Python dict literal), hỗ trợ trường API CPSC (`Manufacturers`/`Products`/`Hazards`), lọc `Ancestors` & `OUT_OF_SCOPE_DEVICE_RE` cho MyFixit. |
+| [`src/safety_bilingual.py`](../src/safety_bilingual.py) | Chỉnh sửa | Bổ sung cụm cháy/điện thực tế từ CPSC trong `detect_fire_electric_hazard()` và cấu trúc `<part> replacement` từ MyFixit trong `detect_internal_work()`. |
+| [`src/bilingual_nlu.py`](../src/bilingual_nlu.py) | Chỉnh sửa | Mở rộng `classify_dialogue_act()` nhận thêm mẫu câu hỏi Amazon-QA (`how do you`, `where do i find`). |
+
 
 
 

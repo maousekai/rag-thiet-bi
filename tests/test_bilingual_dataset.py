@@ -32,15 +32,17 @@ class TestBilingualDatasetStandardization(unittest.TestCase):
     def test_should_pass_full_validation_on_repository_datasets(self) -> None:
         self.assertEqual(validate_all(ROOT, check_lock=True), [])
 
-    def test_should_cover_all_29_catalog_books_with_19_embedded_en(self) -> None:
+    def test_should_cover_all_29_catalog_books_with_22_en_pdfs_available(self) -> None:
         manifest_path = ROOT / "datasets" / "manuals_manifest_en.csv"
         with manifest_path.open(encoding="utf-8", newline="") as handle:
             rows = list(csv.DictReader(handle))
         self.assertEqual(len(rows), 29)
         embedded = [r for r in rows if r["en_status"] == "embedded_in_vi_pdf"]
+        separate = [r for r in rows if r["en_status"] == "verified_en_pdf"]
         needs_en = [r for r in rows if r["en_status"] == "needs_en_pdf"]
         self.assertEqual(len(embedded), 19)
-        self.assertEqual(len(needs_en), 10)
+        self.assertEqual(len(separate), 3)
+        self.assertEqual(len(needs_en), 7)
         self.assertTrue(all(r["en_verified"] == "0" for r in rows))
 
     def test_should_map_legacy_device_and_form_to_canonical_enums(self) -> None:

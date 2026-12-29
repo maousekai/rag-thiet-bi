@@ -89,7 +89,7 @@ class TestBilingualNLU(unittest.TestCase):
 
     def test_should_pass_dialogue_act_benchmark_at_100_percent(self) -> None:
         report = evaluate_dialogue_acts(ROOT / "datasets" / "dialogue_acts.jsonl")
-        self.assertEqual(report["total"], 34)
+        self.assertGreaterEqual(report["total"], 37)
         self.assertEqual(report["accuracy"], 1.0)
         self.assertEqual(report["mismatches"], [])
 

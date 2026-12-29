@@ -428,7 +428,7 @@ def classify_dialogue_act(text: str) -> str:
     ):
         return "next"
     if re.search(
-        r"\b(?:how do i|how to|cach (?:bat|tat|set|mo|huy)|tub clean|delay end|mold proof|child lock|spin only)\b",
+        r"\b(?:how do (?:i|you)|how to|where do (?:i|you) find|cach (?:bat|tat|set|mo|huy)|tub clean|delay end|mold proof|child lock|spin only)\b",
         t,
     ):
         return "usage_guide"
