@@ -2,14 +2,21 @@
 
 ## Sử dụng
 
-Tải [NhaMinh-v2.exe](https://github.com/maousekai/rag-thiet-bi/releases/download/v2.0.0/NhaMinh-v2.exe) từ [Releases](https://github.com/maousekai/rag-thiet-bi/releases/tag/v2.0.0). Mở ứng dụng, chọn **Link khách** rồi **Chạy đầy đủ**. Máy mới khởi đầu ở **Chỉ máy này**. Chọn [hướng dẫn điện thoại](docs/online.md) để xem cách quét, đổi mã và dừng truy cập. Máy Windows mới cần [thiết lập](docs/windows.md) trước khi chạy LM Studio.
+Tải [NhaMinh-v2.1.exe](https://github.com/maousekai/rag-thiet-bi/releases/download/v2.1.0/NhaMinh-v2.1.exe) từ [Releases](https://github.com/maousekai/rag-thiet-bi/releases/tag/v2.1.0). Mở ứng dụng, chọn **Link khách** rồi **Chạy đầy đủ**. Máy mới khởi đầu ở **Chỉ máy này**. Chọn [hướng dẫn điện thoại](docs/online.md) để xem cách quét, đổi mã và dừng truy cập. Máy Windows mới cần [thiết lập](docs/windows.md) trước khi chạy LM Studio.
 
 - Web chat hỗ trợ sáng tối, chỉnh hiệu ứng, ba mức xử lý, xác nhận ảnh, nguồn thu gọn và lịch sử tùy chọn. Kết quả nhanh có thời gian chờ hiển thị mặc định 2,3 giây. Cảnh báo nguy hiểm bỏ qua thời gian chờ thêm.
 - Ứng dụng hỗ trợ 29 sách, 5 hãng, 93 model, 153 cặp hãng và mã, 597 dòng mã theo ấn bản và 469 mục hướng dẫn. [Thư viện bổ sung](docs/tai-lieu-mo-rong.md) tách khỏi bộ 10 sách gốc. Xem [phạm vi và giả định](ASSUMPTIONS.md).
 - [Công việc phát hành](.scratch/phat-hanh/02-ung-dung-windows.md) dùng một EXE cho LM Studio, OCR, Qwen trực tiếp và Ollama. Các tệp dòng lệnh nằm trong `tools/cli`. EXE chưa ký số. Bản chứa trọng số trên Releases có SHA-256 tại [hướng dẫn Windows](docs/windows.md#kiểm-tra-sha-256). Bản gọn trong Git dùng [desktop/checksums.json](desktop/checksums.json).
 - Bản LM Studio dùng Qwen3-VL-4B Q4 và BGE-M3 Q8, chạy trên máy Windows. Mô hình trực tiếp có thể dùng GGUF. Kiểm thử Ollama thật ở máy phát triển là `NOT_RUN` vì chưa có máy chủ Ollama. Giao tiếp Ollama đã thử với máy chủ mô phỏng.
 
-## Kiểm chứng v2
+## Bản 2.1 ngày 29/12/2026
+
+- [Một ảnh và tên thiết bị](docs/anh-v21.md) hỗ trợ chọn loại máy không bắt buộc biết hãng hoặc mã trên tem. Mở **+ → Tìm ảnh và hướng dẫn** để tra trong 463 mã. 407 mã có đường dẫn ảnh, 261 mã có PDF đã mở, 44 mã chỉ có đường dẫn hướng dẫn. Trong 161 tệp khác nhau có 18 tệp trùng với thư viện trước. Giữ nguyên 29 sách dùng để trả lời từng bước.
+- 486 ảnh huấn luyện gồm 306 ảnh bổ sung có giấy phép. 60/75 ảnh kiểm tra độc lập đúng nhóm so với 58/75 ở v2.0. Bốn ảnh gợi ký hiệu, cả 75 lượt đều chờ đối chiếu. Ảnh cửa hàng nền trơn còn khó nhận. Chi tiết và giới hạn ở [báo cáo](docs/anh-v21.md).
+- Đã thử 515 ca tự động, đối chiếu bằng chứng đã khóa, kiểm 10.181 truy vấn theo thư viện và 143 lượt hội thoại. Đúng 99/100 trang, dừng đủ 23/23 lượt. DC27.3 tiếp tục giữ cảnh báo từ lượt trước.
+- Đã chạy EXE 2.1 có bộ nhận ảnh trong thư mục riêng, kiểm tra ba tệp giải nén, nhập mã máy mới, nhận ảnh máy giặt và dừng bằng chế độ kiểm thử. Đã thử web qua LM Studio, phiên khách mô phỏng và thu hồi. Kiểm tra trực quan trên Edge và thử lại 4G với điện thoại thật cho 2.1 là `NOT_RUN` do điều khiển trình duyệt đã dừng và chưa có lần quét mới.
+
+## Kiểm chứng v2.0
 
 - [Ảnh và hội thoại](docs/anh-v2.md) · Đúng loại 17/17 ảnh toàn cảnh có cả đối chứng. Đọc trọn 14/20 mã thật và gợi nhầm 1/4 ảnh âm tính. Tất cả 44 ảnh đều dừng ở bước xác nhận hoặc yêu cầu bổ sung. Xem giới hạn và dữ liệu phát triển trong báo cáo.
 - Hội thoại · Đúng 99/100 trang và chặn 23/23 lượt cần dừng trong 143 lượt thử. Kiểm tra theo danh mục đạt 10.181/10.181. Giữ nguyên bản khóa và đối soát bằng chứng thành công.

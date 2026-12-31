@@ -47,14 +47,17 @@ from .dialogue import (
     topic,
     update_device,
 )
+from .eyes import APPLIANCE, FORM
 from .guides import BY_BOOK, bare, guide, render_guide, suggestions
 from .interaction import Interaction, normalize_display
+from .products import PRODUCTS, find_models, verified_book
 from .retrieve import REJECT, symptom_hint
+from .scene import SCENES
 from .vision import Reading
 
 EXPIRED = "Lượt tra cứu đã hết hạn. Hãy gửi lại câu hỏi hoặc ảnh để đối chiếu từ đầu."
 HELP = (
-    "Mình có thể tra mã lỗi, giải thích hiện tượng và đọc ảnh màn hình máy giặt hoặc điều hòa. "
+    "Mình có thể tra mã lỗi, giải thích hiện tượng và nhận diện máy giặt hoặc điều hòa từ một ảnh chụp cả máy. "
     "Bạn cho mình biết hãng và điều đang xảy ra nhé."
 )
 GREETINGS = {
@@ -103,6 +106,7 @@ class Context:
     reading: Reading | None = None
     action: str = "lookup"
     device: Device = dc_field(default_factory=Device)
+    product: str = ""
 
 
 def reference(book, page, model):
@@ -201,7 +205,14 @@ class Chat:
             return self.history.get(token)
 
     def _save(
-        self, reply, question="", reading=None, action="lookup", device=None, keep=None
+        self,
+        reply,
+        question="",
+        reading=None,
+        action="lookup",
+        device=None,
+        keep=None,
+        product="",
     ):
         token = secrets.token_urlsafe(24)
         with self.lock:
@@ -220,12 +231,45 @@ class Chat:
                     reading,
                     action,
                     device,
+                    product,
                 )
         shown_reply = localize_reply(reply, question)
         result = display(shown_reply, token, reading)
+        if product:
+            result["product"] = product
         if device:
             result["suggestions"] = suggestions(reply, device)
         return result
+
+    def _product(self, code, reading=None, question=""):
+        # Danh mục có thể trỏ sang hướng dẫn của hãng nhưng không cấp quyền
+        # dùng các bước sửa của máy có mã gần giống.
+        p = PRODUCTS[code]
+        name = SCENES[p["scene"]]
+        brand = p["brand"]
+        text = (
+            f"Mình đọc được {code} trên ảnh. Bạn kiểm tra lại trên tem nhé. "
+            if reading
+            else ""
+        )
+        text += f"{brand} {code} là {name}."
+        if p.get("series"):
+            text += f" Hướng dẫn chung cho dòng {p['series']}, bạn đối chiếu phiên bản trên tem nhé."
+        if p.get("trouble"):
+            text += f" Phần xử lý sự cố bắt đầu ở trang {p['trouble']} của tệp PDF."
+        elif p.get("pages"):
+            text += " Bạn có thể mở hướng dẫn kèm theo để đối chiếu."
+        elif p.get("manual_url"):
+            text += (
+                " Mình có đường dẫn hướng dẫn nhưng chưa kiểm tra được nội dung tệp."
+            )
+        else:
+            text += " Mình chưa tìm được hướng dẫn đúng mã này."
+        if question and (topic(question) or read_request(question).codes):
+            text += " Mình chưa có quy trình xử lý lỗi đã đối chiếu riêng cho máy này."
+        return self._save(
+            Reply("product", text), question, reading=reading, product=code
+        )
 
     def turn(self, data):
         if not isinstance(data, dict):
@@ -290,6 +334,76 @@ class Chat:
             text = " ".join(filter(None, [prev.reading.brand, prev.reading.model]))
             normalized = clean(text)
         q = read_request(text, brand, model)
+        chosen = field(data, "appliance", 20)
+        if chosen and chosen not in APPLIANCE:
+            raise ValueError("Hãy chọn một loại thiết bị trong danh sách.")
+        if action in {"lookup", "pages"}:
+            matches = find_models(text + " " + model)
+            if len(matches) > 1:
+                return self._save(
+                    Reply(
+                        "not_found",
+                        "Bạn gửi từng mã máy để mình đối chiếu đúng hướng dẫn nhé.",
+                    )
+                )
+            code = next(iter(matches), "")
+            if (
+                not code
+                and prev
+                and prev.product
+                and not (q.model or q.conflict or model or new_machine(text))
+            ):
+                held = PRODUCTS[prev.product]
+                if not q.brand or q.brand == held["brand"]:
+                    code = prev.product
+            if code and not verified_book(code):
+                p = PRODUCTS[code]
+                scene = p["scene"]
+                rest = re.sub(re.escape(code), " ", text, flags=re.IGNORECASE)
+                other = read_request(rest, brand, model if model != code else "")
+                if (
+                    other.conflict
+                    or other.model
+                    or (other.brand and other.brand != p["brand"])
+                    or (other.device and other.device != APPLIANCE[scene])
+                    or (
+                        chosen
+                        and chosen != scene
+                        and not (chosen == "washer" and scene.startswith("washer_"))
+                        and not (chosen == "remote" and scene == "ac")
+                    )
+                    or (cabinet(rest) and cabinet(rest) != FORM.get(scene))
+                ):
+                    return self._save(
+                        Reply(
+                            "not_found",
+                            "Thông tin bạn gửi chưa khớp với mã máy. Bạn kiểm tra lại hãng và tên thiết bị nhé.",
+                        )
+                    )
+                return self._product(code, question=rest)
+        previous_device = prev.device if prev else Device()
+        if chosen and action in {"photo", "lookup", "pages", "confirm"}:
+            kind, form = APPLIANCE[chosen], FORM.get(chosen, "")
+            user_form = cabinet(text)
+            if (
+                (q.brand and DEVICE.get(q.brand) != kind)
+                or (q.device and q.device != kind)
+                or (form and user_form and user_form != form)
+                or (form and q.model in MODELS and FORMS[MODELS[q.model]] != form)
+            ):
+                return self._save(
+                    Reply(
+                        "not_found",
+                        "Tên thiết bị đang chọn chưa khớp thông tin bạn gửi. Bạn đổi thiết bị hoặc bỏ chọn rồi thử lại nhé.",
+                    )
+                )
+            if (previous_device.kind and previous_device.kind != kind) or (
+                previous_device.form and form and previous_device.form != form
+            ):
+                previous_device = Device()
+            previous_device = replace(
+                previous_device, kind=kind, form=form or previous_device.form
+            )
         # Nhắn thêm tên hãng sau khi gửi ảnh chỉ bổ sung biểu mẫu.
         if (
             action == "lookup"
@@ -326,6 +440,36 @@ class Chat:
             )
         if action == "lookup":
             neutral = not q.codes and not topic(text)
+            if (
+                neutral
+                and prev
+                and prev.reading
+                and prev.reading.status == "retake"
+                and (name := getattr(prev.reading, "name", ""))
+                and not getattr(prev.reading, "unsupported", False)
+                and not (q.brand or q.model or q.conflict or new_machine(text))
+                and (
+                    needs_model(normalized)
+                    or normalized
+                    in {
+                        "may gi",
+                        "day la may gi",
+                        "may nay la may gi",
+                        "ten thiet bi la gi",
+                        "loai may gi",
+                        "may gi vay",
+                    }
+                )
+            ):
+                info = f"Đây có vẻ là {name.lower()}. Bạn chưa cần biết mã máy. "
+                if not prev.device.brand:
+                    info += "Nếu biết hãng, bạn cho mình biết tên hãng nhé. "
+                info += "Bạn muốn hỏi cách dùng hay máy đang có biểu hiện gì?"
+                return self._save(
+                    Reply("ask_detail" if prev.device.brand else "ask_brand", info),
+                    keep=prev,
+                )
+
             if (
                 prev
                 and prev.reply.status in {"ask_model", "ask_brand", "not_found"}
@@ -470,7 +614,7 @@ class Chat:
                 image = decode_image(data.get("image"))
             stated_device = refine(
                 update_device(
-                    prev.device if prev and action == "photo" else Device(),
+                    previous_device if action == "photo" else Device(),
                     q,
                     text,
                     possible,
@@ -486,6 +630,22 @@ class Chat:
             )
             if (
                 reading
+                and getattr(reading, "name", "")
+                and not reply.danger
+                and (
+                    (stated_device.kind and reading.device != stated_device.kind)
+                    or (
+                        stated_device.form
+                        and reading.form
+                        and reading.form != stated_device.form
+                    )
+                )
+            ):
+                msg = f"Ảnh có vẻ là {reading.name.lower()}, khác với thiết bị đang chọn. Bạn kiểm tra lại tên thiết bị hoặc bỏ chọn rồi gửi lại ảnh nhé."
+                reading = Reading("conflict", msg)
+                reply = Reply("pending", msg)
+            if (
+                reading
                 and reading.status not in {"conflict", "blink"}
                 and not stated_device.model
             ):
@@ -494,6 +654,8 @@ class Chat:
                     kind=getattr(reading, "device", "") or stated_device.kind,
                     form=stated_device.form or getattr(reading, "form", ""),
                 )
+            if reading and getattr(reading, "product", "") and not reply.danger:
+                return self._product(reading.product, reading)
             if reading and reading.status == "conflict":
                 stated_device = Device()
             detail = ""
@@ -504,7 +666,7 @@ class Chat:
                 and topic(text)
             ):
                 detail = text
-                prompt = reading.message.split("\nBạn cũng có thể")[0]
+                prompt = reading.message.split(" Bạn biết hãng máy không?")[0]
                 prompt += f"\nMình đã ghi nhận tình trạng {topic(text)}. Bạn xác nhận hãng hoặc nhắn tên trên tem để mình tra tiếp nhé."
                 reply = replace(reply, text=prompt)
                 reading = replace(reading, message=prompt)
@@ -516,7 +678,7 @@ class Chat:
             return self._save(
                 ui.blink(brand, text, model), (text + " đèn nháy").strip()
             )
-        device = update_device(prev.device if prev else Device(), q, text, possible)
+        device = update_device(previous_device, q, text, possible)
         if q.device and q.brand and q.device != DEVICE[q.brand] and not q.model:
             return self._save(
                 Reply(
@@ -547,8 +709,36 @@ class Chat:
             return self._save(failure, text)
         device = refine(device)
         if (
+            device.kind
+            and action == "lookup"
+            and not q.codes
+            and not topic(text)
+            and re.fullmatch(
+                r"(?:(?:day la |day |cai |chiec |la )?(?:may(?: giat| lanh)?|thiet bi|dieu hoa)(?: nay)? (?:la )?(?:ten |loai )?(?:gi|nao)|ten thiet bi la gi)(?: vay| a| the| ban)?",
+                normalized,
+            )
+        ):
+            name = device_line(device)
+            return self._save(
+                Reply(
+                    "ask_detail" if device.brand else "ask_brand",
+                    f"Mình đang tra cho {name}. Bạn muốn hỏi gì về máy này?"
+                    if device.brand
+                    else f"Mình đang tra cho {name}. Bạn có biết tên hãng không?",
+                ),
+                device=device,
+            )
+        if (
             prev
             and prev.question
+            and (
+                not prev.product
+                or (
+                    q.model in MODELS
+                    and PRODUCTS[prev.product]["brand"] == device.brand
+                    and not new_machine(text)
+                )
+            )
             and (device.brand or device.form)
             and requests_copy(text, q)
             and (

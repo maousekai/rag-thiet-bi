@@ -28,6 +28,10 @@
 - Thư viện của bản chat nằm ở `src/library`. Khi đổi nội dung hướng dẫn, kiểm tra lại chỉ mục bằng `tools.guide_vectors`, chạy `python -m tools.check_catalog --all-queries` và `python -m tools.check_dialogue`. Kiểm tra câu hỏi nối tiếp qua web.
 - Bản Git và gói nộp chỉ chứa EXE gọn. Bản Releases chứa bộ nhận ảnh có mã băm riêng. Khi phát hành theo yêu cầu, kiểm tra thành phần, quyền truy cập kho, SHA-256 sau tải lại và chế độ mặc định trên máy trống. Không đưa thư mục làm việc vào bộ cài.
 
+## Cập nhật tên thiết bị và ảnh 2.1
+
+Đọc [báo cáo và quy trình cập nhật](docs/anh-v21.md). Bảng sản phẩm dùng để tìm tên, ảnh và URL. Chỉ dùng thư viện đã kiểm chứng để đưa quy trình xử lý. Tách đúng hậu tố quốc gia, các tài liệu dùng chung cả dòng và PDF chưa tải. Giữ 75 ảnh thử, ảnh cửa hàng và ảnh người dùng ngoài huấn luyện. Khi thêm nguồn, ghi công từng ảnh, chạy `python -m tools.prepare_devices` và `python -m tools.update_products`. Thử trường hợp người dùng sửa mã trên tem sau khi nêu mã lỗi.
+
 ## Agent skills
 
 ### Issue tracker

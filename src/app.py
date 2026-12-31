@@ -13,9 +13,12 @@ import gradio as gr
 
 from .answer import Assistant
 from .base import BRANDS, ROOT
-from .catalog import BOOKS
+from .catalog import BOOKS, DEVICE, FORMS, MODELS
 from .chat import Chat
+from .eyes import APPLIANCE
+from .products import for_web
 from .providers import NAMES, connect
+from .scene import SCENES
 
 WEB = ROOT / "src/web"
 
@@ -33,6 +36,10 @@ def settings(mode, backend):
             "bge": "BGE-M3 và BM25",
             "bm25": "BM25",
         }[mode],
+        "products": for_web(),
+        "appliances": {s: SCENES[s].capitalize() for s in APPLIANCE},
+        "kinds": {b: "washer" if d == "máy giặt" else "ac" for b, d in DEVICE.items()},
+        "forms": {m: FORMS[b] for m, b in MODELS.items()},
         "models": {
             b: sorted(
                 {
