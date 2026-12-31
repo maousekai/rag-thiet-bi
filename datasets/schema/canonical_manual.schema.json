@@ -1,0 +1,135 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nhaminh.local/schemas/canonical_manual.schema.json",
+  "title": "Canonical Bilingual Appliance Manual Card",
+  "description": "Language-agnostic canonical schema for verified error codes, symptoms, and usage guides across the 5 standardized brands.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "kind",
+    "brand",
+    "device_type",
+    "form_factor",
+    "models",
+    "safety",
+    "sources",
+    "i18n"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9_-]+$"
+    },
+    "kind": {
+      "type": "string",
+      "enum": ["code", "symptom", "guide"]
+    },
+    "brand": {
+      "type": "string",
+      "enum": ["Samsung", "LG", "Electrolux", "Panasonic", "Daikin"]
+    },
+    "device_type": {
+      "type": "string",
+      "enum": ["washing_machine", "air_conditioner"]
+    },
+    "form_factor": {
+      "type": "string",
+      "enum": ["front_load", "top_load", "wall_split", "unspecified"]
+    },
+    "models": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Z0-9-]+$"
+      }
+    },
+    "code": {
+      "type": "string",
+      "pattern": "^(|[A-Z0-9]{2,4})$"
+    },
+    "aliases": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 8
+      }
+    },
+    "safety": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["danger", "water_risk", "is_info", "fix_level"],
+      "properties": {
+        "danger": { "type": "boolean" },
+        "water_risk": { "type": "boolean" },
+        "is_info": { "type": "boolean" },
+        "fix_level": {
+          "type": "string",
+          "enum": ["self_fix", "try_then_call", "call_technician"]
+        }
+      }
+    },
+    "sources": {
+      "type": "object",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "properties": {
+        "vi": { "$ref": "#/$defs/sourceRef" },
+        "en": { "$ref": "#/$defs/sourceRef" }
+      }
+    },
+    "i18n": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["vi"],
+      "properties": {
+        "vi": { "$ref": "#/$defs/localizedCard" },
+        "en": { "$ref": "#/$defs/localizedCard" }
+      }
+    }
+  },
+  "$defs": {
+    "sourceRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["book", "page", "verified"],
+      "properties": {
+        "book": { "type": "string", "minLength": 1 },
+        "page": { "type": "integer", "minimum": 1 },
+        "other_pages": {
+          "type": "array",
+          "items": { "type": "integer", "minimum": 1 },
+          "uniqueItems": true
+        },
+        "verified": { "type": "boolean" },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "localizedCard": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["meaning", "actions"],
+      "properties": {
+        "topic": { "type": "string" },
+        "meaning": { "type": "string", "minLength": 1 },
+        "actions": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "queries": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "answer": { "type": "string" }
+      }
+    }
+  }
+}

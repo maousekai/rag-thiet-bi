@@ -35,6 +35,9 @@ BUNDLE = [
             "answer",
             "base",
             "chat",
+            "bilingual_cards",
+            "bilingual_nlu",
+            "safety_bilingual",
             "advice",
             "catalog",
             "dialogue",
@@ -94,6 +97,8 @@ BUNDLE = [
             "guest.js",
         )
     ],
+    "datasets/canonical_cards_en.jsonl",
+    "datasets/glossary_en_vi.json",
     "src/library/extra_manuals.json",
     "src/library/devices.json",
     "src/library/usage.json",

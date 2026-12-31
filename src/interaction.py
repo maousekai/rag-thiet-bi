@@ -10,6 +10,7 @@ from .dialogue import Device
 from .led import focused
 from .panel import compare_scans, omitted_risk, on_screen
 from .retrieve import EMERGENCY, REJECT, internal_work, leak, parse_query, urgent
+from .safety_bilingual import classify_safety
 from .vision import blink, confirm
 
 
@@ -84,6 +85,14 @@ class Interaction:
         )
         if leak(text) or internal_work(internal):
             return self.assistant.ask(text)
+        bilingual = classify_safety(text)
+        if bilingual.danger:
+            return Reply(
+                bilingual.status,
+                bilingual.message,
+                danger=1,
+                fix_level="goi_tho",
+            )
         return None
 
     def caption_warning(self, text, brand="", model=""):

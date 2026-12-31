@@ -17,6 +17,17 @@ FEATURES = {
 }
 FIXED = [
     *FEATURES,
+    "datasets/README.md",
+    "datasets/canonical_cards_en.jsonl",
+    "datasets/dialogue_acts.jsonl",
+    "datasets/eval_v3/bilingual_eval_seed.jsonl",
+    "datasets/glossary_en_vi.json",
+    "datasets/manuals_manifest_en.csv",
+    "datasets/safety_en_vi.jsonl",
+    "datasets/schema/canonical_manual.schema.json",
+    "datasets/schema/dialogue_act.schema.json",
+    "datasets/schema/eval_case.schema.json",
+    "datasets/schema/safety_sample.schema.json",
     "src/library/extra_manuals.json",
     "src/library/devices.json",
     "src/library/followups.json",

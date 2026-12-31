@@ -16,6 +16,8 @@ from PIL import Image, ImageOps
 from .advice import clarify, denied_example, partial_model, remote_stop, wait_for_model
 from .answer import Assistant, Reply
 from .base import BRANDS, ROOT, plain
+from .bilingual_cards import localize_reply
+from .bilingual_nlu import EN_GREETINGS, EN_NO, EN_YES, english_help_message
 from .catalog import (
     ALL_CODES,
     BOOKS,
@@ -68,7 +70,7 @@ GREETINGS = {
     "tro giup",
     "ban lam duoc gi",
     "ban la ai",
-}
+} | set(EN_GREETINGS)
 YES = {
     "roi",
     "het",
@@ -79,7 +81,7 @@ YES = {
     "duoc roi",
     "xong roi",
     "het loi roi",
-}
+} | set(EN_YES)
 NO = {
     "chua",
     "chua het",
@@ -92,7 +94,9 @@ NO = {
     "buoc tiep theo",
     "tiep tuc",
     "tiep",
-}
+} | set(EN_NO)
+# Hãng, tên máy và mã lỗi đứng riêng không cho biết người dùng đang nói tiếng Anh.
+DEVICE_TOKENS = {word.upper() for word in (*BRANDS, *MODELS, *ALL_CODES)}
 ACTIONS = {"lookup", "pages", "photo", "sample", "confirm", "yes", "no", "blink"}
 
 
@@ -231,7 +235,13 @@ class Chat:
                     device,
                     product,
                 )
-        result = display(reply, token, reading)
+        words = re.findall(r"[\w/-]+", question)
+        shown_reply = (
+            localize_reply(reply, question)
+            if any(word.upper() not in DEVICE_TOKENS for word in words)
+            else reply
+        )
+        result = display(shown_reply, token, reading)
         if product:
             result["product"] = product
         if device:
@@ -282,7 +292,11 @@ class Chat:
         if (
             prev
             and prev.reply.status == "emergency"
-            and "không bật/tắt" in prev.reply.text
+            and (
+                "không bật/tắt" in prev.reply.text
+                or "do not touch the appliance, remote control, wall switches"
+                in prev.reply.text.lower()
+            )
         ):
             return self._save(prev.reply)
         if stop := self.ui.warning(text, brand, model, codes):
@@ -495,7 +509,7 @@ class Chat:
                     device=update_device(prev.device, q, text, possible),
                 )
             if neutral and not q.conflict:
-                msg = general(normalized)
+                msg = general(normalized) or english_help_message(text)
                 if normalized in GREETINGS or msg:
                     return self._save(Reply("help", msg or HELP), keep=prev)
                 if re.fullmatch(

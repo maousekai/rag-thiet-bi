@@ -10,6 +10,12 @@ __pycache__/
 *.log
 .pytest_cache/
 .ruff_cache/
+.mypy_cache/
+.hypothesis/
+.tox/
+.nox/
+.coverage*
+htmlcov/
 .kaggle/
 kaggle.json
 access_token
@@ -19,3 +25,12 @@ access_token
 *.pem
 *.key
 *.gguf
+venv/
+env/
+build/
+dist/
+*.egg-info/
+*.tmp
+*.swp
+Thumbs.db
+Desktop.ini
