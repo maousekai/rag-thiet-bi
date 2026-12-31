@@ -95,6 +95,8 @@ NO = {
     "tiep tuc",
     "tiep",
 } | set(EN_NO)
+# Hãng, tên máy và mã lỗi đứng riêng không cho biết người dùng đang nói tiếng Anh.
+DEVICE_TOKENS = {word.upper() for word in (*BRANDS, *MODELS, *ALL_CODES)}
 ACTIONS = {"lookup", "pages", "photo", "sample", "confirm", "yes", "no", "blink"}
 
 
@@ -233,7 +235,12 @@ class Chat:
                     device,
                     product,
                 )
-        shown_reply = localize_reply(reply, question)
+        words = re.findall(r"[\w/-]+", question)
+        shown_reply = (
+            localize_reply(reply, question)
+            if any(word.upper() not in DEVICE_TOKENS for word in words)
+            else reply
+        )
         result = display(shown_reply, token, reading)
         if product:
             result["product"] = product

@@ -183,5 +183,17 @@ class TestEnPdfAuditAndBilingualCards(unittest.TestCase):
             self.assertTrue(any("ADR-0001 violation" in err for err in errors))
 
 
+def test_ten_hang_va_ma_may_khong_tu_chuyen_sang_tieng_anh():
+    from src.answer import Assistant
+    from src.chat import Chat
+
+    bot = Chat(Assistant())
+    vi = bot.turn({"text": "samsung 4c"})
+    en = bot.turn({"text": "My Samsung washer displays 4C"})
+    assert "vòi" in vi["text"] and "Water is not supplied" in en["text"]
+    assert vi["refs"] == en["refs"]
+    assert bot.turn({"text": "EWF1124D3EC"})["product"] == "EWF1124D3EC"
+
+
 if __name__ == "__main__":
     unittest.main()
