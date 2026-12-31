@@ -85,6 +85,15 @@ function bind(node, fn) {
 }
 const catalog = JSON.parse(root.dataset.catalog);
 const brands = Object.keys(catalog.models);
+const applianceNames = catalog.appliances || {};
+function deviceTitle(d) {
+  return d.name || applianceNames[d.appliance] || d.brand || d.model;
+}
+function deviceLabel(d) {
+  return [applianceNames[d.appliance], d.brand, d.model]
+    .filter(Boolean)
+    .join(" · ");
+}
 const box = $("textarea"),
   form = $(".composer"),
   go = $(".send");
@@ -182,7 +191,7 @@ function fit() {
   closeSide();
   $(".sidebar").inert = phone.matches || !settings.sidebar;
   $(".buttons .device span:not(.ico)").textContent = device
-    ? device.name || device.model || device.brand
+    ? deviceTitle(device)
     : "Chọn thiết bị";
 }
 function toggleSide() {
@@ -221,14 +230,15 @@ function setMode(mode) {
       ? "Nhập mã lỗi, mô tả hoặc gửi ảnh…"
       : "Ví dụ, vệ sinh lồng giặt Samsung";
   $(".pills").hidden = mode !== "lookup";
+  $(".photo-hint").hidden = mode !== "lookup";
 }
 function selectDevice(value) {
   device = value;
   $(".device").classList.toggle("selected", !!device);
   $(".unpin").hidden = !device;
   $(".device").title = device
-    ? [device.brand, device.model].filter(Boolean).join(" · ")
-    : "Chọn hãng hoặc model nếu biết";
+    ? deviceLabel(device)
+    : "Chọn tên thiết bị hoặc nhận diện từ ảnh";
   fit();
 }
 function preview(value) {
@@ -616,11 +626,13 @@ function addReader(host, scan) {
   const model = input(scan.model, 60, "Nếu biết");
   const codes = input(scan.codes.join(", "), 100, "Ví dụ, DE");
   codes.autocapitalize = "characters";
-  panel.append(
-    field("Hãng", brand),
-    field("Model", model),
-    field("Mã hiển thị", codes),
+  const more = el("details", "wide code-option");
+  more.open = !!scan.model;
+  more.append(
+    el("summary", "", "Mã máy trên tem (nếu biết)"),
+    field("Mã máy", model),
   );
+  panel.append(field("Hãng", brand), field("Mã hiển thị", codes), more);
   const hints = el("div", "rowline wide");
   for (const opt of scan.options) {
     quick(hints, opt, () => {
@@ -727,7 +739,25 @@ function addAnswer(host, r, active) {
     if (warn) head.prepend(icon("alert"));
     ans.append(head);
   }
-  const lines = (r.text || "").split("\n");
+  let text = r.text || "";
+  if (r.reading?.name && !warn && r.reading.status !== "conflict") {
+    const card = el("div", "recognized");
+    const desc = el("div");
+    desc.append(
+      el("span", "", "Nhận diện từ ảnh"),
+      el("strong", "", r.reading.name),
+    );
+    card.append(
+      icon(r.reading.device === "máy giặt" ? "washer" : "wind"),
+      desc,
+    );
+    ans.append(card);
+    const prefix = "Mình thấy " + r.reading.name.toLocaleLowerCase("vi");
+    for (const start of [prefix + " trong ảnh.", prefix + "."]) {
+      if (text.startsWith(start)) text = text.slice(start.length).trim();
+    }
+  }
+  const lines = text.split("\n");
   let section = true;
   for (let s of lines) {
     if (!s.trim()) {
@@ -786,7 +816,7 @@ function addAnswer(host, r, active) {
       ),
     );
   if (r.model && !warn && r.status === "answer")
-    ans.append(el("small", "", "Model đã đối chiếu · " + r.model));
+    ans.append(el("small", "", "Mã máy đã đối chiếu · " + r.model));
   if (
     r.reading &&
     !["confirm", "ask_brand", "uncertain"].includes(r.reading.status)
@@ -798,6 +828,10 @@ function addAnswer(host, r, active) {
   }
   host.append(ans);
   addRefs(host, r.refs);
+  if (r.product && !warn) {
+    const product = catalog.products?.find((p) => p.model === r.product);
+    if (product) productCard(host, product);
+  }
   if (active) {
     const actions = el("div", "rowline actions");
     if (warn) {
@@ -863,8 +897,6 @@ function addAnswer(host, r, active) {
       r.reading?.status === "retake" ||
       r.reading?.status === "conflict"
     ) {
-      if (r.reading.status === "retake") cropAgain(actions, r.reading);
-      quick(actions, "Chọn lại ảnh", () => $(".photo-input").click(), "image");
       if (
         r.reading.status === "retake" &&
         r.reading.device &&
@@ -889,6 +921,18 @@ function addAnswer(host, r, active) {
             quick(actions, label, () => useSuggestion(label));
         }
       }
+      if (r.reading.name && catalog.products?.length)
+        quick(
+          actions,
+          "Xem các mẫu máy",
+          () => productBrowser(r.reading.scene, r.reading.brand || ""),
+          "image",
+        );
+      if (r.reading.name || r.reading.status === "conflict")
+        quick(actions, "Đổi thiết bị", () => devices(), "sliders");
+      if (r.reading.status === "retake" && !r.reading.name)
+        cropAgain(actions, r.reading);
+      quick(actions, "Chọn ảnh khác", () => $(".photo-input").click(), "image");
     } else if (r.status === "expired" || r.status === "error")
       quick(
         actions,
@@ -1001,8 +1045,9 @@ async function send(action = "lookup", text = "", extra = {}, shown = null) {
       text && draft && text !== draft ? [text, draft].join(" ") : text || draft,
     effort: settings.effort,
     afterDanger: !!previous?.danger,
-    brand: device?.brand || "",
-    model: device?.model || "",
+    brand: sample ? "" : device?.brand || "",
+    model: sample ? "" : device?.model || "",
+    appliance: sample ? "" : device?.appliance || "",
     ...extra,
   };
   if (attached) data.image = attached.split(",")[1];
@@ -1032,9 +1077,7 @@ async function send(action = "lookup", text = "", extra = {}, shown = null) {
     photo: isPhoto,
     sample,
     device:
-      device && !sample && action !== "confirm"
-        ? [device.brand, device.model].filter(Boolean).join(" · ")
-        : "",
+      device && !sample && action !== "confirm" ? deviceLabel(device) : "",
   };
   if (attached) photos.set(saved.id, attached);
   if (sample && root.dataset.demo) photos.set(saved.id, root.dataset.demo);
@@ -1301,6 +1344,148 @@ function findChats() {
   q.focus();
   search();
 }
+function productCard(host, p, choose = false) {
+  const card = el("div", "product-card");
+  const title = el("div", "product-title");
+  title.append(
+    icon(p.scene === "ac" ? "wind" : "washer"),
+    el("strong", "", p.brand + " " + p.model),
+  );
+  if (p.year) title.append(el("span", "model-year", p.year));
+  card.append(title, el("div", "product-name", p.title));
+  const links = el("div", "rowline product-links");
+  function link(url, label, symbol) {
+    if (!/^https:\/\/[^/]+\//i.test(url || "")) return;
+    const a = el("a", "", label);
+    a.href = url;
+    a.target = "_blank";
+    a.rel = "noreferrer noopener";
+    a.prepend(icon(symbol));
+    links.append(a);
+  }
+  link(p.image_url, "Xem ảnh", "image");
+  if (p.trouble)
+    link(
+      p.manual_url + "#page=" + p.trouble,
+      "Xử lý sự cố · tr. " + p.trouble,
+      "ref",
+    );
+  link(
+    p.manual_url,
+    p.pages ? "PDF · " + p.pages + " trang" : "Link hướng dẫn",
+    "ref",
+  );
+  link(p.source_url, "Sản phẩm", "external");
+  if (p.store_url && p.store_url !== p.source_url)
+    link(
+      p.store_url,
+      new URL(p.store_url).hostname === "www.dienmayxanh.com"
+        ? "Điện Máy Xanh"
+        : "Cửa hàng",
+      "external",
+    );
+  if (p.evidence_url && !p.pages)
+    link(p.evidence_url, "Trang hỗ trợ", "external");
+  card.append(links);
+  if (p.series)
+    card.append(
+      el(
+        "small",
+        "",
+        "Tài liệu chung cho dòng " +
+          p.series +
+          ". Đối chiếu phiên bản trên tem trước khi dùng.",
+      ),
+    );
+  if (p.manual_url && !p.pages)
+    card.append(el("small", "", "Chưa kiểm tra được nội dung tệp hướng dẫn."));
+  if (choose && p.lookup)
+    quick(
+      card,
+      "Chọn máy này",
+      () => {
+        selectDevice({ appliance: p.scene, brand: p.brand, model: p.lookup });
+        closeDialog();
+        message("Đã chọn " + p.model);
+      },
+      "check",
+    );
+  host.append(card);
+}
+function productBrowser(scene = "", brand = "", query = "") {
+  modal("Ảnh và hướng dẫn");
+  const tools = el("div", "rowline");
+  quick(tools, "Chọn thiết bị", () => devices(), "sliders");
+  const q = input(query, 80, "Tên máy, hãng, dung tích hoặc mã trên tem");
+  const type = selector([], "Lọc theo thiết bị", "Tất cả thiết bị");
+  for (const key of ["washer_front", "washer_top", "ac"])
+    type.add(new Option(applianceNames[key], key));
+  type.value = scene === "remote" ? "ac" : scene === "washer" ? "" : scene;
+  const maker = selector(
+    [...new Set(catalog.products.map((p) => p.brand))].sort(),
+    "Lọc theo hãng",
+    "Tất cả hãng",
+    brand,
+  );
+  const group = el("div", "device-form search-device");
+  group.append(type, maker);
+  const results = el("div", "product-list");
+  const note = el("p", "muted");
+  note.setAttribute("aria-live", "polite");
+  content.append(tools, field("Tìm thiết bị", q), group, note, results);
+  let limit = 8;
+  function search() {
+    const parts = normalize(q.value).trim().split(/\s+/);
+    const filtered = catalog.products.filter((p) => {
+      if (
+        (type.value && p.scene !== type.value) ||
+        (maker.value && p.brand !== maker.value)
+      )
+        return false;
+      const synonyms = {
+        ac: "máy lạnh",
+        washer_top: "lồng đứng",
+        washer_front: "cửa ngang lồng ngang",
+      };
+      const line = normalize(
+        [
+          p.model,
+          p.brand,
+          p.title,
+          applianceNames[p.scene],
+          synonyms[p.scene],
+          p.year,
+        ].join(" "),
+      );
+      return parts.every((part) => line.includes(part));
+    });
+    note.textContent = filtered.length
+      ? filtered.length +
+        " mẫu. Chỉ mở trang bên ngoài khi bạn bấm liên kết. Đối chiếu mã trên tem vì nhiều máy có hình giống nhau."
+      : "Chưa có mẫu khớp. Thử bỏ bớt từ hoặc đổi bộ lọc.";
+    results.textContent = "";
+    for (const p of filtered.slice(0, limit)) productCard(results, p, true);
+    if (filtered.length > limit)
+      quick(
+        results,
+        "Xem thêm",
+        () => {
+          limit += 12;
+          search();
+        },
+        "down",
+      );
+  }
+  type.onchange =
+    maker.onchange =
+    q.oninput =
+      () => {
+        limit = 8;
+        search();
+      };
+  search();
+  if (!phone.matches) q.focus();
+}
 function devices(manage = false) {
   modal(manage ? "Thiết bị của tôi" : "Chọn thiết bị");
   if (known.length) {
@@ -1309,19 +1494,17 @@ function devices(manage = false) {
       const row = el("div", "saved-device");
       const select = quick(
         row,
-        d.name || d.model || d.brand,
+        deviceTitle(d),
         () => {
           selectDevice(d);
           closeDialog();
-          message("Đã chọn " + (d.name || d.model || d.brand));
+          message("Đã chọn " + deviceTitle(d));
         },
         "box",
         "result-button",
       );
-      if (d.name)
-        select.append(
-          el("small", "", [d.brand, d.model].filter(Boolean).join(" · ")),
-        );
+      if (deviceLabel(d) !== deviceTitle(d))
+        select.append(el("small", "", deviceLabel(d)));
       if (manage)
         quick(
           row,
@@ -1340,30 +1523,35 @@ function devices(manage = false) {
             ),
           "trash",
           "square",
-        ).setAttribute(
-          "aria-label",
-          "Xóa thiết bị " + (d.name || d.model || d.brand),
-        );
+        ).setAttribute("aria-label", "Xóa thiết bị " + deviceTitle(d));
       saved.append(row);
     }
     content.append(saved);
   }
   tip(
-    "Chọn hãng để giới hạn kết quả. Nếu không thấy model trên tem, bạn có thể gõ tên model trong tin nhắn.",
+    "Chụp cả mặt trước máy hoặc chọn tên thiết bị bên dưới. Hãy che số sê-ri, mã QR và thông tin riêng trước khi gửi ảnh.",
   );
+  const photosBar = el("div", "rowline photo-choices");
+  function takePhoto(inputClass) {
+    if (busy) return;
+    closeDialog();
+    selectDevice(null);
+    $(inputClass).click();
+  }
+  quick(photosBar, "Chụp ảnh", () => takePhoto(".camera-input"), "camera");
+  quick(photosBar, "Chọn ảnh", () => takePhoto(".photo-input"), "image");
   const row = el("div", "device-form");
-  const brand = selector(
-    brands,
-    "Hãng",
-    "Chọn hãng",
-    manage ? "" : device?.brand || "",
-  );
-  const model = selector(
-    catalog.models[brand.value] || [],
-    "Model",
-    "Chưa rõ model",
-    manage ? "" : device?.model || "",
-  );
+  const selected = manage ? null : device;
+  const type = selector([], "Tên thiết bị", "Chưa rõ loại máy");
+  for (const [id, label] of Object.entries(applianceNames))
+    type.add(new Option(label, id));
+  type.value = selected?.appliance || "";
+  const brand = selector([], "Hãng", "Chưa rõ hãng");
+  const model = selector([], "Mã máy", "Chưa rõ mã máy");
+  const detail = el("details", "wide code-option");
+  detail.open = !!selected?.model;
+  const summary = el("summary", "", "Mã máy trên tem (nếu biết)");
+  detail.append(summary, field("Mã máy đã có hướng dẫn", model));
   const name = input("", 38, "Ví dụ, máy giặt ban công");
   const saved = el("input");
   saved.type = "checkbox";
@@ -1374,35 +1562,82 @@ function devices(manage = false) {
     "Ghi nhớ thiết bị trên trình duyệt này",
   );
   remember.prepend(saved);
-  const nickname = field("Đặt tên (không bắt buộc)", name);
+  const nickname = field("Đặt tên riêng (không bắt buộc)", name);
   nickname.hidden = !saved.checked;
   saved.onchange = () => (nickname.hidden = !saved.checked);
-  function models() {
+  function options(nextBrand = "", nextModel = "") {
+    const family = type.value.startsWith("washer") ? "washer" : "ac";
+    const form = type.value.split("_")[1];
+    brand.options.length = 1;
     model.options.length = 1;
-    for (const m of catalog.models[brand.value] || [])
-      model.add(new Option(m, m));
-    model.disabled = !brand.value;
+    for (const b of brands) {
+      if (type.value && catalog.kinds[b] !== family) continue;
+      const ids = catalog.models[b].filter(
+        (id) => !form || catalog.forms[id] === form,
+      );
+      if (!ids.length) continue;
+      brand.add(new Option(b, b));
+      if (!nextBrand || nextBrand === b)
+        for (const m of ids)
+          model.add(new Option(nextBrand ? m : b + " · " + m, m));
+    }
+    brand.value = nextBrand;
+    if (brand.selectedIndex < 0) {
+      options();
+      return;
+    }
+    model.value = nextModel;
+    if (model.selectedIndex < 0) model.value = "";
   }
-  brand.onchange = models;
-  model.disabled = !brand.value;
-  row.append(field("Hãng", brand), field("Model", model));
-  content.append(row, remember, nickname);
+  type.onchange = () => options(brand.value, model.value);
+  brand.onchange = () => options(brand.value, model.value);
+  model.onchange = () => {
+    const m = model.value;
+    if (!m) return;
+    const b = brands.find((item) => catalog.models[item].includes(m));
+    if (!type.value || type.value === "washer")
+      type.value = catalog.forms[m] ? "washer_" + catalog.forms[m] : "ac";
+    options(b, m);
+  };
+  options(selected?.brand, selected?.model);
+  row.append(
+    field("Tên thiết bị", type),
+    field("Hãng (nếu biết)", brand),
+    detail,
+  );
+  content.append(photosBar, row);
+  if (catalog.products?.length)
+    quick(
+      content,
+      "Tìm ảnh và hướng dẫn",
+      () => productBrowser(type.value, brand.value, model.value),
+      "ref",
+      "chip browse-devices",
+    );
+  content.append(remember, nickname);
   actions(manage ? "Lưu và sử dụng" : "Sử dụng", () => {
-    if (!brand.value) {
-      brand.focus();
-      brand.setCustomValidity("Chọn một hãng trước.");
-      brand.reportValidity();
-      brand.oninput = () => brand.setCustomValidity("");
+    if (!brand.value && !type.value) {
+      type.focus();
+      type.setCustomValidity(
+        "Chọn tên thiết bị hoặc hãng, hoặc gửi ảnh để nhận diện.",
+      );
+      type.reportValidity();
+      type.oninput = brand.oninput = () => type.setCustomValidity("");
       return;
     }
     let d = {
+      appliance: type.value,
       brand: brand.value,
       model: model.value,
       name: saved.checked ? name.value.trim() : "",
     };
     if (saved.checked) {
       const existing = known.find(
-        (x) => x.brand === d.brand && x.model === d.model && x.name === d.name,
+        (x) =>
+          (x.appliance || "") === d.appliance &&
+          x.brand === d.brand &&
+          x.model === d.model &&
+          x.name === d.name,
       );
       if (existing) d = existing;
       else {
@@ -1568,13 +1803,13 @@ function settingsMenu() {
 function help() {
   modal("Về Nhà Mình");
   tip(
-    "Trợ lý giúp tra máy giặt Samsung, LG, Electrolux và điều hòa Panasonic, Daikin trong phạm vi model đã đối chiếu.",
+    "Chụp toàn bộ máy giặt, dàn lạnh hoặc điều khiển để xem tên thiết bị. Mã máy trên tem giúp đối chiếu đúng hướng dẫn.",
   );
   for (const [key, label, info] of [
     [
       "edit",
       "Hỏi theo hãng và mã",
-      "Ví dụ “Máy giặt Samsung báo 4C”. Bạn có thể nhập cả model hoặc chọn thiết bị.",
+      "Ví dụ “Máy giặt Samsung báo 4C”. Bạn có thể chọn tên thiết bị hoặc gõ mã máy trên tem.",
     ],
     [
       "image",
@@ -1685,6 +1920,11 @@ root.addEventListener("click", (evt) => {
       break;
     case "plus":
       menu(target, [
+        [
+          "Tìm ảnh và hướng dẫn",
+          "ref",
+          () => productBrowser(device?.appliance, device?.brand),
+        ],
         ["Tải ảnh lên", "image", () => $(".photo-input").click()],
         ["Chụp ảnh", "camera", () => $(".camera-input").click()],
         ["Thử ảnh mẫu LG", "scan", () => sample()],
@@ -1694,6 +1934,14 @@ root.addEventListener("click", (evt) => {
           () => send("blink", "", {}, "Máy chỉ nháy đèn"),
         ],
       ]);
+      break;
+    case "identify":
+      if (!busy)
+        menu(target, [
+          ["Chụp cả máy", "camera", () => $(".camera-input").click()],
+          ["Chọn ảnh có sẵn", "image", () => $(".photo-input").click()],
+          ["Thử ảnh mẫu LG", "scan", () => sample()],
+        ]);
       break;
     case "image":
       $(".photo-input").click();

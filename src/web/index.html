@@ -101,6 +101,9 @@
       <div class="greeting">
         __MASCOT__
         <h1>Nhà mình cần hỗ trợ gì?</h1>
+        <p class="photo-hint">
+          Chụp trọn máy giặt hoặc điều hòa. Bạn chưa cần biết mã máy.
+        </p>
       </div>
       <button
         type="button"
@@ -190,6 +193,14 @@
       <div class="pills">
         <button
           type="button"
+          data-act="identify"
+          data-icon="camera"
+          aria-haspopup="true"
+        >
+          Nhận diện từ ảnh
+        </button>
+        <button
+          type="button"
           data-act="example"
           data-msg="Máy giặt Samsung báo 4C"
           data-icon="washer"
@@ -203,9 +214,6 @@
           data-icon="wind"
         >
           Điều hòa hiện U4
-        </button>
-        <button type="button" data-act="sample" data-icon="scan">
-          Thử ảnh mẫu
         </button>
       </div>
       <p class="privacy" hidden></p>

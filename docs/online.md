@@ -4,7 +4,7 @@
 
 Với **Link khách · Microsoft**, lần đầu có thể gặp [trang xác nhận của Microsoft](https://learn.microsoft.com/en-us/azure/developer/dev-tunnels/security#anti-phishing-protection). Kiểm tra đúng link người quen vừa gửi rồi nhấn **Continue**.
 
-**Tải ứng dụng và vào chat là hai việc riêng.** [Bản phát hành trên GitHub](https://github.com/maousekai/rag-thiet-bi/releases/tag/v2.0.0) dành cho người muốn chạy máy chủ của riêng mình. Để dùng máy chủ của người quen, chỉ cần link hoặc QR còn hiệu lực do họ cấp. Người tải EXE không nhận được mã mời đang dùng trên máy khác.
+**Tải ứng dụng và vào chat là hai việc riêng.** [Bản phát hành trên GitHub](https://github.com/maousekai/rag-thiet-bi/releases/tag/v2.1.0) dành cho người muốn chạy máy chủ của riêng mình. Để dùng máy chủ của người quen, chỉ cần link hoặc QR còn hiệu lực do họ cấp. Người tải EXE không nhận được mã mời đang dùng trên máy khác.
 
 **Gửi ảnh.** Chụp toàn máy nếu chưa rõ loại. Nếu thấy ký hiệu, nhấn **Thêm ảnh**, chọn **Khoanh mã** và kéo vùng chọn quanh cả dãy. Giữ lại chữ nhỏ và dấu gạch nối. Kiểm tra hãng, model và mã trước khi nhấn xác nhận. Che số sê-ri, khuôn mặt và thông tin riêng. Nếu ứng dụng nhận sai, sửa lại hoặc gõ mã trực tiếp.
 

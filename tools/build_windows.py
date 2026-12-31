@@ -23,7 +23,7 @@ PIP_SHA = "c46efd13b6aa8279f33f2864459c8ce587ea6a1a59ee20de055868d8f7688f7f"
 PIP_URL = "https://pypi.org/pypi/pip/25.0.1/json"
 VISION = {
     "segments.onnx": "2003e15e60e9cb06c6a246e37e5211406e32a12cd1e9ff835b96a75b544a74f8",
-    "appliance.npz": "dc1dc08e74adbe429e93c0f959df3c234025a60ec970f780b29805416a3cb8be",
+    "appliance.npz": "61d3f6d4ddfbf15ced3710470ca3d71425c9c8bfd44d46777f3fd4bb73d90270",
     "vision_model_quantized.onnx": "583fd1110a514667812fee7d684952aaf82a99b959760c8d7dca7e0ab9839299",
 }
 BUNDLE = [
@@ -48,6 +48,7 @@ BUNDLE = [
             "interaction",
             "llm",
             "panel",
+            "products",
             "providers",
             "retrieve",
             "vision",
@@ -94,6 +95,7 @@ BUNDLE = [
         )
     ],
     "src/library/extra_manuals.json",
+    "src/library/devices.json",
     "src/library/usage.json",
     "src/library/followups.json",
     "src/library/scenes.npz",

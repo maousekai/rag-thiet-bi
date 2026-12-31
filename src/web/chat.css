@@ -459,6 +459,12 @@ gradio-app {
   gap: 17px;
   margin-bottom: 30px;
 }
+#nha .photo-hint {
+  text-align: center;
+  color: var(--muted);
+  font: 400 15px/1.5 var(--font);
+  margin: -6px 0 0;
+}
 #nha .greeting h1 {
   font: 640 clamp(28px, 2.55vw, 38px) / 1.23 var(--font);
   letter-spacing: -1.4px;
@@ -666,8 +672,82 @@ gradio-app {
 #nha .pills [data-icon="wind"] .ico {
   color: #1ba693;
 }
-#nha .pills [data-icon="scan"] .ico {
-  color: #e58d38;
+#nha .pills button[data-act="identify"],
+#nha .photo-choices button:first-child {
+  color: var(--strong);
+  background: var(--tint);
+  border-color: transparent;
+  font-weight: 600;
+}
+#nha .pills button[data-act="identify"]:hover,
+#nha .photo-choices button:first-child:hover {
+  background: var(--hl);
+}
+#nha .recognized {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 12px 16px;
+  margin: 2px 0 12px;
+  background: var(--tile);
+  border-radius: 15px;
+  width: fit-content;
+  max-width: 100%;
+}
+#nha .recognized .ico {
+  color: var(--strong);
+  background: var(--tint);
+  padding: 9px;
+  border-radius: 12px;
+}
+#nha .recognized svg {
+  width: 24px;
+  height: 24px;
+}
+#nha .recognized div span {
+  display: block;
+  font-size: 12.5px;
+  color: var(--muted);
+  line-height: 1.35;
+}
+#nha .recognized div strong {
+  display: block;
+  font-size: 1.08em;
+  font-weight: 620;
+}
+#nha .code-option {
+  font-size: 14px;
+  min-width: 0;
+}
+#nha .code-option summary {
+  cursor: pointer;
+  color: var(--text);
+  font-weight: 500;
+  padding-block: 4px;
+}
+#nha .code-option .field {
+  margin-top: 8px;
+}
+#nha .photo-choices {
+  margin: 10px 0 22px;
+}
+@media (max-width: 520px) {
+  #nha .photo-hint {
+    font-size: 14px;
+    max-width: 300px;
+    margin: -4px 0 0;
+  }
+  #nha .pills button[data-act="identify"] {
+    margin-inline: 18%;
+  }
+  #nha .device-form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-height: 680px) {
+  #nha .photo-hint {
+    display: none;
+  }
 }
 #nha .footnote,
 #nha .privacy {
@@ -1247,7 +1327,7 @@ gradio-app {
   margin-top: 14px;
 }
 #nha .photo-form {
-  grid-template-columns: 1fr 1.1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   background: var(--tile);
   border-radius: 15px;
   padding: 16px;
@@ -1770,4 +1850,90 @@ gradio-app {
   #nha .attachment .crop-attach {
     margin-left: auto;
   }
+}
+
+#nha .browse-devices {
+  margin: 12px 0 2px;
+}
+#nha .product-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+#nha .product-card {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 15px;
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: 14px;
+  background: var(--bg);
+  color: var(--text);
+}
+#nha .response .product-card {
+  margin-top: 14px;
+}
+#nha .product-card button {
+  justify-self: start;
+}
+#nha .product-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  line-height: 1.35;
+  font-size: 15.5px;
+  color: var(--ink);
+}
+#nha .product-title .ico {
+  color: var(--strong);
+}
+#nha .product-card .model-year {
+  font-size: 12px;
+  color: var(--muted);
+  background: var(--tile);
+  border-radius: 6px;
+  margin-left: auto;
+  padding: 3px 7px;
+}
+#nha .product-name {
+  line-height: 1.45;
+}
+#nha .product-links {
+  gap: 8px 16px;
+}
+#nha .product-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--strong);
+  text-decoration: none;
+  font-weight: 550;
+  min-height: 30px;
+  font-size: 13px;
+}
+#nha .product-links svg {
+  width: 16px;
+  height: 16px;
+}
+#nha .product-links a:hover {
+  text-decoration: underline;
+}
+#nha .product-card small {
+  color: var(--muted);
+  font-size: 13px;
+}
+#nha .search-device {
+  margin-top: 0;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+#nha .buttons .device {
+  min-width: 0;
+}
+#nha .buttons .device > span:not(.ico) {
+  min-width: 0;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
 }

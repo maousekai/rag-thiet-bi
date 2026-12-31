@@ -33,6 +33,7 @@ LIMITS = {
     "action": 20,
     "text": 1200,
     "brand": 40,
+    "appliance": 20,
     "model": 60,
     "codes": 100,
     "previous": 80,

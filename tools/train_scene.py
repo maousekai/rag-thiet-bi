@@ -67,7 +67,14 @@ def fit(features, y, classes):
     ]
     mean = np.average(x, axis=0, weights=weights[:, 0] ** 2)
     a = (x - mean) * weights
-    result = a.T @ np.linalg.solve(a @ a.T + 0.22 * np.eye(len(a)), onehot * weights)
+    if len(a) > a.shape[1]:
+        result = np.linalg.solve(
+            a.T @ a + 0.22 * np.eye(a.shape[1]), a.T @ (onehot * weights)
+        )
+    else:
+        result = a.T @ np.linalg.solve(
+            a @ a.T + 0.22 * np.eye(len(a)), onehot * weights
+        )
     return {
         "classes": np.asarray(classes),
         "mean": mean.astype("f"),
@@ -78,15 +85,16 @@ def fit(features, y, classes):
 def train(manifest, out, supplement=None):
     out.mkdir(parents=True, exist_ok=True)
     x, y, keys, zero, groups = feats(manifest, out)
-    if supplement:
-        tail = feats(supplement, out)
+    extra = [supplement] if isinstance(supplement, Path) else supplement or []
+    for path in extra:
+        tail = feats(path, out)
         x = np.concatenate((x, tail[0]))
         y = np.concatenate((y, tail[1]))
         keys += tail[2]
         zero += tail[3]
         groups += tail[4]
     if len(set(keys)) != len(keys):
-        raise ValueError("Ảnh bị trùng giữa hai danh mục.")
+        raise ValueError("Ảnh bị trùng giữa các danh mục.")
     classes = sorted(set(y.tolist()))
     predictions = []
     for i in range(len(y)):
@@ -125,5 +133,5 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("manifest", type=Path)
     p.add_argument("out", type=Path)
-    p.add_argument("--supplement", type=Path)
+    p.add_argument("--supplement", type=Path, action="append")
     train(**vars(p.parse_args()))
